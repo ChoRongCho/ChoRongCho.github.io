@@ -1,0 +1,112 @@
+---
+layout: default
+title: "2-11. Abstraction Heuristics"
+---
+
+<div class="breadcrumb">
+  <a href="/study/index.html">Study</a> ›
+  <a href="/study/2-classical-ai/index.html">2. Classical AI Planning</a> ›
+  2-11. Abstraction Heuristics
+</div>
+
+<h1>2-11. Abstraction Heuristics</h1>
+<p class="meta">마지막 업데이트: 2026-12-04</p>
+
+<h2>작은 상태 공간에서 목표까지의 거리 구하기</h2>
+<p>
+  상태 \(s\)에서 목표까지 남은 최소 비용을 \(h^*(s)\)라 한다. 모든 상태에서 이 값을 정확히 알 수 있다면
+  최적 경로를 따라가기 쉽지만, 값을 구하는 일 자체가 원래의 계획 문제만큼 어려울 수 있다.
+  <strong>추상화 휴리스틱(abstraction heuristic)</strong>은 여러 상태를 하나로 묶어 작은 전이 그래프를 만들고,
+  그 그래프에서 계산한 최단 거리를 실제 탐색에 사용한다.
+</p>
+<p>
+  함수 \(\alpha\)가 각 상태 \(s\)를 추상 상태 \(\alpha(s)\)에 대응시킨다고 하자. 실제 전이
+  \(s \xrightarrow{a} s'\)마다 두 추상 상태 사이에도 비용이 \(c(a)\) 이하인 전이가 있어야 한다.
+  또한 모든 실제 목표 상태의 상은 추상 목표 집합 \(G_\alpha\)에 포함되어야 한다. 그러면 실제 계획의
+  각 단계를 추상 그래프에서도 따라갈 수 있다. 따라서 추상 공간의 최소 비용은 실제 최소 비용의 하한이다.
+</p>
+<p>\[
+  h_\alpha(s) = \operatorname{dist}\bigl(\alpha(s), G_\alpha\bigr) \le h^*(s).
+\]</p>
+<p>
+  이렇게 최적 비용을 과대평가하지 않는 휴리스틱을 <strong>허용적(admissible)</strong>이라 한다.
+  추상 경로에서는 한 상태에서 온 경로를 같은 그룹의 다른 상태에서 이어갈 수 있다. 이 지름길 때문에
+  추정값이 실제 비용보다 작아질 수 있다. 반대로 추상 공간에서도 목표로 가는 경로가 없다면 실제 상태에서도 목표에 도달할 수 없다.
+</p>
+
+<h2>Pattern Database</h2>
+<p>
+  유한 도메인 상태 변수 중 일부를 고른 집합 \(P\)를 <strong>패턴(pattern)</strong>이라 한다.
+  투영 \(\alpha_P(s)=s|_P\)는 \(P\)에 속한 변수의 값만 남긴다.
+  각 행동에서도 이 변수들에 관한 전제조건과 효과만 남긴다. 선택한 변수의 값을 바꾸지 않는 행동은
+  추상 그래프의 같은 상태에 머무르므로 목표까지의 최단 거리를 줄이지 않는다. 여기서는 모든 행동 비용이 0 이상이라고 가정한다.
+</p>
+<ol>
+  <li>패턴에 투영한 목표 조건을 만족하는 추상 상태를 모두 거리 0으로 둔다.</li>
+  <li>전이의 역방향으로 탐색하여 각 추상 상태의 목표 거리를 구한다. 단위 비용이면 너비 우선 탐색을, 일반적인 비음수 비용이면 다익스트라 알고리즘을 사용할 수 있다.</li>
+  <li>이 거리표가 <strong>패턴 데이터베이스(PDB)</strong>이다. 실제 탐색 중에는 현재 상태를 투영한 뒤 해당 항목을 읽는다.</li>
+</ol>
+<p>
+  패턴에 변수를 추가하면 더 많은 전제조건을 보존할 수 있다. 한편 표의 최대 항목 수는
+  \(\prod_{v\in P}|D_v|\)이다. 함께 변해야 하는 변수들을 한 패턴에 넣을 때 얻는 정보와 표를 저장하는 비용을 함께 고려해야 한다.
+</p>
+
+<h2>Merge-and-Shrink</h2>
+<p>
+  <strong>Merge-and-shrink</strong>는 변수 하나씩을 나타내는 작은 전이 시스템들에서 출발한다.
+  병합(merge)은 두 시스템을 같은 행동 이름에 맞추어 결합한다. 어떤 행동이 한 변수에서는 값을 바꾸고
+  다른 변수에서는 특정 값을 요구한다면, 결합한 시스템은 두 조건을 동시에 표현한다.
+  축소(shrink)는 한 시스템 안의 상태들을 그룹으로 묶고 그 사이의 전이를 보존한다.
+  병합과 축소를 반복한 뒤 마지막 그래프에서 목표 거리를 계산한다.
+</p>
+<p>
+  PDB에서는 선택한 변수들의 값이 같으면 두 상태가 같은 표 항목을 사용한다. Merge-and-shrink에서는
+  변수들을 결합한 뒤 어떤 값 조합들을 구별할지도 정할 수 있다. 어떤 시스템부터 병합하고 어느 상태들을 묶는지에 따라
+  같은 메모리 한도에서도 서로 다른 목표 거리를 얻는다.
+  <a href="https://ai.dmi.unibas.ch/_files/teaching/hs24/po/slides/po-e06-handout4.pdf">바젤 대학교 PDB 강의노트</a> ·
+  <a href="https://fai.cs.uni-saarland.de/hoffmann/papers/jacm14.pdf">Helmert 외, Merge-and-Shrink Abstraction</a>
+</p>
+
+<h2>여러 추상화의 결합</h2>
+<p>
+  같은 문제에서 얻은 허용적 추정값들의 최댓값도 하한이다. 합을 사용할 때는 한 행동의 비용을 여러 번 셀 수 있다.
+  <strong>비용 분할(cost partitioning)</strong>은 각 행동 \(a\)의 비용을 추상화별로 나눈다.
+  각 몫이 \(c_i(a)\ge 0\)이고 \(\sum_i c_i(a)\le c(a)\)가 되게 한 뒤,
+  각 추상화의 거리를 자기 몫으로 계산하면 거리들의 합도 실제 계획 비용을 넘지 않는다.
+</p>
+
+<h2>물류 예제 · 같은 16개 상태를 묶는 두 방법</h2>
+<p>
+  <a href="/study/2-classical-ai/2-3-state-space.html">2-3의 상태 공간</a>에서 화물은 \(L\)에,
+  두 트럭 \(A,B\)는 \(R\)에 있다. 목표는 화물을 \(R\)에 내려놓는 것이며 운전·상차·하차의 비용은 각각 1이다.
+  화물 위치만 패턴으로 선택하면 실제 상태 16개가 다음 네 항목으로 줄어든다.
+</p>
+<table>
+  <thead><tr><th scope="col">화물 위치</th><th scope="col">추상 공간에서 남은 행동</th><th scope="col">PDB 값</th></tr></thead>
+  <tbody>
+    <tr><td>\(L\)</td><td>상차, \(R\)에서 하차</td><td>2</td></tr>
+    <tr><td>트럭 \(A\) 안</td><td>\(R\)에서 하차</td><td>1</td></tr>
+    <tr><td>트럭 \(B\) 안</td><td>\(R\)에서 하차</td><td>1</td></tr>
+    <tr><td>\(R\)</td><td>목표 도달</td><td>0</td></tr>
+  </tbody>
+</table>
+<p>
+  다음 그림도 그룹이 네 개이다. 여기서는 화물이 \(L\)에 있을 때 트럭이 한 대라도 \(L\)에 있는지를 구별한다.
+  대신 일단 상차하면 어느 트럭에 실렸는지와 그 트럭이 어디에 있는지를 모두 같은 그룹으로 묶는다.
+  각 노드의 세 글자는 차례로 화물, 트럭 \(A\), 트럭 \(B\)의 위치이다.
+</p>
+<figure class="study-figure">
+  <img src="{{ '/assets/images/projects/personal/logistics-abstraction.png' | relative_url }}" width="793" height="492"
+       alt="초기 상태 LRR에서 상차 가능한 상태 그룹, 화물이 실린 그룹, 목표 그룹까지 세 간선이 이어지는 추상 전이 그래프">
+  <figcaption>초기 상태에서 목표 그룹까지 적어도 세 번의 그룹 간 전이가 필요하다.</figcaption>
+</figure>
+<p>
+  초기 상태의 추정값은 화물 위치 PDB에서 2, 그림의 추상화에서 3이다. 그림에는 빈 트럭이 \(L\)로 가는
+  첫 운전이 남지만, 상차 후 \(R\)로 돌아오는 운전은 같은 그룹 안의 전이가 된다.
+  실제로는 두 번의 운전이 모두 필요하므로 최적 비용은 4이다.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="/study/2-classical-ai/2-10-complexity.html">2-10. Complexity</a></span>
+  <span><a href="/study/2-classical-ai/2-12-potential-heuristics.html">2-12. Potential Heuristics</a> →</span>
+</div>

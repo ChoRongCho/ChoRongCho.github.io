@@ -1,0 +1,92 @@
+---
+layout: default
+title: "2-12. Potential Heuristics"
+---
+
+<div class="breadcrumb">
+  <a href="/study/index.html">Study</a> ›
+  <a href="/study/2-classical-ai/index.html">2. Classical AI Planning</a> ›
+  2-12. Potential Heuristics
+</div>
+
+<h1>2-12. Potential Heuristics</h1>
+<p class="meta">마지막 업데이트: 2026-12-04</p>
+
+<h2>상태의 사실에 가중치 부여하기</h2>
+<p>
+  <strong>잠재 함수 휴리스틱(potential heuristic)</strong>은 현재 상태에서 참인 사실에 가중치를 부여하고,
+  그 합으로 목표까지 남은 비용을 추정한다. 유한 도메인 변수 \(v\)가 값 \(d\)를 갖는다는 사실에 가중치
+  \(w_{v,d}\)를 부여하면 상태 \(s\)의 잠재값은 다음과 같다.
+</p>
+<p>\[
+  \Phi(s)=\sum_{v\in V}w_{v,s(v)}.
+\]</p>
+<p>
+  변수마다 현재 값 하나만 합에 들어가며 가중치는 음수도 허용한다. 한 행동이 변수 하나를 \(d\)에서 \(e\)로
+  바꾸면 그 행동에 따른 잠재값의 감소량은 \(w_{v,d}-w_{v,e}\)이다. 값이 그대로인 변수의 항은 상쇄된다.
+  가중치를 정하는 기준은 각 행동이 실제로 지불한 비용만큼만 잠재값을 낮출 수 있게 하는 것이다.
+</p>
+
+<h2>잠재값이 하한이 되는 조건</h2>
+<p>행동 비용을 \(c(a)\ge 0\), 목표 조건을 만족하는 상태들의 집합을 \(G\)라 하자. 가중치에 두 종류의 제약을 둔다.</p>
+<ul>
+  <li>모든 목표 상태 \(g\in G\)에서 \(\Phi(g)\le 0\)이다. 목표가 일부 변수만 지정하면 나머지 변수의 어느 값에서도 이 조건을 만족해야 한다.</li>
+  <li>모든 전이 \(s\xrightarrow{a}s'\)에서 \(\Phi(s)-\Phi(s')\le c(a)\)이다. 이를 휴리스틱의 <strong>일관성(consistency)</strong> 조건이라 한다.</li>
+</ul>
+<p>
+  \(s=s_0\)에서 \(s_k\in G\)에 이르는 계획을 하나 택한다. 전이별 부등식을 더하면 중간 상태의 잠재값이 상쇄된다.
+</p>
+<p>\[
+  \Phi(s_0) \le \sum_{i=0}^{k-1}c(a_i)+\Phi(s_k)
+             \le \sum_{i=0}^{k-1}c(a_i).
+\]</p>
+<p>
+  모든 계획에 성립하므로 최적 계획에 대해서도 \(\Phi(s)\le h^*(s)\)이다. 비음수 휴리스틱이 필요하면
+  \(h(s)=\max(0,\Phi(s))\)를 사용한다. 상수 함수 0도 일관적인 하한이므로 이 최댓값은 허용성과 일관성을 보존한다.
+</p>
+
+<h2>선형계획으로 가중치 선택하기</h2>
+<p>
+  위 부등식들은 미지수 \(w_{v,d}\)에 대한 선형 제약이다. 모든 가중치를 0으로 두어도 제약은 만족하지만
+  탐색 중 상태들을 구별할 수 없다. 한 가지 선택은 같은 제약 아래 <strong>초기 상태의 잠재값 \(\Phi(s_0)\)을 최대화</strong>하는 것이다.
+  여러 상태에서 큰 하한을 얻고 싶다면 표본 상태들의 평균 잠재값을 최대화할 수도 있다.
+  목적함수는 어느 상태의 추정값을 높일지 정하고, 제약식은 허용성을 보장한다.
+</p>
+<p>
+  가중치는 탐색 전에 구한다. 탐색 중에는 상태마다 현재 사실들의 가중치만 더하면 된다. 서로 다른 목적함수로
+  여러 잠재 함수를 구한 경우에는 허용적인 값들의 최댓값을 사용할 수 있다.
+  <a href="https://ai.dmi.unibas.ch/papers/seipp-et-al-icaps2015.pdf">Seipp·Pommerening·Helmert, New Optimization Functions for Potential Heuristics</a>
+</p>
+
+<h2>물류 예제 · 상차와 하차에 가중치 부여하기</h2>
+<p>
+  화물은 \(L\)에, 두 트럭은 \(R\)에 있으며 목표는 화물이 \(R\)에 내려져 있는 상태이다.
+  운전·상차·하차의 비용은 각각 1이다. 계산을 위해 트럭 위치의 가중치는 모두 0으로 고정한다.
+  그러면 잠재값은 화물 위치 \(L,A,B,R\)에 부여하는 가중치 네 개로 정해진다.
+</p>
+<table>
+  <thead>
+    <tr><th scope="col">가중치 선택</th><th scope="col">\(w_L\)</th><th scope="col">\(w_A\)</th><th scope="col">\(w_B\)</th><th scope="col">\(w_R\)</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">하차 한 번을 반영</th><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><th scope="row">상차와 하차를 모두 반영</th><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+  </tbody>
+</table>
+<p>
+  트럭 \(A\)에 상차하는 전이에서 \(w_L-w_A\le 1\), \(R\)에서 하차하는 전이에서 \(w_A-w_R\le 1\)을 얻는다.
+  두 식을 더하고 목표 조건 \(w_R\le 0\)을 적용하면 \(w_L\le 2\)이다. 트럭 \(B\)를 택해도 같은 상한이 나온다.
+  두 번째 행은 이 상한에 도달한다. 운전은 잠재값을 바꾸지 않고, 어느 위치에서 상차하거나 하차해도 잠재값은 최대 1만큼 감소한다.
+  따라서 이 행은 모든 행동의 제약을 충족하면서 초기 상태의 잠재값을 최대화한다.
+</p>
+<p>
+  최적 계획을 따라가면 두 번째 행의 잠재값은 \(2\to2\to1\to1\to0\)이다. 실제 남은 비용은
+  \(4\to3\to2\to1\to0\)이다. 차이가 생기는 두 단계는 빈 트럭이 \(L\)로 가는 운전과 화물을 실은 트럭이
+  \(R\)로 돌아오는 운전이다. 이 가중치는 <a href="/study/2-classical-ai/2-11-abstraction-heuristics.html">2-11의 화물 위치 PDB</a>와
+  모든 상태에서 같은 값을 낸다. PDB에서는 추상 그래프의 최단 거리로, 여기서는 행동별 비용 부등식으로 그 값을 구했다.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="/study/2-classical-ai/2-11-abstraction-heuristics.html">2-11. Abstraction Heuristics</a></span>
+  <span><a href="/study/3-planner/index.html">3. Domain-Independent Planner</a> →</span>
+</div>

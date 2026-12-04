@@ -12,7 +12,7 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 | Chapter | 주제 | 현재 구성 |
 | --- | --- | --- |
 | 1 | Introduction to AI | Agent, Propositional Logic, First-Order Logic, Logical Inference |
-| 2 | Classical AI Planning | Overview, Formalisms, PDDL, State/Plan Space, Relaxation, Planning Graph, Causal Graph, DTG, Landmarks, Complexity |
+| 2 | Classical AI Planning | Overview, Formalisms, PDDL, State/Plan Space, Relaxation, Planning Graph, Causal Graph, DTG, Landmarks, Complexity, Abstraction Heuristics, Potential Heuristics |
 | 3 | Domain-Independent Planner | Planner Overview, FF, Fast Downward, OPTIC |
 | 4 | [Numeric Planning](study/4-numeric-planning/index.html) | 수치 상태, 자원 제약, 계획의 실행 가능성 |
 | 5 | [Temporal Planning](study/5-temporal-planning/index.html) | 지속 시간, 동시 실행, 전체 완료 시간 |
@@ -32,6 +32,7 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 3. **PDDL** — Domain/Problem 파일, predicate, action, precondition, effect
 4. **Causal Graph** — FDR 변수 사이의 의존성과 문제 구조 분석
 5. **Domain Transition Graph** — 개별 변수의 값과 가능한 전이 분석
+6. **Heuristics** — 삭제 완화, 추상 그래프의 목표 거리, 사실별 잠재값으로 남은 계획 비용 추정
 
 ### 페이지별 현황
 
