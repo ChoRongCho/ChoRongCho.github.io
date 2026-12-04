@@ -114,6 +114,20 @@ a:hover{text-decoration:underline}
   overflow-x:auto;
 }
 
+.truth-table{
+  border-collapse:collapse;
+}
+.truth-table caption{
+  text-align:left;
+  font-weight:600;
+}
+.truth-table th,
+.truth-table td{
+  padding:0.2rem 0.55rem;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+
 .study-figure{
   margin:24px auto;
   text-align:center;

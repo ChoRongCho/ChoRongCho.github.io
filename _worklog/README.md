@@ -4,3 +4,9 @@
 
 - [x] 프로젝트 목록과 사이드바의 네 링크를 새 폴더 이름에 맞춰 수정
 - [x] CV를 바탕으로 About의 학력과 연구 관심사, Publications의 논문과 특허 출원, Projects의 과제별 역할과 기여를 정리
+- [x] AI 입문 1-1·1-2를 보강하고 1-3 논리적 추론을 추가. 1-0부터 1-3까지 각 강의 마지막에 물류 예제 배치
+
+UC Berkeley CS188의 2024년 봄 논리 강의노트 원본을 이곳에 보관합니다. 홈페이지에서는 대학이 제공하는 PDF로 연결합니다.
+
+- [Note 8 명제 논리와 추론](lecture-notes/cs188-sp24-note08.pdf) · [원본 PDF](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note08.pdf)
+- [Note 9 일차 논리와 추론](lecture-notes/cs188-sp24-note09.pdf) · [원본 PDF](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note09.pdf)

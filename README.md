@@ -11,7 +11,7 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 
 | Chapter | 주제 | 현재 구성 |
 | --- | --- | --- |
-| 1 | Introduction to AI | Agent, Propositional Logic, First-Order Logic |
+| 1 | Introduction to AI | Agent, Propositional Logic, First-Order Logic, Logical Inference |
 | 2 | Classical AI Planning | Overview, Formalisms, PDDL, State/Plan Space, Relaxation, Planning Graph, Causal Graph, DTG, Landmarks, Complexity |
 | 3 | Domain-Independent Planner | Planner Overview, FF, Fast Downward, OPTIC |
 | 4 | Task and Motion Planning | Overview 및 관련 논문 정리 |
