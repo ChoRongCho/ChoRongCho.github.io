@@ -1,14 +1,17 @@
 (() => {
   const toggle = document.getElementById("sidebar-toggle");
   const sidebar = document.getElementById("site-sidebar");
+  const layout = sidebar.closest(".wrapper");
   const narrowScreen = window.matchMedia("(max-width: 900px)");
   const storageKey = "planning-notes.sidebar";
   let preference;
 
-  function render() {
+  function render(animate = false) {
     const expanded = preference === "open" || (preference !== "closed" && !narrowScreen.matches);
     if (!expanded && sidebar.contains(document.activeElement)) toggle.focus();
-    sidebar.hidden = !expanded;
+    layout.classList.toggle("animate-sidebar", animate);
+    layout.classList.toggle("sidebar-collapsed", !expanded);
+    sidebar.inert = !expanded;
     toggle.setAttribute("aria-expanded", String(expanded));
     const label = expanded ? "사이드바 접기" : "사이드바 펼치기";
     toggle.setAttribute("aria-label", label);
@@ -25,15 +28,15 @@
   }
 
   toggle.addEventListener("click", () => {
-    preference = sidebar.hidden ? "open" : "closed";
-    render();
+    preference = toggle.getAttribute("aria-expanded") === "true" ? "closed" : "open";
+    render(true);
     try {
       localStorage.setItem(storageKey, preference);
     } catch {
       // The selection still applies to the current page.
     }
   });
-  narrowScreen.addEventListener("change", render);
+  narrowScreen.addEventListener("change", () => render());
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) restore();
   });

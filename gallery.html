@@ -1,6 +1,34 @@
 ---
 layout: default
 title: "Gallery"
+photos:
+  - id: "20260903_133136"
+    caption: Tomato Vines
+    alt: 실내에 늘어진 토마토 줄기에 초록색 열매와 빨간 열매가 달린 모습
+  - id: "20260905_172411"
+    caption: Cherry Blossom Mural
+    alt: 분홍색 꽃이 핀 나무 아래로 사람과 자전거가 보이는 벽화
+  - id: "20260930_102857"
+    caption: Condiments on a Cart
+    alt: 검은 카트 위 작은 상자에 각각 옆으로 놓인 노란 머스터드병과 흰 병
+  - id: "20261025_174609"
+    caption: Sunset Clouds
+    alt: 건물과 나무 위로 주황빛 노을에 물든 구름이 펼쳐진 하늘
+  - id: "20261102_231454"
+    caption: Knight Pen Holder
+    alt: 책상 위에서 무릎을 꿇은 갑옷 기사 모형이 양손으로 펜을 받친 모습
+  - id: "20261107_124121"
+    caption: Autumn Walk
+    alt: 맑은 하늘 아래 나무와 빌딩을 따라 이어지는 난간 옆 보행로
+  - id: "20261107_124553"
+    caption: City Towers
+    alt: 나무 사이로 올려다본 고층 빌딩들과 푸른 하늘
+  - id: "20261109_184740"
+    caption: Tofu and Sausage Stew
+    alt: 두부와 소시지가 담긴 붉은 국물 냄비와 식탁 위 반찬
+  - id: "20261204_072841"
+    caption: Morning Sky
+    alt: 나무 실루엣 위 옅은 아침 하늘을 가로지르는 가느다란 흰 비행운
 ---
 
 <h1>Gallery</h1>
@@ -91,4 +119,14 @@ title: "Gallery"
     </a>
     <figcaption>Sushi</figcaption>
   </figure>
+
+  {% for photo in page.photos %}
+  <figure class="gallery-item">
+    <a href="{{ '/assets/images/gallery/' | append: photo.id | append: '.jpg' | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ '/assets/images/gallery/thumbnails/' | append: photo.id | append: '.webp' | relative_url }}"
+           alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+    </a>
+    <figcaption>{{ photo.caption | escape }}</figcaption>
+  </figure>
+  {% endfor %}
 </div>

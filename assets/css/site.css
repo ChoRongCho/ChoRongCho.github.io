@@ -94,43 +94,73 @@ a:hover{text-decoration:underline}
 
 /* wrapper 여백 축소, 본문 비율 확대 */
 .wrapper{
+  --sidebar-width: 300px;
+  --page-gutter: clamp(12px, 2vw, 32px);
+  --sidebar-motion: 300ms cubic-bezier(.22, 1, .36, 1);
   width:100%;
   max-width:none;
   margin:0;
 
   display:grid;
-  grid-template-columns:300px minmax(0, 1fr);
+  grid-template-columns:var(--sidebar-width) minmax(0, 1fr);
   gap:24px;
 
-  padding:12px clamp(12px, 2vw, 32px);
+  padding:12px var(--page-gutter);
 }
 
-
-.sidebar[hidden] + .content { grid-column: 1 / -1; }
-
-@media (max-width:900px){
-  .wrapper{
-    grid-template-columns:1fr;
-    margin:0;                   /* 모바일에서는 양쪽 꽉 차게 */
-    padding:12px 8px;           /* 기본 여백만 유지 */
-  }
-  .wrapper > .sidebar{position:static}
-  .brand{margin-right:0}
+.wrapper.sidebar-collapsed {
+  grid-template-columns: 0px minmax(0, 1fr);
+  gap: 0;
 }
 
 /* 사이드바 */
 .sidebar{
   position:sticky;
   top:12px;
-  height:fit-content;
-  border:1px solid var(--border);
-  border-radius:12px;
+  align-self:start;
+  min-width:0;
+  min-height:0;
+}
+.sidebar-panel{
+  width:var(--sidebar-width);
   padding:16px;
-
   background: #ffffff;
   border-radius: 12px;
   border: 1px solid #d1d5db;             /* 기존보다 조금만 진하게 */
   box-shadow: 0 2px 6px rgba(0,0,0,0.06); /* 아주 은은한 그림자 */
+}
+.sidebar-collapsed .sidebar-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(-100% - var(--page-gutter)));
+}
+@media (min-width: 900.01px) {
+  .sidebar-collapsed .sidebar { contain: size; }
+}
+@media (max-width:900px) {
+  .wrapper, .wrapper.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 12px 8px;
+  }
+  .wrapper.sidebar-collapsed { grid-template-rows: minmax(0, 0fr) auto; }
+  .sidebar {
+    position: static;
+    align-self: stretch;
+    overflow: clip;
+    overflow-clip-margin: 6px;
+  }
+  .sidebar-panel { width: 100%; }
+  .sidebar-collapsed .sidebar-panel { transform: translateY(-12px); }
+  .brand { margin-right: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wrapper.animate-sidebar {
+    transition: grid-template-columns var(--sidebar-motion), grid-template-rows var(--sidebar-motion), gap var(--sidebar-motion);
+  }
+  .animate-sidebar .sidebar-panel {
+    transition: transform var(--sidebar-motion), opacity var(--sidebar-motion), visibility var(--sidebar-motion);
+  }
 }
 .sidebar h3{margin:0 0 10px 0;font-size:15px}
 .sidebar ul{list-style:none;padding-left:10px;margin:6px 0}
