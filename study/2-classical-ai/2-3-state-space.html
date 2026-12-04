@@ -14,31 +14,30 @@ title: "2-3. State Space"
 
 <h2>Planning as Search</h2>
 <p>
-  이전 장에서 planning task를 transition system, STRIPS, FDR로 표현하는 방법을 살펴보았습니다.
-  그렇다면 이렇게 표현한 문제는 실제로 어떻게 풀 수 있을까요? 가장 자연스러운 방법은 planning task를
-  그래프 탐색 문제(search problem)로 바꾸는 것입니다. 각 state를 그래프의 node로,
-  적용 가능한 action과 그 결과를 directed edge로 생각하면, plan을 찾는 문제는 initial state에서
-  goal state까지 이어지는 path를 찾는 문제가 됩니다.
+  앞 절에서는 planning task를 transition system, STRIPS, FDR로 표현하는 방법을 다루었다.
+  이렇게 표현한 계획 문제는 그래프 탐색 문제(search problem)로 풀 수 있다. 각 state를 그래프의 node로,
+  적용 가능한 행동과 그 결과를 방향 간선으로 나타내면, plan을 찾는 문제는 initial state에서
+  goal state까지 이어지는 path를 찾는 문제가 된다.
 </p>
 
 <p>
-  Planning task를 \(\Pi=(P,A,c,I,G)\)라고 하겠습니다. STRIPS에서 가능한 전체 state의 집합은
-  \(S=2^P\)이지만, 실제 planner가 처음부터 \(2^P\)를 모두 만들어 놓는 것은 아닙니다.
-  현재 state에서 applicable한 action을 하나씩 적용하면서 필요한 successor state만 생성합니다.
-  이런 표현을 implicit state space라고 부릅니다.
+  Planning task를 \(\Pi=(P,A,c,I,G)\)로 둔다. STRIPS에서 가능한 전체 state의 집합은
+  \(S=2^P\)이지만, 실제 planner가 처음부터 \(2^P\)에 속하는 모든 상태를 생성할 필요는 없다.
+  현재 state에서 applicable한 action을 하나씩 적용하면서 필요한 successor state만 생성한다.
+  이러한 표현을 암시적 상태 공간(implicit state space)이라 한다.
 </p>
 
 <h3>Search Node and World State</h3>
 <p>
-  간단한 state-space search에서는 하나의 search node가 하나의 world state를 나타냅니다.
-  하지만 두 개념이 항상 같은 것은 아닙니다. Search node에는 state 이외에도 parent node, 지금까지 실행한 action, path cost \(g(n)\), heuristic value \(h(n)\) 같은 탐색 정보가 저장될 수 있습니다.
-  따라서 서로 다른 action sequence가 같은 world state에 도착하면 world state는 같지만 search node는 다를 수 있습니다.
+  간단한 state-space search에서는 하나의 search node가 하나의 world state를 나타낸다.
+  하지만 두 개념이 항상 같은 것은 아니다. Search node에는 state 이외에도 parent node, 지금까지 실행한 action, path cost \(g(n)\), heuristic value \(h(n)\) 같은 탐색 정보가 저장될 수 있다.
+  따라서 서로 다른 action sequence가 같은 world state에 도착하면 world state는 같지만 search node는 다를 수 있다.
 </p>
 
 <h2>Progression</h2>
 <p>
-  <strong>Progression</strong>은 initial state에서 시작해 action을 정방향으로 적용하는 방식입니다.
-  현재 state \(s\)에서 action \(a\)의 precondition이 모두 참이면 action을 적용할 수 있습니다.
+  <strong>Progression</strong>은 initial state에서 시작해 action을 정방향으로 적용하는 방식이다.
+  현재 state \(s\)에서 action \(a\)의 precondition이 모두 참이면 action을 적용할 수 있다.
 </p>
 
 <p>
@@ -48,7 +47,7 @@ title: "2-3. State Space"
 </p>
 
 <p>
-  Action을 실행한 successor state는 delete list를 제거하고 add list를 추가하여 계산합니다.
+  Action을 실행한 successor state는 delete list를 제거하고 add list를 추가하여 계산한다.
 </p>
 
 <p>
@@ -59,14 +58,14 @@ title: "2-3. State Space"
 
 <p>
   Initial state \(I\)가 search의 시작 node가 되고, 현재 state가 \(G \subseteq s\)를 만족하면
-  goal state에 도착한 것입니다. 이때 root부터 goal node까지 edge에 적힌 action을 순서대로 나열하면 plan이 됩니다.
+  goal state에 도착한 것이다. 이때 root부터 goal node까지 edge에 적힌 action을 순서대로 나열하면 plan이 된다.
 </p>
 
 <h3>Logistics Example</h3>
 <p>
-  두 location \(L\)과 \(R\), 두 truck \(A\)와 \(B\), 하나의 package \(p\)가 있는 문제를 생각해 보겠습니다.
-  처음에는 package가 \(L\)에 있고 두 truck은 모두 \(R\)에 있습니다. 우리의 goal은 truck 중 하나를 이용해서
-  package를 \(R\)로 옮기는 것입니다.
+  두 location \(L\)과 \(R\), 두 truck \(A\)와 \(B\), 하나의 package \(p\)가 있는 문제를 고려한다.
+  처음에는 package가 \(L\)에 있고 두 truck은 모두 \(R\)에 있다. 이 문제의 목표는 truck 중 하나를 이용해서
+  package를 \(R\)로 옮기는 것이다.
 </p>
 
 <figure class="study-figure">
@@ -81,19 +80,19 @@ title: "2-3. State Space"
   \]
 </p>
 
-<p>이 문제에는 다음 세 가지 action schema가 필요합니다.</p>
+<p>이 문제에는 다음 세 가지 action schema가 필요하다.</p>
 
 <ul>
-  <li><strong>drive(t,x,y)</strong>: \(at(t,x)\)가 필요하고, truck \(t\)의 위치를 \(x\)에서 \(y\)로 바꿉니다.</li>
-  <li><strong>load(p,t,x)</strong>: \(at(p,x)\)와 \(at(t,x)\)가 필요하고, 실행 후 \(in(p,t)\)가 참이 됩니다.</li>
-  <li><strong>unload(p,t,x)</strong>: \(in(p,t)\)와 \(at(t,x)\)가 필요하고, 실행 후 \(at(p,x)\)가 참이 됩니다.</li>
+  <li><strong>drive(t,x,y)</strong>: \(at(t,x)\)가 필요하고, truck \(t\)의 위치를 \(x\)에서 \(y\)로 바꾼다.</li>
+  <li><strong>load(p,t,x)</strong>: \(at(p,x)\)와 \(at(t,x)\)가 필요하고, 실행 후 \(in(p,t)\)가 참이 된다.</li>
+  <li><strong>unload(p,t,x)</strong>: \(in(p,t)\)와 \(at(t,x)\)가 필요하고, 실행 후 \(at(p,x)\)가 참이 된다.</li>
 </ul>
 
 <p>
-  아래 그림은 이 문제에서 만들어지는 state space를 나타냅니다. 각 node의 세 글자는 차례대로
-  <strong>package의 위치, truck A의 위치, truck B의 위치</strong>를 의미합니다. Package는 location
+  아래 그림은 이 문제에서 만들어지는 state space를 나타낸다. 각 node의 세 글자는 차례대로
+  <strong>package의 위치, truck A의 위치, truck B의 위치</strong>를 의미한다. Package는 location
   \(L\), \(R\)뿐만 아니라 truck \(A\) 또는 \(B\) 안에도 있을 수 있기 때문에 첫 번째 글자는
-  \(L,R,A,B\) 중 하나가 됩니다. 예를 들어 다음과 같이 해석할 수 있습니다.
+  \(L,R,A,B\) 중 하나가 된다. 예를 들어 다음과 같이 해석할 수 있다.
 </p>
 
 <ul>
@@ -105,17 +104,17 @@ title: "2-3. State Space"
 <figure class="study-figure study-figure-wide">
   <img src="{{ '/assets/images/LogisticsStateSpace.png' | relative_url }}"
        alt="Logistics 문제에서 도달 가능한 상태들을 나타낸 state-space graph">
-  <figcaption>Logistics problem의 state space. 초록색 node는 package가 R에 도착한 goal state를 의미합니다.</figcaption>
+  <figcaption>Logistics problem의 state space. 초록색 node는 package가 R에 도착한 goal state를 의미한다.</figcaption>
 </figure>
 
 <p>
   이 표현에서 package의 위치는 4가지이고 각 truck의 위치는 2가지이므로 총 \(4\times2\times2=16\)개의
-  state가 존재합니다. 초록색으로 표시된 \(RLL,RLR,RRL,RRR\)은 첫 번째 글자가 \(R\)이므로 모두
-  \(at(p,R)\)을 만족하는 goal state입니다. Planning에서는 특정한 goal state 하나가 아니라,
-  goal condition을 만족하는 state 집합에 도착하면 됩니다.
+  state가 존재한다. 초록색으로 표시된 \(RLL,RLR,RRL,RRR\)은 첫 번째 글자가 \(R\)이므로 모두
+  \(at(p,R)\)을 만족하는 goal state이다. Planning에서는 특정한 goal state 하나가 아니라,
+  goal condition을 만족하는 state 집합에 도착하면 된다.
 </p>
 
-<p>Progression을 수행하면 state가 다음과 같이 변합니다.</p>
+<p>Progression을 수행하면 state가 다음과 같이 변한다.</p>
 
 <ol>
   <li>\(s_0=LRR\): initial state</li>
@@ -127,21 +126,21 @@ title: "2-3. State Space"
 
 <p>
   따라서 \(\pi=\langle drive(A,R,L),load(p,A,L),drive(A,L,R),unload(p,A,R)\rangle\)는
-  goal을 만족시키는 solution plan입니다. Truck \(B\)를 선택해도 대칭적인 다른 solution을 얻을 수 있습니다.
+  goal을 만족시키는 solution plan이다. Truck \(B\)를 선택해도 대칭적인 다른 solution을 얻을 수 있다.
   Progression은 구현이 직관적이라는 장점이 있지만, goal과 관련 없는 applicable action도 모두 successor를 만들 수 있기 때문에
-  branching factor가 커질 수 있습니다.
+  branching factor가 커질 수 있다.
 </p>
 
 <h2>Regression</h2>
 <p>
   <strong>Regression</strong>은 goal에서 시작해 “이 조건을 만족하려면 바로 전에 어떤 조건이 필요했는가?”를
-  역방향으로 계산하는 방식입니다. 이때 search node는 하나의 완전한 world state가 아니라,
-  여러 world state가 함께 만족할 수 있는 <strong>subgoal</strong>입니다.
+  역방향으로 계산하는 방식이다. 이때 search node는 하나의 완전한 world state가 아니라,
+  여러 world state가 함께 만족할 수 있는 <strong>subgoal</strong>이다.
 </p>
 
 <p>
   Subgoal \(g\)에 대해 action \(a\)를 마지막 action으로 선택하려면, 먼저 \(a\)가 goal fact 중 적어도 하나를
-  만들어야 합니다. 또한 action이 필요한 goal fact를 삭제해서는 안 됩니다.
+  만들어야 한다. 또한 action이 필요한 goal fact를 삭제해서는 안 된다.
 </p>
 
 <p>
@@ -150,7 +149,7 @@ title: "2-3. State Space"
   \]
 </p>
 
-<p>이 조건을 만족하면 STRIPS regression은 다음과 같이 계산할 수 있습니다.</p>
+<p>이 조건을 만족하면 STRIPS regression은 다음과 같이 계산할 수 있다.</p>
 
 <p>
   \[
@@ -158,7 +157,7 @@ title: "2-3. State Space"
   \]
 </p>
 
-<p>앞의 Logistics 문제를 goal에서부터 거꾸로 살펴보겠습니다.</p>
+<p>앞의 Logistics 문제를 목표에서 출발하여 역방향으로 분석한다.</p>
 
 <ol>
   <li>\(g_0=\{at(p,R)\}\)</li>
@@ -169,10 +168,10 @@ title: "2-3. State Space"
 </ol>
 
 <p>
-  마지막 subgoal \(g_4\)는 initial state \(I\)에서 이미 만족됩니다. Initial state에 포함된 \(at(B,R)\)은
-  goal 달성에 필요하지 않으므로 regression 과정에 나타나지 않습니다. Regression에서는 action을 goal 쪽에서부터
+  마지막 subgoal \(g_4\)는 initial state \(I\)에서 이미 만족된다. Initial state에 포함된 \(at(B,R)\)은
+  goal 달성에 필요하지 않으므로 regression 과정에 나타나지 않는다. Regression에서는 action을 goal 쪽에서부터
   선택했기 때문에 실제 plan은 선택한 action을 역순으로 나열한
-  \(\langle drive(A,R,L),load(p,A,L),drive(A,L,R),unload(p,A,R)\rangle\)가 됩니다.
+  \(\langle drive(A,R,L),load(p,A,L),drive(A,L,R),unload(p,A,R)\rangle\)가 된다.
 </p>
 
 <h2>Progression vs. Regression</h2>
@@ -210,22 +209,22 @@ title: "2-3. State Space"
 </table>
 
 <p>
-  어느 방향이 항상 더 좋은 것은 아닙니다. Progression은 successor 생성이 단순하고 현재 state의 모든 정보를 사용할 수 있지만,
-  goal과 상관없는 action까지 고려할 수 있습니다. Regression은 goal relevance를 자연스럽게 이용하지만 하나의 subgoal이
-  여러 world state를 나타내기 때문에 일반적인 action language에서는 계산이 복잡해질 수 있습니다.
+  어느 방향이 항상 더 좋은 것은 아니다. Progression은 successor 생성이 단순하고 현재 state의 모든 정보를 사용할 수 있지만,
+  goal과 상관없는 action까지 고려할 수 있다. Regression은 goal relevance를 자연스럽게 이용하지만 하나의 subgoal이
+  여러 world state를 나타내기 때문에 일반적인 action language에서는 계산이 복잡해질 수 있다.
 </p>
 
 <h2>State Space Explosion</h2>
 <p>
-  Proposition이 \(n\)개라면 이론적으로 가능한 state는 최대 \(2^n\)개입니다. FDR에서도 변수 \(v\)의 domain을
-  \(D_v\)라고 하면 가능한 complete state의 수는 최대 \(\prod_{v\in V}|D_v|\)입니다.
-  물론 이 중 많은 state는 initial state에서 reachable하지 않을 수 있지만, reachable state만으로도 매우 큰 그래프가 만들어질 수 있습니다.
+  Proposition이 \(n\)개라면 이론적으로 가능한 state는 최대 \(2^n\)개이다. FDR에서도 변수 \(v\)의 domain을
+  \(D_v\)라고 하면 가능한 complete state의 수는 최대 \(\prod_{v\in V}|D_v|\)이다.
+  물론 이 중 많은 state는 initial state에서 reachable하지 않을 수 있지만, reachable state만으로도 매우 큰 그래프가 만들어질 수 있다.
 </p>
 
 <p>
-  그렇기 때문에 실제 planner는 전체 state space를 먼저 만들지 않고 search를 진행하면서 필요한 부분만 생성합니다.
-  그리고 어떤 node를 먼저 확장해야 할지 결정하기 위해 heuristic을 사용합니다. State-space search algorithm과 heuristic을
-  실제 planner가 어떻게 사용하는지는 다음 단원인 Domain-Independent Planner에서 자세히 살펴보겠습니다.
+  따라서 실제 planner는 전체 state space를 먼저 만들지 않고 search를 진행하면서 필요한 부분만 생성한다.
+  그리고 어떤 node를 먼저 확장해야 할지 결정하기 위해 heuristic을 사용한다. State-space search algorithm과 heuristic을
+  실제 planner가 어떻게 사용하는지는 다음 단원인 Domain-Independent Planner에서 다룬다.
 </p>
 
 <h2>참고 자료</h2>

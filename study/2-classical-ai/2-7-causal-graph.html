@@ -15,20 +15,19 @@ title: "2-7. Causal Graph"
 
 <h2>개요</h2>
 <p>
-  Causal graph는 variable 사이의 인과관계, 혹은 의존성을 표현한 directed graph입니다. 
-  이전 자료 <a href="/study/2-classical-ai/2-1-problem-formulation.html">2-1 FDR planning task</a>
-  로 돌아가면, 명제는 variable, value pair로 이루어져 있다는 것을 알 수 있습니다. 하지만 이는 variable 한 개의 값을 정의한 것이고,
-  전체적인 planning task 맥락을 파악하려면 variable 전체 관계를 고려한 무언가가 필요할 것입니다. Causal graph는 variable 간의 인과 관계를 분석하여
-  그래프 형태로 표현한 것이고, causal graph의 모양을 살펴보면 전체 planning task를 위한 정보로 활용할 수 있습니다.
+  인과 그래프(causal graph)는 변수 사이의 의존성을 나타내는 방향 그래프이다.
+  앞 절의 <a href="/study/2-classical-ai/2-1-problem-formulation.html">2-1 FDR planning task</a>
+  에서 보았듯이 FDR의 사실 하나는 변수와 값의 쌍으로 나타낸다. 계획 문제 전체의 구조를 파악하려면 변수 사이의 관계도 살펴야 한다.
+  인과 그래프를 이용하면 어떤 변수의 값이 다른 변수의 변화에 관여하는지 분석할 수 있다.
 
 </p>
 
 <h2>정의</h2>
-Causal graph를 만드는 법은 간단합니다. 전체 action을 다 만들어 놓고, precondition과 eff를 비교하는 것입니다. 만약 어떤 \(var1\)이 precondition에 존재하고, 
-\(var2\)가 effect에 존재한다면, \(var1 \rightarrow var2\) 사이의 방향성-인과관계가 생깁니다. 해석하자면, 어떤 \(var2\)의 value가 변하기 위해서는 \(var1\)의 
-value가 필요하기 때문에 그래프의 엣지가 연결되는 것입니다. 또 다른 인과관계도 있습니다. 만약 어떤 variable \(var1\)이 변화할 때, 부수적인 효과(혹은 부작용) \(var2\)가 변한다면,
-\(var1\)과 \(var2\) 간의 인과관계가 없다고 말할 수 있을까요? 아닙니다. 이러한 side effect도 하나의 인과관계를 만들어 낼 수 있습니다. 즉, 어떤 액션의 effect가 \(var1\)를 바꾸는데,
-마찬가지로 \(var2\)가 effect에 있다면, 둘 사이에도 엣지가 연결 될 수 있습니다. 이걸 수학적으로 정의하면 다음과 같습니다.
+인과 그래프를 구성하려면 각 행동의 전제조건과 효과에 나타나는 변수를 비교한다. 서로 다른 두 변수 중 \(var1\)이 전제조건에 나타나고,
+\(var2\)가 효과에 나타나면 방향 간선 \(var1 \rightarrow var2\)를 둔다. 이 간선은 해당 행동으로 \(var2\)의 값을 바꾸려면 \(var1\)의 값이 전제조건을 만족해야 함을 나타낸다.
+두 변수가 같은 행동의 효과에 함께 나타나는 경우도 있다. 이때 \(var1\)의 값을 바꾸는 행동은 \(var2\)의 값도 바꿀 수 있다.
+\(var1\)과 \(var2\)의 의존성은 이 공동 효과에서 비롯된다. 이 경우 \(var1\)과
+\(var2\) 사이에 양방향으로 간선을 둔다. 이를 분석하기 위한 계획 문제의 구성 요소는 다음과 같다.
 
 <ul>
   <li><strong>Initial State</strong> – 현재 세계의 상태를 나타냄</li>
@@ -37,13 +36,11 @@ value가 필요하기 때문에 그래프의 엣지가 연결되는 것입니다
 </ul>
 
 <h2>분석</h2>
-Arc2인 경우, 두 variable 사이에는 사이클이 생깁니다. 반대로 해석하자면, \(var2\)의 side effect로 \(var1\)이 된다는 것이죠. 그리고 각각의 variable이 CG상의 노드가 
-되는 관계로, variable이 작을 수록 그래프가 작아집니다. 그렇기 때문에 STRIPS based planning task는 각 variable의 domain value가 boolean로 표현되므로, causal graph가
-복잡하게 변합니다. 
+두 번째 경우에는 두 변수 사이에 순환이 생긴다. 같은 행동이 \(var2\)를 바꿀 때 \(var1\)도 함께 바뀔 수 있기 때문이다.
+변수 하나가 그래프의 노드 하나에 대응하므로 변수 수가 적을수록 노드 수도 적다. STRIPS에서 각 조건을 별도의 불리언 변수로 표현하면 인과 그래프가 복잡해질 수 있다.
 
-그리고 causal graph안에 임의의 서브 그래프에 대해 그 둘이 connected 되어 있지 않을 수도 있습니다. 그렇게 된다면, 그 두 서브그래프 간의 인과관계가 존재하지 않다는 의미로, 
-서로 독립적으로 취급하거나, subtask decomposition을 할 수도 있습니다. 이렇듯 causal graph는 전체 문제를 분석할 수 있게 해주고, 이를 활용하여 다양한 작업,
-e.g., task decomposition, dependency graph 생성 등을 할 수 있습니다.
+인과 그래프가 서로 연결되지 않은 부분 그래프로 나뉘면, 서로 다른 부분의 변수 사이에는 직접적인 의존성이 없다.
+따라서 각 부분을 독립적인 하위 문제로 다룰 수 있다. 이러한 구조 분석은 과제 분해(task decomposition)와 의존성 그래프 생성에 활용된다.
 
 
 <div class="prevnext">
