@@ -1,0 +1,198 @@
+---
+layout: default
+title: "2-4. Plan Space"
+references:
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), §2.5 Plan-Space Search."
+    url: "https://doi.org/10.1017/CBO9781139583923"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-4. Plan Space
+</div>
+
+<h1>2-4. Plan Space</h1>
+<p class="meta">Last updated: 2026-08-22</p>
+
+<h2>From State Space to Plan Space</h2>
+<p>
+  State-space planning searches over individual states. In <strong>plan-space planning</strong>, each node is an unfinished plan. The planner identifies a missing or conflicting part and modifies the plan incrementally. This is also called <em>plan refinement planning</em>. {% include study-cite.html key="ghallab" %}</p>
+
+<p>
+  State-space planning chooses successive actions, whereas plan-space planning chooses actions and the relationships needed to achieve the goal. Actions whose relative order does not affect the result can remain unordered. This is the principle of <strong>least commitment</strong>.
+</p>
+
+<h2>Partial-Order Plan</h2>
+<p>A basic partial-order plan has the following representation.</p>
+
+<p>
+  \[
+  \mathcal{P}=(A,O,L)
+  \]
+</p>
+
+<ul>
+  <li><strong>\(A\)</strong>: the actions or steps in the plan</li>
+  <li><strong>\(O\)</strong>: ordering constraints between actions</li>
+  <li><strong>\(L\)</strong>: causal links between actions</li>
+</ul>
+
+<p>
+  Some implementations add variable-binding constraints \(B\) and write the plan as \(\mathcal{P}=(A,O,L,B)\). This lesson uses ground actions for simplicity.
+</p>
+
+<h3>Start and Finish</h3>
+<p>
+  A partial plan normally contains two special actions, \(Start\) and \(Finish\). \(Start\) has no preconditions and establishes initial state \(I\). Conversely, \(Finish\) has no effects and requires goal \(G\). For each real action \(a\), impose the following ordering constraints.
+</p>
+
+<p>
+  \[
+  Start \prec a \prec Finish
+  \]
+</p>
+
+<p>
+  Initially only \(Start\) and \(Finish\) exist. The plan is incomplete because no action yet establishes the goal required by \(Finish\).
+</p>
+
+<h2>Open Condition</h2>
+<p>
+  If no action supports precondition \(p\) of step \(a_j\), then \(p\) is an <strong>open condition</strong>. There are two ways to support it.
+</p>
+
+<ol>
+  <li>Add a new action with effect \(p\).</li>
+  <li>Reuse an existing action that establishes \(p\).</li>
+</ol>
+
+<p>
+  If action \(a_i\) establishes \(p\) for action \(a_j\), add ordering constraint \(a_i\prec a_j\) and protect \(p\), established by \(a_i\), until \(a_j\) uses it.
+</p>
+
+<h2>Causal Link</h2>
+<p>This relationship is a <strong>causal link</strong>, written as follows.</p>
+
+<p>
+  \[
+  a_i \xrightarrow{p} a_j
+  \]
+</p>
+
+<p>
+  Action \(a_i\) establishes fact \(p\) to support a precondition of \(a_j\). A causal link records why the order matters and which fact must remain true between the actions.
+</p>
+
+<h3>Logistics Example</h3>
+<p>
+  Revisit the logistics problem. Unloading requires the package to be on the truck and the truck to be at \(R\). Choosing truck \(A\) requires the following causal link.
+</p>
+
+<p>
+  \[
+  load(p,A,L) \xrightarrow{in(p,A)} unload(p,A,R)
+  \]
+</p>
+
+<p>
+  \[
+  drive(A,L,R) \xrightarrow{at(A,R)} unload(p,A,R)
+  \]
+</p>
+
+<p>
+  Truck \(A\) must arrive at \(L\) before loading. After loading, it must travel to \(R\) before unloading.
+</p>
+
+<p>
+  \[
+  drive(A,R,L) \prec load(p,A,L) \prec drive(A,L,R) \prec unload(p,A,R)
+  \]
+</p>
+
+<h2>Threat</h2>
+<p>
+  For a causal link \(a_i \xrightarrow{p} a_j\), if another action \(a_t\) deletes \(p\) and can occur between \(a_i\) and \(a_j\), then \(a_t\) <strong>threatens</strong> the link.
+</p>
+
+<p>
+  \[
+  p\in (a_t)_{del}, \qquad O\cup\{a_i\prec a_t\prec a_j\}\text{ is consistent}
+  \]
+</p>
+
+<p>
+  Consider \(drive(A,L,R)\xrightarrow{at(A,R)}unload(p,A,R)\). If \(drive(A,R,L)\) occurs again between the two actions, it deletes \(at(A,R)\) and prevents unloading. In this position \(drive(A,R,L)\) threatens the link.
+</p>
+
+<h2>Threat Resolution</h2>
+<p>Ordering constraints can resolve a threat.</p>
+
+<ul>
+  <li><strong>Promotion</strong> puts the threatening action after the consumer: \(a_j\prec a_t\).</li>
+  <li><strong>Demotion</strong> puts the threatening action before the producer: \(a_t\prec a_i\).</li>
+</ul>
+
+<p>
+  An ordering constraint is invalid if it introduces a cycle. With variables, <em>separation</em> can also resolve a threat by requiring two variables to denote different objects.
+</p>
+
+<h2>Plan Refinement</h2>
+<p>A partial-order planner typically repeats the following steps.</p>
+
+<ol>
+  <li>Select a <strong>flaw</strong> such as an open condition or threat.</li>
+  <li>Add a new action or reuse an existing one to support an open condition.</li>
+  <li>Add the necessary causal links and ordering constraints.</li>
+  <li>Resolve new threats by promotion, demotion or separation.</li>
+  <li>Refine the plan until no open conditions or threats remain.</li>
+</ol>
+
+<p>
+  A partial plan represents a solution when every precondition is supported and all threats are resolved. A total ordering satisfying the constraints is a <strong>linearization</strong>. Each linearization of a valid partial-order plan gives a sequential plan that achieves the goal.
+</p>
+
+<h2>Total Order vs. Partial Order</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>Total-Order Plan</th>
+      <th>Partial-Order Plan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Representation</td>
+      <td>One fixed action sequence</td>
+      <td>Actions and required ordering constraints</td>
+    </tr>
+    <tr>
+      <td>Independent actions</td>
+      <td>Choose one ordering</td>
+      <td>May remain unordered</td>
+    </tr>
+    <tr>
+      <td>Search node</td>
+      <td>Usually a world state</td>
+      <td>Incomplete partial plan</td>
+    </tr>
+    <tr>
+      <td>What is refined</td>
+      <td>The next action to execute in the current state</td>
+      <td>A flaw, such as an open condition or threat</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  Partial-order planning commits only to necessary orderings, preserving flexibility between independent subtasks. Because a search node contains steps, causal links and constraints, generating successors and detecting duplicates can be more complex than in state-space search. UCPOP and VHPOP are partial-order causal-link planners.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/2-3-state-space.html' | relative_url }}">2-3. State Space</a></span>
+  <span><a href="{{ '/en/study/2-classical-ai/2-5-relaxation.html' | relative_url }}">2-5. Relaxation</a> →</span>
+</div>

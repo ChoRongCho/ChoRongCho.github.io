@@ -1,0 +1,30 @@
+---
+layout: default
+title: "3. Numeric Planning"
+references:
+  - key: numeric
+    text: "A. E. Gerevini, E. Scala. An Introduction to Numeric Planning: Representation and Search Algorithms. ICAPS Summer School (2020)."
+    url: "/assets/lecture/numeric_planning_2020.pdf"
+---
+
+<div class="breadcrumb"><a href="{{ '/en/study/index.html' | relative_url }}">Study</a> › 3. Numeric Planning</div>
+<h1>3. Numeric Planning</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<p>A robot must track battery charge as well as its route. Numeric planning adds variables for resource consumption and replenishment to logical facts such as location. This chapter models a numeric problem in PDDL 2.1 and compares interval and subgoaling heuristics for forward search. {% include study-cite.html key="numeric" %}</p>
+
+<h2>Contents</h2>
+<ol start="0">
+  <li><a href="{{ '/en/study/3-numeric-planning/3-0-overview.html' | relative_url }}">Numeric Planning Overview</a> — Numeric states, preconditions, effects and resource constraints</li>
+  <li><a href="{{ '/en/study/3-numeric-planning/3-1-pddl-numeric-models.html' | relative_url }}">Numeric Models in PDDL 2.1</a> — Numeric variables, expressions, preconditions and effects</li>
+  <li><a href="{{ '/en/study/3-numeric-planning/3-2-metrics-and-fragments.html' | relative_url }}">Plan Metrics and Language Fragments</a> — Feasibility, evaluation, language restrictions and complexity</li>
+  <li><a href="{{ '/en/study/3-numeric-planning/3-3-numeric-heuristic-search.html' | relative_url }}">Forward Heuristic Search</a> — Forward search and node evaluation in numeric state spaces</li>
+  <li><a href="{{ '/en/study/3-numeric-planning/3-4-interval-relaxation.html' | relative_url }}">Interval Relaxation</a> — Interval reachability, termination and Metric-FF</li>
+  <li><a href="{{ '/en/study/3-numeric-planning/3-5-subgoaling-and-regression.html' | relative_url }}">Subgoaling and Regression</a> — Backward reasoning and the cost of repeated actions</li>
+</ol>
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/2-12-potential-heuristics.html' | relative_url }}">2-12. Potential Heuristics</a></span>
+  <span><a href="{{ '/en/study/3-numeric-planning/3-0-overview.html' | relative_url }}">3-0. Numeric Planning Overview</a> →</span>
+</div>

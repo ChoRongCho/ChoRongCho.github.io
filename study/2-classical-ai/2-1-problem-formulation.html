@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "2-1. Problem Formalisms"
+title: "2-1. 계획 문제의 형식화"
 references:
   - key: ghallab
     text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), §2.1."
@@ -9,16 +9,16 @@ references:
 
 
 <div class="breadcrumb">
-  <a href="/study/index.html">Study</a> › 
-  <a href="/study/2-classical-ai/index.html">2. Classical AI Planning</a> › 
-  2-1. Problem Formalisms
+  <a href="{{ '/study/index.html' | relative_url }}">학습 노트</a> ›
+  <a href="{{ '/study/2-classical-ai/index.html' | relative_url }}">2. 고전적 AI 계획</a> ›
+  2-1. 계획 문제의 형식화
 </div>
 
-<h1>2-1. Problem Formalisms</h1>
+<h1>2-1. 계획 문제의 형식화</h1>
 <p class="meta">마지막 업데이트: 2025-12-12</p>
 
-<h2>Transition System</h2>
-<h3>Definition</h3>
+<h2>전이 시스템</h2>
+<h3>정의</h3>
 <p>
   고전적 계획에서 <em>전이 시스템(transition system)</em>은 <em>상태 공간(state space)</em>을 나타내는 방향 그래프이다. 구성 요소는 다음과 같다. {% include study-cite.html key="ghallab" %}</p>
 
@@ -29,14 +29,14 @@ references:
 </p>
 
 <ul>
-  <li><strong>\(S\)</strong>: a finite set of states</li>
-  <li><strong>\(L\)</strong>: a finite set of trasnsition label</li>
-  <li><strong>\(T \subseteq S \times L \times S \) </strong>: a transition relation</li>
-  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: the cost function</li>
-  <li><strong>\(I \in S \)</strong>: the initial state</li>
-  <li><strong>\(S^G \subseteq S \)</strong>: the set of goal states</li>
+  <li><strong>\(S\)</strong>: 유한 상태 집합</li>
+  <li><strong>\(L\)</strong>: 전이 레이블의 유한 집합</li>
+  <li><strong>\(T \subseteq S \times L \times S \) </strong>: 전이 관계</li>
+  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: 비용 함수</li>
+  <li><strong>\(I \in S \)</strong>: 초기 상태</li>
+  <li><strong>\(S^G \subseteq S \)</strong>: 목표 상태의 집합</li>
 </ul>
-<h3>Terminology</h3>
+<h3>용어</h3>
 <p>
   상태의 개수를 \(\Theta\)의 크기(size)라 부른다. 모든 state \(s\)와 label \(l\)에 대해서 다음 상태
   \(s^\prime\)이 최대 1개만 존재하면, \(\Theta\)는 결정론적(deterministic)이라고 말한다. 모든 label에 대해서
@@ -60,7 +60,7 @@ references:
   Fikes와 Nilsson이 제안한, planning problem \(\Pi\)를 표현하기 위한 
   대표적인 계획 형식(planning formalism)이다. <br>
 </p>
-<h3>Definition</h3>
+<h3>정의</h3>
 <p>
 STRIPS는 계획 문제 \(\Pi\)를 다음과 같이 표현한다. <br>
   \[
@@ -68,11 +68,11 @@ STRIPS는 계획 문제 \(\Pi\)를 다음과 같이 표현한다. <br>
   \]
 </p>
 <ul>
-  <li><strong>\(P\)</strong>: a finite set of facts, also propositions</li>
-  <li><strong>\(A\)</strong>: a finite set of action</li>
-  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: the cost function</li>
-  <li><strong>\(I \subseteq P \)</strong>: the initial state</li>
-  <li><strong>\(S^G \subseteq S \)</strong>: the goal</li>
+  <li><strong>\(P\)</strong>: 사실(명제)의 유한 집합</li>
+  <li><strong>\(A\)</strong>: 행동의 유한 집합</li>
+  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: 비용 함수</li>
+  <li><strong>\(I \subseteq P \)</strong>: 초기 상태</li>
+  <li><strong>\(S^G \subseteq S \)</strong>: 목표</li>
 </ul>
 
 <p>
@@ -90,7 +90,7 @@ STRIPS는 계획 문제 \(\Pi\)를 다음과 같이 표현한다. <br>
   현재 상태에서 <em>Preconditions</em>가 충족될 때만 액션을 실행할 수 있으며,
   실행 결과로 <em>Add list</em>는 상태에 추가되고, <em>Delete list</em>는 상태에서 제거된다.
 </p>
-<h3>STRIPS state space</h3>
+<h3>STRIPS 상태 공간</h3>
 <p>
   STRIPS 계획 문제 \(\Pi = (P, A, c, I, G)\)의 상태 공간을 전이 시스템
   \(\Theta = (S, L, c, T, I, S^G)\)로 나타낼 때 각 구성 요소는 다음과 같다.
@@ -148,7 +148,7 @@ at(truck, Seoul)=True, at(truck, Busan)=False, ..., at(truck, Sogang)=False
 \]
 화물차와 목적지의 수가 늘어나면 가능한 상태의 수도 급격히 증가한다. 이를 보완하기 위해 1995년 SAS+라는 표현 방식이 제안되었다. FDR(Finite domain representation)은 변수와 정의역이라는 개념을 이용해서 상태 공간을 표현한다.
 
-<h3>Definition</h3>
+<h3>정의</h3>
 <p>
 FDR은 계획 문제 \(\Pi\)를 다음과 같이 표현한다. <br>
   \[
@@ -156,11 +156,11 @@ FDR은 계획 문제 \(\Pi\)를 다음과 같이 표현한다. <br>
   \]
 </p>
 <ul>
-  <li><strong>\(V\)</strong>: a finite set of variables</li>
-  <li><strong>\(A\)</strong>: a finite set of action</li>
-  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: the cost function</li>
-  <li><strong>\(I \subseteq P \)</strong>: the initial state</li>
-  <li><strong>\(G \subseteq S \)</strong>: the goal</li>
+  <li><strong>\(V\)</strong>: 변수의 유한 집합</li>
+  <li><strong>\(A\)</strong>: 행동의 유한 집합</li>
+  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: 비용 함수</li>
+  <li><strong>\(I \subseteq P \)</strong>: 초기 상태</li>
+  <li><strong>\(G \subseteq S \)</strong>: 목표</li>
 </ul>
 <p>
 각 변수 \(v \in V\)에는 정의역 \(D_v\)가 있다. PDDL에서 domain은 문제를 기술하는 공통 규칙을 가리킨다.
@@ -198,7 +198,7 @@ v = d \in D_v
 </p>
 
 
-<h3>FDR state space</h3>
+<h3>FDR 상태 공간</h3>
 <p>
 FDR로 표현한 planning task의 state space \(\Theta = (S, L, c, T, I, S^G)\)는 다음과 같이 정의할 수 있다.
 </p>
@@ -259,6 +259,6 @@ FDR로 표현한 planning task의 state space \(\Theta = (S, L, c, T, I, S^G)\)�
 
 
 <div class="prevnext">
-  <span>← <a href="/study/2-classical-ai/2-0-overview.html">2-0. Planning Overview</a></span>
-  <span><a href="/study/2-classical-ai/2-2-pddl.html">2-2. PDDL</a> →</span>
+  <span>← <a href="{{ '/study/2-classical-ai/2-0-overview.html' | relative_url }}">2-0. 계획 개요</a></span>
+  <span><a href="{{ '/study/2-classical-ai/2-2-pddl.html' | relative_url }}">2-2. PDDL</a> →</span>
 </div>

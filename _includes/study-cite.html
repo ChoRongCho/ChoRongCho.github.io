@@ -1,6 +1,6 @@
 {%- for reference in page.references -%}
   {%- if reference.key == include.key -%}
-    <a class="study-citation" href="#ref-{{ forloop.index }}" aria-label="참고문헌 {{ forloop.index }}">[{{ forloop.index }}]</a>
+    <a class="study-citation" href="#ref-{{ forloop.index }}" aria-label="{{ site.data.interface[page.lang].reference }} {{ forloop.index }}">[{{ forloop.index }}]</a>
     {%- break -%}
   {%- endif -%}
 {%- endfor -%}

@@ -1,0 +1,38 @@
+---
+layout: default
+title: "3-0. Numeric Planning Overview"
+references:
+  - key: fox-long
+    text: "M. Fox, D. Long. PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains. JAIR (2003)."
+    sections:
+      - text: "Numeric Expressions, Conditions and Effects"
+        url: "https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node3.html"
+      - text: "Plan Metrics"
+        url: "https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node4.html"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> › <a href="{{ '/en/study/3-numeric-planning/index.html' | relative_url }}">3. Numeric Planning</a> › 3-0. Numeric Planning Overview
+</div>
+<h1>3-0. Numeric Planning Overview</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>Numeric states and actions</h2>
+<p>Represent a numeric state as \(s=(P,\mathbf{x})\). Here \(P\) is the set of currently true propositions and \(\mathbf{x}\) holds values such as fuel, battery charge or load. Robots at the same location may have different applicable actions because of their battery levels.</p>
+<p>Check an action's <strong>preconditions</strong> just before execution. If a move costs \(c\) energy and the charge is \(e\), then \(e \ge c\) must hold. The <strong>effects</strong> determine the successor, with charge \(e'=e-c\) after the move. PDDL 2.1 declares charge as a numeric function and can express the precondition as <code>(&gt;= (energy ?r) 3)</code> and the effect as <code>(decrease (energy ?r) 3)</code>. {% include study-cite.html key="fox-long" %}</p>
+
+<h2>Feasibility and plan quality</h2>
+<p>For a plan to be feasible, each action's preconditions must hold at execution. A goal requiring at least two units of charge on arrival must also hold in the final state. Several feasible plans can be compared with an objective such as total energy consumed. {% include study-cite.html key="fox-long" %}</p>
+
+<h2>Logistics example · Battery charge after delivery</h2>
+<p>A loaded robot leaves warehouse A with seven units of charge. A direct move to B costs eight. Going via charging station C costs three on each leg, and charging at C adds two units. The goal is to deliver the package to B with at least two units remaining.</p>
+<ol>
+  <li><strong>Direct route.</strong> The initial charge of seven is below the required eight, so the first action is inapplicable.</li>
+  <li><strong>Detour without charging.</strong> The charge along A–C–B is \(7 \to 4 \to 1\). Both moves are possible, but the final charge misses the goal.</li>
+  <li><strong>Detour with charging at C.</strong> Moving, charging and moving yields \(7 \to 4 \to 6 \to 3\). Both the location and charge goals hold.</li>
+</ol>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/3-numeric-planning/index.html' | relative_url }}">3. Numeric Planning</a></span>
+  <span><a href="{{ '/en/study/3-numeric-planning/3-1-pddl-numeric-models.html' | relative_url }}">3-1. Numeric Models in PDDL 2.1</a> →</span>
+</div>

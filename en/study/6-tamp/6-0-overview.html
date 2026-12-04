@@ -1,0 +1,103 @@
+---
+layout: default
+title: "6-0. TAMP Overview"
+references:
+  - key: kaelbling
+    text: "L. P. Kaelbling, T. Lozano-Pérez. Domain and Plan Representation for Task and Motion Planning in Uncertain Domains. IROS Workshop on Knowledge Representation for Autonomous Robots (2011)."
+    url: "https://people.csail.mit.edu/tlp/publications/IROSKR11.pdf"
+---
+
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/6-tamp/index.html' | relative_url }}">6. Task and Motion Planning</a> ›
+  6-0. Task and Motion Planning Overview
+</div>
+
+<h1>6-0. TAMP Overview</h1>
+<p class="meta">Last updated: 2025-12-12</p>
+
+<h2>What is Task and Motion Planning?</h2>
+<p>
+Task and motion planning (TAMP) combines <b>symbolic task planning</b> and <b>geometric motion planning</b> to produce robot plans. {% include study-cite.html key="kaelbling" %}</p>
+
+<p>
+Classical planning emphasizes the logical order of actions. A robot must also check <b>physical feasibility</b>. For example, picking up an object requires the arm to reach it along a collision-free path.
+</p>
+<p>
+TAMP therefore addresses two related questions.
+</p>
+
+<ul>
+<li>Which sequence of actions should be executed? (Task planning)</li>
+<li>How can the physical robot execute each action? (Motion planning)</li>
+</ul>
+
+
+<h2>Why is TAMP Needed?</h2>
+<p>
+Many robot tasks require multiple interdependent actions as well as physical and environmental constraints.
+</p>
+
+<p>
+Moving an object to another location, for example, requires several decisions.
+</p>
+
+<ul>
+<li>Choose which object to pick first.</li>
+<li>Check whether the arm can reach it.</li>
+<li>Compute a collision-free path.</li>
+<li>Place the object at the target location.</li>
+</ul>
+
+<p>
+Because symbolic choices and feasible robot motions affect each other, the two require <b>integrated planning</b>.
+</p>
+
+
+<h2>Challenges in Task and Motion Planning</h2>
+
+<p>
+TAMP brings together high-level task choices and low-level motion, creating several challenges.
+</p>
+
+<h3>Long-horizon Planning</h3>
+<p>
+Long-horizon tasks require many sequential actions, each depending on earlier outcomes. The increased search depth can greatly expand the state space.
+</p>
+
+
+<h3>Many Object Problem</h3>
+<p>
+As the number of objects increases, combinations of pick orders, grasps and placements grow rapidly. A city, factory or kitchen represented by a 3D scene graph can contain many such choices.
+</p>
+
+<h3>Uncertainty</h3>
+<p>
+Sensing errors, uncertain object poses and failed actions make perfect models unrealistic. Robots must plan and operate under incomplete information, motivating a range of uncertainty models.
+</p>
+
+
+<h2>Applications</h2>
+
+<p>
+TAMP has applications in several areas of robotics.
+</p>
+
+<ul>
+<li>Robot manipulation</li>
+<li>Object rearrangement and assembly</li>
+<li>Autonomous logistics and warehouse robots</li>
+<li>Service robots</li>
+<li>Industrial automation</li>
+</ul>
+
+
+
+
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-tamp/index.html' | relative_url }}">6. Task and Motion Planning</a></span>
+  <span><a href="{{ '/en/study/6-tamp/6-1-paper.html' | relative_url }}">6-1. Paper 1</a> →</span>
+</div>

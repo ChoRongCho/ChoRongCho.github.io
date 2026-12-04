@@ -1,0 +1,58 @@
+---
+layout: default
+title: "1-2. First-Order Logic"
+references:
+  - key: cs188
+    text: "UC Berkeley CS188 · First-order logic notes (PDF), pp. 1–2"
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note09.pdf"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/1-introduction-to-ai/index.html' | relative_url }}">1. Introduction to AI</a> ›
+  1-2. First-Order Logic
+</div>
+
+<h1>1-2. First-Order Logic</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>Objects and relations in sentences</h2>
+<p>
+  Using separate proposition symbols for “Mina sees the moon” and “Jun sees the moon” hides the shared object. First-order logic (FOL) writes the sentences as <code>Sees(mina, moon)</code> and <code>Sees(jun, moon)</code>. Changing the observer preserves the relation and its object. {% include study-cite.html key="cs188" %}</p>
+<dl>
+  <dt><strong>Domain</strong></dt>
+  <dd>The set of objects a variable can denote. This example includes both people and celestial bodies.</dd>
+  <dt><strong>Constants, variables and functions</strong></dt>
+  <dd>The constant <code>mina</code> names a particular object. A variable such as \(x\) can denote an object in the domain. A function maps its arguments to one object: over the integers, <code>next(2)</code> denotes 3. Expressions denoting objects, including constants, variables and function applications, are <strong>terms</strong>.</dd>
+  <dt><strong>Predicate</strong></dt>
+  <dd>A predicate describes a property or a relation. Applying a predicate to terms gives atomic formulas such as <code>Person(mina)</code> and <code>Sees(mina, moon)</code>. An interpretation specifies the domain and the meanings of the symbols, determining their truth values.</dd>
+</dl>
+
+<h2>Reading quantifiers</h2>
+<p>
+  In <code>Sees(x, moon)</code> alone, \(x\) has no specified referent. Such a variable \(x\) is a <strong>free variable</strong>. Substituting <code>mina</code> for \(x\) or binding \(x\) with a <strong>quantifier</strong> gives a sentence without free variables.
+</p>
+<ul>
+  <li>\(\forall x\,(\mathrm{Person}(x) \to \mathrm{Sees}(x,\mathrm{moon}))\) means “Every person sees the moon.” For any object, if it is a person, it must see the moon.</li>
+  <li>\(\exists x\,(\mathrm{Person}(x) \land \mathrm{Sees}(x,\mathrm{moon}))\) means “At least one person sees the moon.” The same object must satisfy both predicates.</li>
+</ul>
+<p>
+  <strong>Exercise.</strong> How many people who do not see the moon are needed to refute the universal statement? One counterexample suffices. Its negation is \(\exists x\,(\mathrm{Person}(x) \land \neg\mathrm{Sees}(x,\mathrm{moon}))\), regardless of what anyone else sees.
+</p>
+
+<h2>Logistics example · Are all the boxes on one truck?</h2>
+<p>
+  Describe a loading configuration at one instant. Let \(b\) range over boxes and \(t\) over trucks. The predicate \(\mathrm{In}(b,t)\) means that box \(b\) is inside truck \(t\). The loading fact previously represented by a single symbol can now be written as <code>In(box1, truck1)</code>.
+</p>
+<ol>
+  <li>\(\forall b\,\exists t\,\mathrm{In}(b,t)\) — For each box there is at least one truck carrying it.</li>
+  <li>\(\exists t\,\forall b\,\mathrm{In}(b,t)\) — There is at least one truck carrying every box.</li>
+</ol>
+<p>
+  Suppose Box 1 is only on Truck 1 and Box 2 only on Truck 2. The first sentence is true, but no truck satisfies the second. The order of the quantifiers determines <em>whether different boxes may have different trucks</em>.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/1-introduction-to-ai/1-1-propositional-logic.html' | relative_url }}">1-1. Propositional Logic</a></span>
+  <span><a href="{{ '/en/study/1-introduction-to-ai/1-3-logical-inference.html' | relative_url }}">1-3. Logical Inference</a> →</span>
+</div>

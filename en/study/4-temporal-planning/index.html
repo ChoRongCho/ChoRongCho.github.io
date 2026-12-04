@@ -1,0 +1,40 @@
+---
+layout: default
+title: "4. Temporal Planning"
+references:
+  - key: temporal
+    text: "A. Bit-Monnot, A. Micheli. Temporal Planning. ICAPS Summer School (2020)."
+    url: "/assets/lecture/Temporal-Planning.pdf"
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), §§4.2–4.4."
+    url: "https://doi.org/10.1017/CBO9781139583923"
+  - key: bartak
+    text: "R. Barták. Temporal and Resource Planning. Planning & Scheduling (2014)."
+    url: "/assets/lecture/lecture08eng.pdf"
+  - key: timed-automata
+    text: "C. Baier, J.-P. Katoen. Principles of Model Checking (2008), §9.1 Timed Automata."
+    url: "https://mitpress.mit.edu/9780262026499/principles-of-model-checking/"
+---
+
+<div class="breadcrumb"><a href="{{ '/en/study/index.html' | relative_url }}">Study</a> › 4. Temporal Planning</div>
+<h1>4. Temporal Planning</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<p>If inspection and invoice printing start together, an order can be dispatched sooner. Temporal planning chooses actions and their start times. This chapter introduces durative actions and temporal constraints, compares state-based and timeline-based planning, then considers resource-constrained scheduling. {% include study-cite.html key="temporal" %}</p>
+
+<h2>Contents</h2>
+<ol start="0">
+  <li><a href="{{ '/en/study/4-temporal-planning/4-0-overview.html' | relative_url }}">Temporal Planning Overview</a> — Duration, endpoint conditions, concurrency and makespan</li>
+  <li><a href="{{ '/en/study/4-temporal-planning/4-1-durative-actions.html' | relative_url }}">Durative Actions and Concurrency</a> — Start and end events, invariants and required concurrency</li>
+  <li><a href="{{ '/en/study/4-temporal-planning/4-2-temporal-networks.html' | relative_url }}">Temporal Constraint Networks</a> — Point and interval relations, simple temporal networks (STNs) and consistency {% include study-cite.html key="ghallab" %}</li>
+  <li><a href="{{ '/en/study/4-temporal-planning/4-3-state-based-temporal-planning.html' | relative_url }}">State-Based Temporal Planning</a> — Forward search over events and SMT encodings</li>
+  <li><a href="{{ '/en/study/4-temporal-planning/4-4-timelines-and-chronicles.html' | relative_url }}">Timelines and Chronicles</a> — Timelines, tokens, chronicles and partial-plan refinement {% include study-cite.html key="ghallab" %} {% include study-cite.html key="bartak" %}</li>
+  <li><a href="{{ '/en/study/4-temporal-planning/4-5-resource-constrained-scheduling.html' | relative_url }}">Resource-Constrained Scheduling</a> — Planning, scheduling and capacity conflicts {% include study-cite.html key="bartak" %}</li>
+</ol>
+<p>Optional reading · After Lesson 4-1, explore how timed automata represent clocks and timing constraints. {% include study-cite.html key="timed-automata" %}</p>
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/3-numeric-planning/3-5-subgoaling-and-regression.html' | relative_url }}">3-5. Subgoaling and Regression</a></span>
+  <span><a href="{{ '/en/study/4-temporal-planning/4-0-overview.html' | relative_url }}">4-0. Temporal Planning Overview</a> →</span>
+</div>

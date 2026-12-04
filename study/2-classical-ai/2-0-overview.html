@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "2-0. AI Planning"
+title: "2-0. AI 계획"
 references:
   - key: ghallab
     text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), 제1–2장."
@@ -9,15 +9,15 @@ references:
 
 
 <div class="breadcrumb">
-  <a href="/study/index.html">Study</a> › 
-  <a href="/study/2-classical-ai/index.html">2. Classical AI Planning</a> › 
-  2-0. Planning Overview
+  <a href="{{ '/study/index.html' | relative_url }}">학습 노트</a> ›
+  <a href="{{ '/study/2-classical-ai/index.html' | relative_url }}">2. 고전적 AI 계획</a> ›
+  2-0. 계획 개요
 </div>
 
-<h1>2-0. Planning Overview</h1>
+<h1>2-0. 계획 개요</h1>
 <p class="meta">마지막 업데이트: 2025-12-12</p>
 
-<h2>What is Planning?</h2>
+<h2>계획이란 무엇인가?</h2>
 <p> 계획(planning)이란 <b>목표를 달성하기 위해 수행할 행동과 그 순서를 미리 정하는 과정</b>이다.
     인공지능에서는 목표를 달성할 수 있는 행동의 조합을 검토하고,
      그 결과를 예측하며, 그중 가장 적절한 행동 순서를 선택한다. {% include study-cite.html key="ghallab" %}</p>
@@ -30,7 +30,7 @@ references:
 <p> AI 계획에서는 컴퓨터가 논리적 규칙과 모델을 이용해 이 과정을 수행한다. </p>
 
 
-<h2>Why Do We Need Planning?</h2>
+<h2>계획이 필요한 이유</h2>
 <p> 컵을 집거나 책상을 정리하는 등 일상적인 행동은 명시적인 계획을 세우지 않고도 수행할 수 있다.
   다음과 같이 <b>새롭고 복잡하며 제약이 많은 문제</b>에서는 계획이 필요하다. </p>
 <ul> 
@@ -44,7 +44,7 @@ references:
 
 
 
-<h2>Domain-Independent Planning</h2>
+<h2>도메인 독립적 계획</h2>
 <p> <b>도메인 독립적 계획(domain-independent planning)</b>에서는 여러 문제 분야에 동일한 계획 알고리즘을 적용한다. </p>
 <p> 이 방식에서는 <b>PDDL과 같은 언어</b>로 문제의 규칙과 모델을 기술하면,
   플래너가 그 규칙을 기반으로 자동으로 계획을 생성한다. </p>
@@ -58,7 +58,7 @@ references:
 
 
 
-<h2>Classical AI Planning vs. Modern Planning Approaches</h2>
+<h2>고전적 AI 계획과 현대 계획 기법의 비교</h2>
 
 <p>
 고전적인 AI Planning은 <b>Restricted Model</b>을 기반으로 한다.
@@ -89,6 +89,6 @@ LLM 기반 계획 등 다양한 현대적 방법들이 복잡한 계획 문제�
 
 
 <div class="prevnext">
-  <span>← <a href="/study/2-classical-ai/index.html">2. Classical AI Planning</a></span>
-  <span><a href="/study/2-classical-ai/2-1-problem-formulation.html">2-1. Problem Formalisms</a> →</span>
+  <span>← <a href="{{ '/study/2-classical-ai/index.html' | relative_url }}">2. 고전적 AI 계획</a></span>
+  <span><a href="{{ '/study/2-classical-ai/2-1-problem-formulation.html' | relative_url }}">2-1. 계획 문제의 형식화</a> →</span>
 </div>

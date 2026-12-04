@@ -3,3 +3,13 @@ markdown: kramdown
 theme: null
 plugins:
   - jekyll-redirect-from
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: ko
+  - scope:
+      path: "en"
+    values:
+      lang: en

@@ -1,0 +1,54 @@
+---
+layout: default
+title: "2. Classical AI"
+references:
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), Chapter 2."
+    url: "https://doi.org/10.1017/CBO9781139583923"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> › 2. Classical AI Planning
+</div>
+
+<h1>2. Classical AI Planning</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>Objectives</h2>
+<p>
+  Classical AI planning finds an <em>action sequence (plan)</em> from an initial state to a goal in a <em>deterministic transition system</em> described using <strong>first-order logic</strong>. The tasks here have <strong>one fully known initial state</strong> and assume a <strong>deterministic, static, discrete, single-agent environment</strong>. Actions execute one at a time, making a plan an <em>ordered sequence</em>. {% include study-cite.html key="ghallab" %}</p>
+<small>
+  <ul>
+    <li><strong>Deterministic</strong>: the same action in the same state produces the same result.</li>
+    <li><strong>Static</strong>: the environment does not change unless the agent acts.</li>
+    <li><strong>Discrete</strong>: states and actions are finite and distinguishable.</li>
+    <li><strong>Single-agent</strong>: one agent carries out the plan.</li>
+    <li><strong>Sequential</strong>: actions execute one after another.</li>
+  </ul>
+</small>
+
+<p>
+  <strong>PlanEx</strong> asks whether a plan exists. <strong>PlanOpt</strong> seeks an optimal path. For general propositional STRIPS tasks, plan existence and the decision version of bounded plan length are <em>PSPACE-complete</em>.
+</p>
+
+<p>
+  A central challenge is efficient exploration of the <strong>search space</strong>. Different <strong>knowledge representations</strong> and <strong>heuristic search methods</strong> address it. Lesson 2-5 ignores delete effects, Lesson 2-11 uses shortest paths between groups of states, and Lesson 2-12 weights facts true in a state. Their closing logistics examples use the same initial state to show which action costs each estimate retains.
+</p>
+
+
+<h2>Contents</h2>
+<ol start="0">
+  <li><a href="{{ '/en/study/2-classical-ai/2-0-overview.html' | relative_url }}">Planning Overview</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-1-problem-formulation.html' | relative_url }}">Problem Formalisms</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-2-pddl.html' | relative_url }}">PDDL</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-3-state-space.html' | relative_url }}">State Space</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-4-plan-space.html' | relative_url }}">Plan Space</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-5-relaxation.html' | relative_url }}">Relaxation</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-6-planning-graph.html' | relative_url }}">Planning Graph</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-7-causal-graph.html' | relative_url }}">Causal Graph</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-8-domain-transition-graph.html' | relative_url }}">Domain Transition Graph</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-9-landmarks.html' | relative_url }}">Landmarks</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-10-complexity.html' | relative_url }}">Complexity</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-11-abstraction-heuristics.html' | relative_url }}">Abstraction Heuristics</a></li>
+  <li><a href="{{ '/en/study/2-classical-ai/2-12-potential-heuristics.html' | relative_url }}">Potential Heuristics</a></li>
+</ol>

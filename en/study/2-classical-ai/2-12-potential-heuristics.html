@@ -1,0 +1,78 @@
+---
+layout: default
+title: "2-12. Potential Heuristics"
+references:
+  - key: potentials
+    text: "Seipp·Pommerening·Helmert, New Optimization Functions for Potential Heuristics"
+    url: "https://ai.dmi.unibas.ch/papers/seipp-et-al-icaps2015.pdf"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-12. Potential Heuristics
+</div>
+
+<h1>2-12. Potential Heuristics</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>Assigning weights to facts</h2>
+<p>
+  A <strong>potential heuristic</strong> estimates remaining cost by summing weights of facts true in the current state. Let \(w_{v,d}\) be the weight of the fact that finite-domain variable \(v\) has value \(d\). The potential of state \(s\) is then:
+</p>
+<p>\[
+  \Phi(s)=\sum_{v\in V}w_{v,s(v)}.
+\]</p>
+<p>
+  Each variable contributes only its current value, and weights may be negative. When an action changes one variable from \(d\) to \(e\), the potential decreases by \(w_{v,d}-w_{v,e}\). Terms for other variables cancel. The weights must ensure that an action's decrease in potential never exceeds its cost.
+</p>
+
+<h2>When the potential is a lower bound</h2>
+<p>Let \(c(a)\ge 0\) denote nonnegative action costs and \(G\) the set of goal states. Two sets of constraints suffice.</p>
+<ul>
+  <li>Every goal state \(g\in G\) satisfies \(\Phi(g)\le 0\). If the goal specifies only some variables, this must hold for every completion of the others.</li>
+  <li>For every transition \(s\xrightarrow{a}s'\), require \(\Phi(s)-\Phi(s')\le c(a)\). This is the <strong>consistency</strong> condition.</li>
+</ul>
+<p>
+  Choose a plan from \(s=s_0\) to \(s_k\in G\). Adding the transition inequalities cancels intermediate potentials.
+</p>
+<p>\[
+  \Phi(s_0) \le \sum_{i=0}^{k-1}c(a_i)+\Phi(s_k)
+             \le \sum_{i=0}^{k-1}c(a_i).
+\]</p>
+<p>
+  The result holds for every plan, including an optimal plan, so \(\Phi(s)\le h^*(s)\). For a nonnegative estimate, use \(h(s)=\max(0,\Phi(s))\). The constant zero is also a consistent lower bound, so the maximum preserves both properties.
+</p>
+
+<h2>Choosing weights by linear programming</h2>
+<p>
+  The inequalities are linear in the unknown weights \(w_{v,d}\). Setting every weight to zero satisfies them but gives no guidance. One objective is to <strong>maximize the initial potential \(\Phi(s_0)\)</strong>. To favor several states, maximize the average over a sample instead. The objective selects which estimates to improve, while the constraints guarantee admissibility.
+</p>
+<p>
+  Solve for weights before search. During search, evaluate a state by adding weights of its current facts. Several potentials optimized for different objectives can be combined by taking their maximum. {% include study-cite.html key="potentials" %}
+</p>
+
+<h2>Logistics example · Weighting loading and unloading</h2>
+<p>
+  The package starts at \(L\), both trucks at \(R\), and the goal requires the package on the ground at \(R\). Driving, loading and unloading each cost one. Fix all truck-location weights at zero. Only the four weights for package locations \(L,A,B,R\) remain.
+</p>
+<table>
+  <thead>
+    <tr><th scope="col">Choice of weights</th><th scope="col">\(w_L\)</th><th scope="col">\(w_A\)</th><th scope="col">\(w_B\)</th><th scope="col">\(w_R\)</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Count one unloading action</th><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><th scope="row">Count both loading and unloading</th><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+  </tbody>
+</table>
+<p>
+  Loading truck \(A\) requires \(w_L-w_A\le 1\), and unloading at \(R\) requires \(w_A-w_R\le 1\). Adding the inequalities and applying \(w_R\le 0\) gives \(w_L\le 2\). Truck \(B\) yields the same bound. The second row attains it: driving leaves the potential unchanged, and no load or unload decreases it by more than one. These weights maximize the initial potential subject to the constraints.
+</p>
+<p>
+  Along an optimal plan, the potentials in the second row are \(2\to2\to1\to1\to0\), while the true remaining costs are \(4\to3\to2\to1\to0\). The two drives are invisible to the potential: an empty truck goes to \(L\) and a loaded truck returns to \(R\). These weights agree everywhere with <a href="{{ '/en/study/2-classical-ai/2-11-abstraction-heuristics.html' | relative_url }}">the package-location PDB in Lesson 2-11</a>. The PDB obtains its values from shortest paths, while the potential uses action-cost inequalities.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/2-11-abstraction-heuristics.html' | relative_url }}">2-11. Abstraction Heuristics</a></span>
+  <span><a href="{{ '/en/study/3-numeric-planning/index.html' | relative_url }}">3. Numeric Planning</a> →</span>
+</div>

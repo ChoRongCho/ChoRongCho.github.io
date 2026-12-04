@@ -1,0 +1,88 @@
+---
+layout: default
+title: "2-11. Abstraction Heuristics"
+references:
+  - key: pdb
+    text: "University of Basel · Pattern database lecture notes"
+    url: "https://ai.dmi.unibas.ch/_files/teaching/hs24/po/slides/po-e06-handout4.pdf"
+  - key: merge-shrink
+    text: "Helmert et al., Merge-and-Shrink Abstraction"
+    url: "https://fai.cs.uni-saarland.de/hoffmann/papers/jacm14.pdf"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-11. Abstraction Heuristics
+</div>
+
+<h1>2-11. Abstraction Heuristics</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>Goal distances in a smaller state space</h2>
+<p>
+  Let \(h^*(s)\) denote the minimum remaining cost from state \(s\). Knowing it everywhere would make following an optimal path easy, but computing it may be as difficult as solving the original task. An <strong>abstraction heuristic</strong> groups states into a smaller graph and uses shortest paths in that graph to guide search.
+</p>
+<p>
+  Suppose \(\alpha\) maps each state \(s\) to \(\alpha(s)\). Every concrete transition \(s \xrightarrow{a} s'\) must have a corresponding abstract transition costing at most \(c(a)\), and \(G_\alpha\) must include the image of every concrete goal. Every concrete plan then induces an abstract path. The abstract minimum cost is a lower bound on the concrete minimum.
+</p>
+<p>\[
+  h_\alpha(s) = \operatorname{dist}\bigl(\alpha(s), G_\alpha\bigr) \le h^*(s).
+\]</p>
+<p>
+  A heuristic that never overestimates the optimal cost is <strong>admissible</strong>. An abstract path may enter a group through one concrete state and leave through another, creating a shortcut. Conversely, if even the abstract graph offers no path to the goal, the concrete state cannot reach it either.
+</p>
+
+<h2>Pattern Database</h2>
+<p>
+  A subset \(P\) of finite-domain variables is a <strong>pattern</strong>. The projection \(\alpha_P(s)=s|_P\) retains only the values of variables in \(P\) and the preconditions and effects involving them. Actions that change no retained variable become self-loops and cannot shorten goal distances when action costs are nonnegative. {% include study-cite.html key="pdb" %}</p>
+<ol>
+  <li>Assign distance zero to every abstract state that satisfies the projected goal.</li>
+  <li>Search backward from these states. Use breadth-first search for unit costs or Dijkstra's algorithm for general nonnegative costs.</li>
+  <li>This distance table is the <strong>pattern database (PDB)</strong>. During search, project the current state and look up its entry.</li>
+</ol>
+<p>
+  Adding variables can preserve more preconditions. However, the table can have up to \(\prod_{v\in P}|D_v|\) entries. Pattern selection balances the benefit of tracking interacting variables against storage requirements.
+</p>
+
+<h2>Merge-and-Shrink</h2>
+<p>
+  <strong>Merge-and-shrink</strong> starts with one transition system per variable. Merging synchronizes two systems on action labels. A merged system can represent an action that changes one variable while requiring a particular value of another. Shrinking groups states and preserves transitions between groups. After repeating these operations, compute goal distances in the final graph. {% include study-cite.html key="merge-shrink" %}</p>
+<p>
+  A PDB groups states by the values of selected variables. Merge-and-shrink can also choose which combinations to distinguish after merging. The merge order and shrinking choices can yield different estimates under the same memory budget.
+</p>
+
+<h2>Combining abstractions</h2>
+<p>
+  The maximum of admissible estimates remains a lower bound. Simply adding them may charge the same action more than once. <strong>Cost partitioning</strong> allocates the cost of each action \(a\) among the abstractions. If \(c_i(a)\ge 0\) and \(\sum_i c_i(a)\le c(a)\), summing abstract distances computed with their respective shares preserves admissibility.
+</p>
+
+<h2>Logistics example · Two ways to group the same 16 states</h2>
+<p>
+  In the <a href="{{ '/en/study/2-classical-ai/2-3-state-space.html' | relative_url }}">state space from Lesson 2-3</a>, the package is at \(L\) and both trucks \(A,B\) are at \(R\). The goal is to unload the package at \(R\). Driving, loading and unloading each cost one. Projecting onto the package location reduces 16 concrete states to four entries.
+</p>
+<table>
+  <thead><tr><th scope="col">Package location</th><th scope="col">Remaining abstract actions</th><th scope="col">PDB value</th></tr></thead>
+  <tbody>
+    <tr><td>\(L\)</td><td>Load, then unload at \(R\)</td><td>2</td></tr>
+    <tr><td>In truck \(A\)</td><td>Unload at \(R\)</td><td>1</td></tr>
+    <tr><td>In truck \(B\)</td><td>Unload at \(R\)</td><td>1</td></tr>
+    <tr><td>\(R\)</td><td>Goal reached</td><td>0</td></tr>
+  </tbody>
+</table>
+<p>
+  The illustration also has four groups. When the package is at \(L\), it distinguishes whether any truck is at \(L\). Once the package is loaded, the abstraction ignores the truck's identity and location. The three letters encode the locations of the package and trucks \(A\) and \(B\).
+</p>
+<figure class="study-figure">
+  <img src="{{ '/assets/images/projects/personal/logistics-abstraction.png' | relative_url }}" width="793" height="492"
+       alt="Abstract transition graph with three edges from the initial state LRR through the ready-to-load and loaded groups to the goal group">
+  <figcaption>Reaching the goal group from the initial group requires at least three transitions between groups.</figcaption>
+</figure>
+<p>
+  The package PDB estimates 2 at the initial state, while the illustrated abstraction estimates 3. The latter retains the empty trip to \(L\), but the return trip to \(R\) after loading stays within one group. Both drives are necessary in the concrete problem, whose optimal cost is 4.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/2-10-complexity.html' | relative_url }}">2-10. Complexity</a></span>
+  <span><a href="{{ '/en/study/2-classical-ai/2-12-potential-heuristics.html' | relative_url }}">2-12. Potential Heuristics</a> →</span>
+</div>

@@ -1,0 +1,91 @@
+---
+layout: default
+title: "1-1. Propositional Logic"
+references:
+  - key: cs188
+    text: "UC Berkeley CS188 · Propositional logic notes (PDF)"
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note08.pdf"
+  - key: knights
+    text: "Harvard CS50 AI · Knights logic puzzle"
+    url: "https://cs50.harvard.edu/ai/projects/1/knights/"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/1-introduction-to-ai/index.html' | relative_url }}">1. Introduction to AI</a> ›
+  1-1. Propositional Logic
+</div>
+
+<h1>1-1. Propositional Logic</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>Knowledge Representation &amp; Reasoning</h2>
+<p>
+  Amy, Bob and Cal each either always tell the truth or always lie. They make the following statements.
+</p>
+<ul>
+  <li>Amy: “Bob is a liar.”</li>
+  <li>Bob: “Cal is a liar.”</li>
+  <li>Cal: “Amy and Bob are both liars.”</li>
+</ul>
+<p>
+  Who is telling the truth? Translating the statements into symbols is <strong>knowledge representation</strong>. Deriving an answer is <strong>inference</strong>. First define the symbols needed for the problem.
+</p>
+
+<h2>Propositions and connectives</h2>
+<p>
+  A <strong>proposition</strong> is a statement that can be true or false, such as “It is raining today.” Propositional logic can represent the whole statement by \(P\). A statement such as \(P\) that is not decomposed into smaller logical expressions is an <strong>atomic proposition</strong>. The rules for combining atoms, parentheses and connectives form the <strong>syntax</strong>. {% include study-cite.html key="cs188" %}</p>
+<ul>
+  <li>\(\neg P\) (negation) is true when \(P\) is false.</li>
+  <li>\(P \land Q\) (conjunction) requires both operands to be true. \(P \lor Q\) (disjunction) requires at least one.</li>
+  <li>\(P \to Q\) (implication) is false only when \(P\) is true and \(Q\) is false.</li>
+  <li>\(P \leftrightarrow Q\) (biconditional) holds when the two operands have the same truth value, including when both are false.</li>
+</ul>
+
+<h2>Interpretations and counterexamples</h2>
+<p>
+  An <strong>interpretation</strong> assigns a truth value to each atom. An interpretation that makes a sentence true is a <strong>model</strong> of that sentence. A tautology is true in every interpretation (equivalent to \(\top\)), and a contradiction is false in every interpretation (equivalent to \(\bot\)). Expressions are logically equivalent when their values agree in every interpretation. For example, \((P \to Q) \equiv (\neg P \lor Q)\). Here \(\equiv\) expresses equivalence between formulas, whereas \(\leftrightarrow\) joins two formulas into a new one.
+</p>
+<p>
+  Take “Changmin is hungry” and “There is a hamburger on the table” as <strong>premises</strong>. Do they entail the <strong>conclusion</strong> “Changmin eats the hamburger”? He might wait for a friend instead. A single <strong>counterexample</strong> in which the premises are true and the conclusion is false disproves entailment.
+</p>
+
+<h2>Solving the puzzle with a truth table</h2>
+<p>
+  Let \(A, B, C\) mean that Amy, Bob and Cal, respectively, tell the truth. Each person's statement must be true exactly when that person is truthful, so use a biconditional.
+</p>
+<ul>
+  <li>Amy's constraint is \(A \leftrightarrow \neg B\).</li>
+  <li>Bob's constraint is \(B \leftrightarrow \neg C\).</li>
+  <li>Cal's constraint is \(C \leftrightarrow (\neg A \land \neg B)\).</li>
+</ul>
+<table class="truth-table">
+  <caption>Finding interpretations that satisfy all three constraints</caption>
+  <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><td>False</td><td>False</td><td>False</td><td>Amy's constraint fails</td></tr>
+    <tr><td>False</td><td>False</td><td>True</td><td>Amy's constraint fails</td></tr>
+    <tr><td>False</td><td>True</td><td>False</td><td><strong>All satisfied</strong></td></tr>
+    <tr><td>False</td><td>True</td><td>True</td><td>Bob's constraint fails</td></tr>
+    <tr><td>True</td><td>False</td><td>False</td><td>Bob's constraint fails</td></tr>
+    <tr><td>True</td><td>False</td><td>True</td><td>Cal's constraint fails</td></tr>
+    <tr><td>True</td><td>True</td><td>False</td><td>Amy's constraint fails</td></tr>
+    <tr><td>True</td><td>True</td><td>True</td><td>Amy's constraint fails</td></tr>
+  </tbody>
+</table>
+<p>
+  In the remaining row, only Bob tells the truth. Bob correctly identifies Cal as a liar, while Cal incorrectly calls Bob a liar. Substitution checks all three statements simultaneously. The Knights exercise offers related puzzles. {% include study-cite.html key="knights" %}
+</p>
+
+<h2>Logistics example · Locating a box from two observations</h2>
+<p>
+  At a single instant, let \(L\) mean “Box 1 is on Truck 1,” \(A\) mean “Truck 1 is at warehouse A,” and \(S\) mean “Box 1 is at A.” The rule that a box inside a truck shares its warehouse location is \((L \land A) \to S\). When the observations \(L, A\) hold, a row with \(S\) false violates the rule. The box must be at A.
+</p>
+<p>
+  <strong>Exercise.</strong> Does the truck location \(A\) alone determine the box location? The rule remains true when both \(L\) and \(S\) are false. More boxes and trucks would require a new proposition for each combination. The next lesson represents the relationship with a predicate whose arguments can name different objects.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/1-introduction-to-ai/1-0-agent.html' | relative_url }}">1-0. Agent Overview</a></span>
+  <span><a href="{{ '/en/study/1-introduction-to-ai/1-2-first-order-logic.html' | relative_url }}">1-2. First-Order Logic</a> →</span>
+</div>

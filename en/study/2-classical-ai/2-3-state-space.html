@@ -1,0 +1,206 @@
+---
+layout: default
+title: "2-3. State Space"
+references:
+  - key: progression
+    text: "Progression and Regression — Saarland University"
+    url: "https://fai.cs.uni-saarland.de/teaching/winter18-19/planning-material/planning06-progression-and-regression-post-handout.pdf"
+  - key: strips
+    text: "Formalization of STRIPS in Situation Calculus — John McCarthy"
+    url: "https://www-formal.stanford.edu/jmc/strips/strips.html"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-3. State Space
+</div>
+
+<h1>2-3. State Space</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>Planning as Search</h2>
+<p>
+  Previous lessons represented planning tasks with transition systems, STRIPS and FDR. Each representation gives a graph search problem: nodes represent states and directed edges represent applicable actions and their outcomes. A plan is a path from the initial state to a goal state.
+</p>
+
+<p>
+  Let \(\Pi=(P,A,c,I,G)\) denote a planning task. Although the set of STRIPS states is \(S=2^P\), the planner need not enumerate \(2^P\) in advance. It can generate successors on demand by applying actions to the current state. This is an implicit state space.
+</p>
+
+<h3>Search Node and World State</h3>
+<p>
+  A search node represents a world state but can also store a parent, the action taken, path cost \(g(n)\) and heuristic value \(h(n)\). Different action sequences can therefore produce distinct nodes for the same world state.
+</p>
+
+<h2>Progression</h2>
+<p>
+  <strong>Progression</strong> starts at the initial state and applies actions forward. Action \(a\) is applicable in state \(s\) if all its preconditions hold. {% include study-cite.html key="progression" %}</p>
+
+<p>
+  \[
+  a_{pre} \subseteq s
+  \]
+</p>
+
+<p>
+  Compute the successor by removing the delete list and adding the add list. {% include study-cite.html key="strips" %}</p>
+
+<p>
+  \[
+  \gamma(s,a)=(s \setminus a_{del}) \cup a_{add}
+  \]
+</p>
+
+<p>
+  The initial state \(I\) is the root. When the current state satisfies \(G \subseteq s\), the actions on the path from root to goal form a plan.
+</p>
+
+<h3>Logistics Example</h3>
+<p>
+  Consider locations \(L\) and \(R\), trucks \(A\) and \(B\), and package \(p\). The package begins at \(L\) and both trucks at \(R\). The goal is to use either truck to deliver the package to \(R\).
+</p>
+
+<figure class="study-figure">
+  <img src="{{ '/assets/images/LogisticsExample.png' | relative_url }}"
+       alt="Logistics problem in which truck A or B must carry a package from L on the left to R on the right">
+  <figcaption>Delivering a package from L to R with one of two trucks</figcaption>
+</figure>
+
+<p>
+  \[
+  I=\{at(p,L),\;at(A,R),\;at(B,R)\}, \qquad G=\{at(p,R)\}
+  \]
+</p>
+
+<p>The task has three action schemas.</p>
+
+<ul>
+  <li><strong>drive(t,x,y)</strong> requires \(at(t,x)\) and moves truck \(t\) from \(x\) to \(y\).</li>
+  <li><strong>load(p,t,x)</strong> requires \(at(p,x)\) and \(at(t,x)\) and establishes \(in(p,t)\).</li>
+  <li><strong>unload(p,t,x)</strong> requires \(in(p,t)\) and \(at(t,x)\) and establishes \(at(p,x)\).</li>
+</ul>
+
+<p>
+  The diagram shows the resulting state space. Each three-letter label gives <strong>the package location, Truck A's location and Truck B's location</strong>. The package can be at \(L\) or \(R\) or inside truck \(A\) or \(B\), so the first letter comes from \(L,R,A,B\). Examples follow.
+</p>
+
+<ul>
+  <li><strong>LRR</strong>: the initial state, with the package at \(L\) and trucks \(A\) and \(B\) both at \(R\)</li>
+  <li><strong>ALR</strong>: the package is inside truck \(A\), truck \(A\) is at \(L\) and truck \(B\) is at \(R\)</li>
+  <li><strong>RRL</strong>: a goal state with the package and truck \(A\) at \(R\) and truck \(B\) at \(L\)</li>
+</ul>
+
+<figure class="study-figure study-figure-wide">
+  <img src="{{ '/assets/images/LogisticsStateSpace.png' | relative_url }}"
+       alt="State-space graph showing the reachable states of the logistics problem">
+  <figcaption>The logistics state space. Green nodes are goal states with the package delivered to R.</figcaption>
+</figure>
+
+<p>
+  There are four package locations and two locations per truck, giving \(4\times2\times2=16\) states. The green nodes \(RLL,RLR,RRL,RRR\) start with \(R\) and thus satisfy \(at(p,R)\). The planner can reach any state satisfying the goal condition.
+</p>
+
+<p>Progression yields the following sequence.</p>
+
+<ol>
+  <li>\(s_0=LRR\): initial state</li>
+  <li>\(s_1=LLR\): \(drive(A,R,L)\)</li>
+  <li>\(s_2=ALR\): \(load(p,A,L)\)</li>
+  <li>\(s_3=ARR\): \(drive(A,L,R)\)</li>
+  <li>\(s_4=RRR\): \(unload(p,A,R)\)</li>
+</ol>
+
+<p>
+  Thus \(\pi=\langle drive(A,R,L),load(p,A,L),drive(A,L,R),unload(p,A,R)\rangle\) is a solution plan. Truck \(B\) gives a symmetric solution. Progression is straightforward, but the branching factor can grow because applicable actions unrelated to the goal also generate successors.
+</p>
+
+<h2>Regression</h2>
+<p>
+  <strong>Regression</strong> starts from the goal and asks what must have held immediately beforehand. Its search node is a <strong>subgoal</strong> that may be satisfied by several complete world states.
+</p>
+
+<p>
+  To choose action \(a\) as the last step for subgoal \(g\), \(a\) must establish at least one required fact. The action must not delete a required fact.
+</p>
+
+<p>
+  \[
+  a_{add}\cap g \neq \emptyset, \qquad a_{del}\cap g=\emptyset
+  \]
+</p>
+
+<p>Under these conditions, STRIPS regression is computed as follows.</p>
+
+<p>
+  \[
+  R(g,a)=(g\setminus a_{add})\cup a_{pre}
+  \]
+</p>
+
+<p>Work backward from the goal in the logistics problem.</p>
+
+<ol>
+  <li>\(g_0=\{at(p,R)\}\)</li>
+  <li>Regressing through \(unload(p,A,R)\) yields \(g_1=\{in(p,A),at(A,R)\}\)</li>
+  <li>Regressing through \(drive(A,L,R)\) yields \(g_2=\{in(p,A),at(A,L)\}\)</li>
+  <li>Regressing through \(load(p,A,L)\) yields \(g_3=\{at(p,L),at(A,L)\}\)</li>
+  <li>Regressing through \(drive(A,R,L)\) yields \(g_4=\{at(p,L),at(A,R)\}\)</li>
+</ol>
+
+<p>
+  The final subgoal \(g_4\) holds in the initial state \(I\). The initial fact \(at(B,R)\) is irrelevant to the goal and never appears in the regression. Because regression selects actions backward, reversing the choices gives the plan \(\langle drive(A,R,L),load(p,A,L),drive(A,L,R),unload(p,A,R)\rangle\).
+</p>
+
+<h2>Progression vs. Regression</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>Progression</th>
+      <th>Regression</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Direction</td>
+      <td>From initial state toward goal</td>
+      <td>From goal toward initial state</td>
+    </tr>
+    <tr>
+      <td>Search node</td>
+      <td>Complete world state</td>
+      <td>Subgoal or set of states</td>
+    </tr>
+    <tr>
+      <td>Action selection</td>
+      <td>Applicable in the current state</td>
+      <td>Relevant to and consistent with the current subgoal</td>
+    </tr>
+    <tr>
+      <td>Characteristics</td>
+      <td>Direct calculation of successors</td>
+      <td>Focus on actions relevant to the goal</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  Progression makes it easy to generate successors from a complete state but may consider irrelevant actions. Regression exploits goal relevance, although reasoning about a subgoal representing multiple world states can be more complex in expressive action languages.
+</p>
+
+<h2>State Space Explosion</h2>
+<p>
+  With \(n\) propositions there are at most \(2^n\) states. In FDR, if variable \(v\) has domain \(D_v\), the number of complete states is at most \(\prod_{v\in V}|D_v|\). Some are unreachable, but the reachable subgraph alone may still be very large.
+</p>
+
+<p>
+  Planners typically generate states as needed. A heuristic estimate of remaining cost guides node expansion. Compare estimates for the same logistics problem in <a href="{{ '/en/study/2-classical-ai/2-5-relaxation.html' | relative_url }}">Lesson 2-5 on delete relaxation</a>, <a href="{{ '/en/study/2-classical-ai/2-11-abstraction-heuristics.html' | relative_url }}">Lesson 2-11 on abstraction</a> and <a href="{{ '/en/study/2-classical-ai/2-12-potential-heuristics.html' | relative_url }}">Lesson 2-12 on potentials</a>.
+</p>
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/2-2-pddl.html' | relative_url }}">2-2. PDDL</a></span>
+  <span><a href="{{ '/en/study/2-classical-ai/2-4-plan-space.html' | relative_url }}">2-4. Plan Space</a> →</span>
+</div>

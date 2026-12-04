@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "2-4. Plan Space"
+title: "2-4. 계획 공간"
 references:
   - key: ghallab
     text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), §2.5 Plan-Space Search."
@@ -8,15 +8,15 @@ references:
 ---
 
 <div class="breadcrumb">
-  <a href="/study/index.html">Study</a> ›
-  <a href="/study/2-classical-ai/index.html">2. Classical AI Planning</a> ›
-  2-4. Plan Space
+  <a href="{{ '/study/index.html' | relative_url }}">학습 노트</a> ›
+  <a href="{{ '/study/2-classical-ai/index.html' | relative_url }}">2. 고전적 AI 계획</a> ›
+  2-4. 계획 공간
 </div>
 
-<h1>2-4. Plan Space</h1>
+<h1>2-4. 계획 공간</h1>
 <p class="meta">마지막 업데이트: 2026-08-22</p>
 
-<h2>From State Space to Plan Space</h2>
+<h2>상태 공간에서 계획 공간으로</h2>
 <p>
   State-space planning에서는 하나의 state를 search node로 사용하고, action을 적용하여 다음 state를 생성했다.
   반면 <strong>plan-space planning</strong>에서는 아직 완성되지 않은 partial plan 자체가 하나의 search node가 된다.
@@ -29,7 +29,7 @@ references:
   이러한 원칙을 <strong>least commitment</strong>라고 부른다.
 </p>
 
-<h2>Partial-Order Plan</h2>
+<h2>부분 순서 계획</h2>
 <p>가장 기본적인 partial-order plan은 다음과 같이 표현할 수 있다.</p>
 
 <p>
@@ -49,7 +49,7 @@ references:
   표현하기도 한다. 여기서는 구조를 단순하게 설명하기 위해 ground action만 사용한다.
 </p>
 
-<h3>Start and Finish</h3>
+<h3>시작 행동과 종료 행동</h3>
 <p>
   Partial plan에는 보통 두 개의 특별한 action, \(Start\)와 \(Finish\)를 둔다.
   \(Start\)는 precondition이 없고 initial state \(I\)를 effect로 가진다. 반대로 \(Finish\)는 effect가 없고
@@ -67,7 +67,7 @@ references:
   만들어 주지 않았기 때문에 이 plan은 완성된 plan이 아니다.
 </p>
 
-<h2>Open Condition</h2>
+<h2>미충족 조건</h2>
 <p>
   Plan에 포함된 action \(a_j\)의 precondition \(p\)를 보장해 주는 action이 아직 없다면,
   \(p\)를 <strong>open condition</strong>이라고 부른다. Open condition을 해결하는 방법은 다음 두 가지이다.
@@ -84,7 +84,7 @@ references:
   \(a_j\)가 사용할 때까지 보호해야 한다.
 </p>
 
-<h2>Causal Link</h2>
+<h2>인과 링크</h2>
 <p>위의 관계를 <strong>causal link</strong>라고 부르며 다음과 같이 표현한다.</p>
 
 <p>
@@ -99,7 +99,7 @@ references:
   그리고 그 사이에서 어떤 fact가 계속 참이어야 하는지를 함께 표현하기 때문이다.
 </p>
 
-<h3>Logistics Example</h3>
+<h3>물류 예제</h3>
 <p>
   이전 페이지의 Logistics 문제를 다시 고려한다. Package를 unload하기 위해서는 package가 truck 안에 있어야 하고
   truck이 location \(R\)에 있어야 한다. Truck \(A\)를 사용한다면 partial plan에는 다음 causal link가 필요하다.
@@ -128,7 +128,7 @@ references:
   \]
 </p>
 
-<h2>Threat</h2>
+<h2>위협</h2>
 <p>
   Causal link \(a_i \xrightarrow{p} a_j\)가 있을 때, 다른 action \(a_t\)가 \(p\)를 delete하고
   \(a_i\)와 \(a_j\) 사이에 실행될 가능성이 있다면 \(a_t\)가 causal link를 <strong>threaten</strong>한다고 말한다.
@@ -146,7 +146,7 @@ references:
   따라서 이 위치의 \(drive(A,R,L)\)은 causal link에 대한 threat이다.
 </p>
 
-<h2>Threat Resolution</h2>
+<h2>위협 해소</h2>
 <p>Threat는 ordering constraint를 추가하여 해결할 수 있다.</p>
 
 <ul>
@@ -160,7 +160,7 @@ references:
   <em>separation</em>을 사용할 수도 있다.
 </p>
 
-<h2>Plan Refinement</h2>
+<h2>계획 정제</h2>
 <p>Partial-order planner는 일반적으로 다음 과정을 반복한다.</p>
 
 <ol>
@@ -177,14 +177,14 @@ references:
   올바른 partial-order plan의 linearization은 goal을 만족하는 sequential plan이 된다.
 </p>
 
-<h2>Total Order vs. Partial Order</h2>
+<h2>전순서와 부분 순서</h2>
 
 <table>
   <thead>
     <tr>
       <th></th>
       <th>Total-Order Plan</th>
-      <th>Partial-Order Plan</th>
+      <th>부분 순서 계획</th>
     </tr>
   </thead>
   <tbody>
@@ -218,6 +218,6 @@ references:
 </p>
 
 <div class="prevnext">
-  <span>← <a href="/study/2-classical-ai/2-3-state-space.html">2-3. State Space</a></span>
-  <span><a href="/study/2-classical-ai/2-5-relaxation.html">2-5. Relaxation</a> →</span>
+  <span>← <a href="{{ '/study/2-classical-ai/2-3-state-space.html' | relative_url }}">2-3. 상태 공간</a></span>
+  <span><a href="{{ '/study/2-classical-ai/2-5-relaxation.html' | relative_url }}">2-5. 완화</a> →</span>
 </div>

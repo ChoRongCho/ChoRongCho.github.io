@@ -1,0 +1,82 @@
+---
+layout: default
+title: "1-3. Logical Inference"
+references:
+  - key: knowledge
+    text: "Harvard CS50 AI · Knowledge lecture notes"
+    url: "https://cs50.harvard.edu/ai/notes/1/"
+  - key: chaining
+    text: "Poole & Mackworth · Forward and backward reasoning"
+    url: "https://artint.info/3e/html/ArtInt3e.Ch5.S3.html"
+  - key: inference
+    text: "UC Berkeley CS188 · Inference in first-order logic (PDF), p. 3"
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note09.pdf"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/1-introduction-to-ai/index.html' | relative_url }}">1. Introduction to AI</a> ›
+  1-3. Logical Inference
+</div>
+
+<h1>1-3. Logical Inference</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>The components of a knowledge base</h2>
+<p>
+  Can Mina enter the reading room? A library program can answer using its membership list and entry policy even without a separate eligibility field. The sentences serving as premises form a <strong>knowledge base (KB)</strong>. <strong>Logical inference</strong> derives conclusions justified by those sentences. {% include study-cite.html key="knowledge" %}</p>
+<ul>
+  <li><strong>Fact.</strong> Information about a particular object. <code>Member(mina)</code> records that Mina is a member.</li>
+  <li><strong>Rule.</strong> A conclusion follows when its conditions hold. Under the library policy \(\forall x\,(\mathrm{Member}(x) \to \mathrm{MayEnter}(x))\), all members may enter.</li>
+  <li><strong>Query.</strong> A sentence evaluated against the KB. Here the query is <code>MayEnter(mina)</code>.</li>
+</ul>
+<p>
+  Adding a confirmed membership fact <code>Member(mina)</code> to the KB is often called <strong>TELL</strong>. <strong>ASK</strong> queries the current KB without adding a membership record. A conclusion drawn from an outdated membership list can be logically justified by the KB yet inaccurate in the world.
+</p>
+
+<h2>Truth and logical entailment</h2>
+<p>
+  A <strong>model of the KB</strong> is an interpretation satisfying all its sentences. If the query \(q\) holds in every such model, the KB entails \(q\), written \(KB \models q\). Denying Mina entry despite her membership would violate the rule, so this interpretation cannot model the KB.
+</p>
+<p>
+  For a consistent KB, a query \(q\) has three possible outcomes. In this example, membership is unknown for people absent from the list.
+</p>
+<ul>
+  <li><strong>Entailed.</strong> \(KB \models q\). Mina's eligibility follows from the two premises.</li>
+  <li><strong>Refuted.</strong> \(KB \models \neg q\). If Jun's suspension is confirmed and <code>¬MayEnter(jun)</code> is recorded, he is ineligible.</li>
+  <li><strong>Undetermined.</strong> Some models satisfy \(q\) and others do not. Without a record for Sua, both cases are compatible with the policy.</li>
+</ul>
+
+<h2>Two ways to derive a conclusion</h2>
+<p>
+  <strong>Model checking</strong> looks for counterexamples. With finitely many proposition symbols one can enumerate assignments as in the truth table in Lesson 1-1. If any row satisfying the KB makes \(q\) false, entailment fails. With \(n\) symbols the table has \(2^n\) rows.
+</p>
+<p>
+  A <strong>rule-based proof</strong> derives a conclusion from premises. <strong>Modus ponens</strong> derives \(Q\) from \(P\) and \(P \to Q\). Substituting <code>mina</code> for \(x\) in the library rule gives this form. Derivability of \(q\) in a proof system is written \(KB \vdash q\). A <strong>sound</strong> system derives only conclusions true in every KB model. In a <strong>complete</strong> system, every entailed conclusion has a proof.
+</p>
+
+<h2>Forward and backward chaining</h2>
+<p>
+  Add a rule allowing anyone eligible for the reading room to request a seat reservation. Two strategies apply when each rule has a set of conditions and one conclusion. {% include study-cite.html key="chaining" %}</p>
+<ul>
+  <li><strong>Forward chaining.</strong> Start with Mina's membership, derive entry eligibility, then derive permission to request a seat. This strategy finds consequences of new facts.</li>
+  <li><strong>Backward chaining.</strong> Start with the reservation query, find the rule that could establish it, then check entry eligibility and membership as subgoals. Reasoning backward does not justify inferring membership from eligibility alone.</li>
+</ul>
+
+<h2>Logistics example · Where is Box 1?</h2>
+<p>
+  Two observations describe one instant: <code>In(box1, truck1)</code> records the load, and <code>At(truck1, depotA)</code> locates the truck. The predicate <code>At</code> locates either a truck or an object it carries. Add the following rule to the KB, with \(b,t,d\) ranging over boxes, trucks and depots, respectively. {% include study-cite.html key="inference" %}</p>
+<p>\((\mathrm{In}(b,t) \land \mathrm{At}(t,d)) \to \mathrm{At}(b,d)\)</p>
+<ol>
+  <li><strong>Query.</strong> Does <code>At(box1, depotA)</code> follow from the KB?</li>
+  <li><strong>Substitution.</strong> In the loading record, bind \(b\) to <code>box1</code> and \(t\) to <code>truck1</code>. The location record mentions the same <code>truck1</code>. Binding \(d\) to <code>depotA</code> satisfies both conditions.</li>
+  <li><strong>Conclusion.</strong> The rule yields <code>At(box1, depotA)</code>. A location record for Truck 2 would give inconsistent bindings for \(t\) and would not justify the conclusion.</li>
+</ol>
+<p>
+  Inference locates the box without moving it. To unload Box 1 at warehouse B, the agent also needs the conditions for driving and unloading and the effects of those actions. The next chapter considers the order in which actions achieve a goal.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/1-introduction-to-ai/1-2-first-order-logic.html' | relative_url }}">1-2. First-Order Logic</a></span>
+  <span><a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> →</span>
+</div>

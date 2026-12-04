@@ -1,0 +1,43 @@
+---
+layout: default
+title: "5. Domain Independent Planner"
+references:
+  - key: ff
+    text: "J. Hoffmann, B. Nebel. The FF Planning System: Fast Plan Generation Through Heuristic Search. JAIR (2001)."
+    url: "https://doi.org/10.1613/jair.855"
+  - key: downward
+    text: "M. Helmert. The Fast Downward Planning System. JAIR (2006)."
+    url: "https://ai.dmi.unibas.ch/papers/helmert-jair06.pdf"
+  - key: optic
+    text: "J. Benton, A. Coles, A. Coles. Temporal Planning with Preferences and Time-Dependent Continuous Costs. ICAPS (2012)."
+    url: "https://ojs.aaai.org/index.php/ICAPS/article/view/13509"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> › 5. Domain Independent Planner
+</div>
+
+<h1>5. Domain Independent Planner</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<p>
+A domain-independent planner generates plans from a general-purpose planning language such as PDDL. The same algorithm can be reused across domains, using search, heuristics and state representations to find plans efficiently.
+</p>
+
+<p>
+Examples include FF with forward heuristic search {% include study-cite.html key="ff" %}, Fast Downward with multiple search strategies and heuristics {% include study-cite.html key="downward" %}, and OPTIC for planning with time and resources {% include study-cite.html key="optic" %}. Their representations and heuristics differ, so performance depends on the problem.
+</p>
+
+
+<h2>Contents</h2>
+<ol start="0">
+  <li><a href="{{ '/en/study/5-planner/5-0-overview.html' | relative_url }}">Planner Overview</a></li>
+  <li><a href="{{ '/en/study/5-planner/5-1-ff-planner.html' | relative_url }}">FF Planner</a></li>
+  <li><a href="{{ '/en/study/5-planner/5-2-fd-planner.html' | relative_url }}">FD Planner</a></li>
+  <li><a href="{{ '/en/study/5-planner/5-3-optic-planner.html' | relative_url }}">Optic Planner</a></li>
+</ol>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/4-temporal-planning/4-5-resource-constrained-scheduling.html' | relative_url }}">4-5. Resource-Constrained Scheduling</a></span>
+  <span><a href="{{ '/en/study/5-planner/5-0-overview.html' | relative_url }}">5-0. Planner Overview</a> →</span>
+</div>

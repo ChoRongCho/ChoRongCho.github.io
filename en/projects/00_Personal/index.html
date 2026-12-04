@@ -1,0 +1,32 @@
+---
+layout: default
+title: "Personal Research"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/projects/index.html' | relative_url }}">Projects</a> › Personal Research
+</div>
+
+<h1>Personal Research</h1>
+
+<h2>Planning with the physical properties of deformable objects</h2>
+<p>
+  How can a robot determine the properties of a deformable object it has never handled? I combine robot actions with large language models to infer these properties and use them to plan subsequent tasks.
+</p>
+<p><a href="{{ '/en/publication.html' | relative_url }}">Paper and patent application on inferring material properties</a></p>
+
+<h2>Classical and numeric planning</h2>
+<p>
+  I study how to find plans that satisfy numeric constraints and how heuristics can guide search toward the goal in large planning problems.
+</p>
+<figure class="study-figure">
+  <img src="{{ '/assets/images/projects/personal/logistics-abstraction.png' | relative_url }}"
+       width="793" height="492"
+       alt="Graph grouping logistics states into four sets, with arrows marking transitions between them">
+  <figcaption>An abstraction of the logistics state space. Treating each group as one state makes the search graph smaller.</figcaption>
+</figure>
+
+<h2>Planning when the robot can ask a question</h2>
+<p>
+  A robot that observes only part of its environment may lack the information it needs to act. I study how it can decide when a user's answer would help it plan.
+</p>

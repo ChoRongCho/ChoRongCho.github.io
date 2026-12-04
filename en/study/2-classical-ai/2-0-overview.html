@@ -1,0 +1,81 @@
+---
+layout: default
+title: "2-0. AI Planning"
+references:
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), Chapters 1–2."
+    url: "https://doi.org/10.1017/CBO9781139583923"
+---
+
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-0. Planning Overview
+</div>
+
+<h1>2-0. Planning Overview</h1>
+<p class="meta">Last updated: 2025-12-12</p>
+
+<h2>What is Planning?</h2>
+<p> Planning is <b>choosing in advance which actions to take and in what order to achieve a goal</b>. An AI planner considers possible combinations, predicts their effects and selects a suitable sequence. {% include study-cite.html key="ghallab" %}</p>
+<p> Planning a trip to school illustrates the process. </p>
+<ul>
+  <li>List possible modes of transportation, such as bus, subway or walking.</li>
+  <li>Estimate and compare journey times and costs.</li>
+  <li>Select a route and order the actions needed to follow it.</li>
+</ul>
+<p> In AI planning, a computer uses a model and logical rules to carry out this process. </p>
+
+
+<h2>Why Do We Need Planning?</h2>
+<p> Routine actions such as picking up a cup may require little explicit planning. Planning becomes important in <b>unfamiliar, complex or tightly constrained tasks</b>. </p>
+<ul>
+  <li>Several robots must coordinate assembly operations in a factory.</li>
+  <li>A spacecraft must carry out several missions without failure.</li>
+  <li>Rescue operations must coordinate people, equipment and routes.</li>
+</ul>
+
+<p> Whether an <b>optimal plan (PlanOpt)</b> is required depends on the task. For many applications a <b>feasible plan</b> suffices. PlanEx asks whether such a plan exists. </p>
+
+
+
+<h2>Domain-Independent Planning</h2>
+<p> <b>Domain-independent planning</b> applies one planning algorithm to different domains. </p>
+<p> A model in <b>a language such as PDDL</b> specifies the rules, which a planner uses to generate a plan. </p>
+<p>Examples include the following domains.</p>
+<ul>
+  <li>Robot manipulation (Gripper and Blocksworld)</li>
+  <li>Puzzle solving (the 15-puzzle)</li>
+  <li>Delivery (Logistics)</li>
+</ul> <p> The <b>same planner</b> can address these different tasks. </p>
+
+
+
+
+<h2>Classical AI Planning vs. Modern Planning Approaches</h2>
+
+<p>
+Classical planning uses a <b>restricted model</b>. The world is finite, fully observable, deterministic and static. Goals have a restricted form, actions execute sequentially, time is implicit and planning takes place offline. Under these assumptions, planning becomes <b>finding a path in a large state graph</b>.
+</p>
+
+<p>
+Even under these assumptions, <b>state-space explosion</b> can make the path difficult to find.
+</p>
+
+<p>
+Real environments can violate the classical assumptions. Reinforcement learning, imitation learning, diffusion policies and LLM-based planning offer other ways to address complex tasks.
+</p>
+
+
+<p>
+Classical planning provides an abstract structure for a problem, while newer approaches address uncertainty and continuity in the world. The approaches can complement one another. As of 2025, one research direction combines <b>symbolic and learning-based planning</b>.
+</p>
+
+
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a></span>
+  <span><a href="{{ '/en/study/2-classical-ai/2-1-problem-formulation.html' | relative_url }}">2-1. Problem Formalisms</a> →</span>
+</div>

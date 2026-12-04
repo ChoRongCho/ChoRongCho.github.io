@@ -89,8 +89,37 @@ a:hover{text-decoration:underline}
   text-decoration:underline;
 }
 
+.language-switch {
+  display: flex;
+  flex: none;
+  margin-inline-start: auto;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.language-switch a {
+  display: grid;
+  place-items: center;
+  padding: 4px 10px;
+  min-height: 30px;
+  border-radius: 5px;
+}
+.language-switch a[aria-current="page"] { background: #263b40; color: white; }
+.language-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-
+@media (max-width: 640px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-areas: "sidebar language" "menu menu";
+    gap: 6px 12px;
+  }
+  .sidebar-toggle { grid-area: sidebar; }
+  .language-switch { grid-area: language; }
+  .nav { grid-area: menu; }
+}
 
 /* wrapper 여백 축소, 본문 비율 확대 */
 .wrapper{
@@ -168,6 +197,11 @@ a:hover{text-decoration:underline}
 .sidebar .depth1>a{font-weight:600}
 .sidebar a{color:var(--text)}
 .sidebar a.active{color:var(--accent);font-weight:600}
+
+.home-profile { display: flex; align-items: center; gap: 20px; }
+@media (max-width: 600px) {
+  .home-profile { flex-direction: column; align-items: flex-start; }
+}
 
 /* 본문 */
 .content{

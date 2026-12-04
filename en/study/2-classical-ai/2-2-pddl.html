@@ -1,0 +1,100 @@
+---
+layout: default
+title: "2-2. PDDL"
+references:
+  - key: examples
+    text: "PDDL Examples Repository (GitHub)"
+    url: "https://github.com/plan-99/pddl-examples"
+  - key: notes
+    text: "My PDDL Notes (Changmin Park)"
+    url: "https://github.com/plan-99/AI-Planning-Notes"
+---
+
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-2. PDDL
+</div>
+
+<h1>2-2. PDDL (Planning Domain Definition Language)</h1>
+<p class="meta">Last updated: 2025-10-03</p>
+
+<h2>Overview</h2>
+<p>
+<strong>PDDL (Planning Domain Definition Language)</strong> is a standard language for describing classical planning tasks. It builds on STRIPS and separates the <em>domain</em> description from the <em>problem</em> instance.
+</p>
+<p>
+<strong>PDDL 1.0</strong> supports STRIPS-style Boolean planning with structures such as <code>:predicates</code> and <code>:action</code>.<br>
+<strong>PDDL 2.1</strong> supports numeric variables (<code>:fluents</code>) and durative actions (<code>:durative-actions</code>). See <a href="{{ '/en/study/3-numeric-planning/index.html' | relative_url }}">Chapter 3, Numeric Planning</a>, and <a href="{{ '/en/study/4-temporal-planning/index.html' | relative_url }}">Chapter 4, Temporal Planning</a>.<br>
+<strong>PDDL 3.0</strong> adds <code>:constraints</code> and <code>:preferences</code>, enabling planning with soft constraints.
+</p>
+<p>
+Standardization allows <em>domain-independent planners</em> such as FF, Fast Downward and LAMA to process tasks from different domains.
+</p>
+
+<h2>Components</h2>
+<p>
+A PDDL task consists of two files.
+</p>
+<ul>
+<li>
+<strong>Domain file.</strong> Defines <em>types</em>, <em>predicates</em> and <em>actions</em>. Each action has a <code>:precondition</code> and an <code>:effect</code>. STRIPS-style <em>add lists</em> and <em>delete lists</em> describe state changes.
+</li>
+<li>
+<strong>Problem file.</strong> Specifies the <em>objects</em>, <em>initial state</em> and <em>goal</em> for one instance.
+</li>
+</ul>
+<p>
+Classical STRIPS does not support negative preconditions (<code>not</code>). Later languages permit them under appropriate requirements. PDDL 2.1 also supports numeric updates such as <code>(increase (fuel) 10)</code> for robotics and resource management.
+</p>
+
+<h2>Example</h2>
+<p>
+The <em>Blocks World</em> domain can be represented as follows. {% include study-cite.html key="examples" %}</p>
+
+<pre><code>(define (domain blocks)
+(:predicates
+(on ?top ?bottom)
+(ontable ?block)
+(clear ?block)
+(handempty)
+(holding ?block))
+
+(:action pick-up
+:parameters (?block)
+:precondition (and (clear ?block) (ontable ?block) (handempty))
+:effect (and (holding ?block)
+        (not (ontable ?block))
+        (not (clear ?block))
+        (not (handempty))))
+
+(:action put-down
+:parameters (?block)
+:precondition (holding ?block)
+:effect (and (ontable ?block)
+        (clear ?block)
+        (handempty)
+        (not (holding ?block)))))
+</code></pre>
+
+<p>
+The corresponding problem file is:
+</p>
+<pre><code>(define (problem blocks-example)
+(:domain blocks)
+(:objects A B C)
+(:init (ontable A) (ontable B) (ontable C)
+(clear A) (clear B) (clear C) (handempty))
+(:goal (and (on A B) (on B C))))
+</code></pre>
+
+<p>
+Initially A, B and C are separately on the table. The goal places A on B and B on C.
+</p>
+<p>The author's study notes contain additional PDDL examples. {% include study-cite.html key="notes" %}</p>
+
+<div class="prevnext">
+<span>← <a href="{{ '/en/study/2-classical-ai/2-1-problem-formulation.html' | relative_url }}">2-1. Problem Formalisms</a></span>
+<span><a href="{{ '/en/study/2-classical-ai/2-3-state-space.html' | relative_url }}">2-3. State Space</a> →</span>
+</div>

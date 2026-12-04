@@ -1,0 +1,54 @@
+---
+layout: default
+title: "BRL"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/projects/index.html' | relative_url }}">Projects</a> › BRL
+</div>
+
+<h1>BRL</h1>
+<p class="meta">Aug 2024–present · Government-funded project · Project manager</p>
+
+<h2 lang="en">Elderly-friendly Shared Autonomy for Teleoperated Robots in Superaged Society</h2>
+<p>
+  We study shared autonomy for older adults operating remote robots. The user requests a task, the robot interprets its surroundings and plans the motions, and the user can correct the task through the interface during execution.
+</p>
+
+<h2>Contributions</h2>
+<ul>
+  <li>Developed an <strong>LLM-based task planner</strong> to generate high-level robotic tasks</li>
+  <li>Converted task plans into <strong>behavior trees</strong> for execution on the robot</li>
+  <li>Developed an <strong>end-to-end framework</strong> connecting perception, motion and planning</li>
+  <li>Enabled the task planner to revise a running plan using corrective feedback from the interface</li>
+</ul>
+
+<h2>System Pipeline</h2>
+<p>
+  The system generates a task plan from the environment and the user's command. A behavior tree translates the plan into executable robot behavior. If execution fails or the predicted result conflicts with the user's intent, feedback from the interface helps revise the plan.
+</p>
+
+<figure class="study-figure study-figure-wide">
+  <a href="{{ '/assets/images/projects/brl/system-initiative-architecture.png' | relative_url }}"
+     target="_blank" rel="noopener">
+    <img src="{{ '/assets/images/projects/brl/system-initiative-architecture.png' | relative_url }}"
+         alt="System-initiative planning architecture connecting the user interface, knowledge base, planning manager, feedback manager and robot hardware">
+  </a>
+  <figcaption>Shared-autonomy planning architecture with robot-initiated questions</figcaption>
+</figure>
+
+<p>
+  The knowledge base stores domain knowledge and observations. The planning manager selects actions and motions using the current knowledge state. When information is missing, the feedback manager formulates a question. The answer updates the robot's belief and knowledge state for subsequent planning.
+</p>
+
+<figure class="study-figure study-figure-wide">
+  <a href="{{ '/assets/images/projects/brl/domain-interfaces.png' | relative_url }}"
+     target="_blank" rel="noopener">
+    <img src="{{ '/assets/images/projects/brl/domain-interfaces.png' | relative_url }}"
+         alt="Tablet interfaces for tomato harvesting and waste sorting">
+  </a>
+  <figcaption>Tablet interfaces for tomato harvesting and waste sorting</figcaption>
+</figure>
+
+<h2>Skills</h2>
+<p>LLM-based Planning · Behavior Tree · ROS · Python · Robotic System Integration · Human–Robot Interaction</p>

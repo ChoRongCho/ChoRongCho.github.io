@@ -1,5 +1,5 @@
 <section class="study-references" aria-labelledby="references">
-  <h2 id="references">참고문헌</h2>
+  <h2 id="references">{{ ui.references }}</h2>
   {% if page.references and page.references != empty %}
   <ol role="list">
     {% for reference in page.references %}
@@ -19,6 +19,6 @@
     {% endfor %}
   </ol>
   {% else %}
-  <p>아직 등록된 참고문헌이 없다.</p>
+  <p>{{ ui.no_references }}</p>
   {% endif %}
 </section>

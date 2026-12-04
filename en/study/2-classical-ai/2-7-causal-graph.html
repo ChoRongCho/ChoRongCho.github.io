@@ -1,0 +1,40 @@
+---
+layout: default
+title: "2-7. Causal Graph"
+references:
+  - key: downward
+    text: "M. Helmert. The Fast Downward Planning System. JAIR (2006)."
+    url: "https://ai.dmi.unibas.ch/papers/helmert-jair06.pdf"
+---
+
+<!-- Main content -->
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-7. Causal Graph
+</div>
+
+<h1>2-7. Causal Graph</h1>
+<p class="meta">Last updated: 2025-11-02</p>
+
+<h2>Overview</h2>
+<p>
+  A causal graph is a directed graph of dependencies between variables. In <a href="{{ '/en/study/2-classical-ai/2-1-problem-formulation.html' | relative_url }}">the FDR task in Lesson 2-1</a>, each fact is a variable–value pair. The graph reveals which variables can influence changes to others. {% include study-cite.html key="downward" %}</p>
+
+<h2>Definition</h2>
+Compare the variables in each action's preconditions and effects. If \(var1\) occurs in a precondition and a different variable \(var2\) occurs in an effect, draw the edge \(var1 \rightarrow var2\). Changing \(var2\) through this action requires \(var1\) to satisfy the precondition. Joint effects also induce dependencies: an action changing \(var1\) may change \(var2\). In that case \(var1\) and \(var2\) depend on this joint effect, so draw edges in both directions between \(var1\) and \(var2\). The task has the following components.
+
+<ul>
+  <li><strong>Initial state</strong> — the starting state of the world</li>
+  <li><strong>Actions</strong> — operators with preconditions and effects</li>
+  <li><strong>Goal</strong> — conditions to be achieved</li>
+</ul>
+
+<h2>Analysis</h2>
+Joint effects create a cycle between two variables because an action changing \(var2\) can also change \(var1\). One node represents each variable, so the number of nodes depends on the encoding. Representing every STRIPS condition as a separate Boolean variable can complicate the graph. Disconnected components have no direct dependencies between their variables and can be treated as independent subproblems. This structure helps with task decomposition and dependency analysis.
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/2-6-planning-graph.html' | relative_url }}">2-6. Planning Graph</a></span>
+  <span><a href="{{ '/en/study/2-classical-ai/2-8-domain-transition-graph.html' | relative_url }}">2-8. Domain Transition Graph</a> →</span>
+</div>

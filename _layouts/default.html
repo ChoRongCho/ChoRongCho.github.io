@@ -1,10 +1,20 @@
+{%- assign language = page.lang | default: 'ko' -%}
+{%- assign ui = site.data.interface[language] -%}
+{%- assign prefix = '' -%}
+{%- assign page_path = page.url | remove: 'index.html' -%}
+{%- if language == 'en' -%}
+  {%- assign prefix = '/en' -%}
+  {%- assign page_path = page_path | remove_first: '/en' -%}
+{%- endif -%}
+{%- assign korean_url = page_path | relative_url -%}
+{%- assign english_url = '/en' | append: page_path | relative_url -%}
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="{{ language }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-        content="AI planning, classical planning, planning algorithms, and task and motion planning study notes.">
+        content="{{ ui.description }}">
 
   <meta name="keywords"
         content="AI planning, classical planning, PDDL, planning algorithms, task and motion planning, TAMP">
@@ -13,8 +23,11 @@
 
   <title>{{ page.title }} | Changmin Park</title>
 
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261204-2">
-  <script defer src="{{ '/assets/js/sidebar.js' | relative_url }}?v=20261204-2"></script>
+  <link rel="alternate" hreflang="en" href="{{ english_url }}">
+  <link rel="alternate" hreflang="ko" href="{{ korean_url }}">
+  <script defer src="{{ '/assets/js/language.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261204-3">
+  <script defer src="{{ '/assets/js/sidebar.js' | relative_url }}?v=20261204-3"></script>
 
   <!-- MathJax for LaTeX rendering -->
   <script>
@@ -33,17 +46,24 @@
   <header class="header">
     <div class="header-inner">
       <button type="button" id="sidebar-toggle" class="sidebar-toggle" hidden
-              aria-controls="site-sidebar" aria-expanded="true" aria-label="사이드바 접기" title="사이드바 접기">
+              aria-controls="site-sidebar" aria-expanded="true" aria-label="{{ ui.collapse_sidebar }}" title="{{ ui.collapse_sidebar }}"
+              data-collapse-label="{{ ui.collapse_sidebar }}" data-expand-label="{{ ui.expand_sidebar }}">
         <span class="sidebar-icon" aria-hidden="true"></span>
       </button>
-      <nav class="nav" aria-label="주 메뉴">
-        <a class="brand {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}" href="/">Home</a>
-        <a href="/about.html" class="{% if page.url == '/about.html' %}active{% endif %}">About</a>
-        <a href="/study/index.html" class="{% if page.url contains '/study/' %}active{% endif %}">Study</a>
-        <a href="/projects/index.html" class="{% if page.url contains '/projects/' %}active{% endif %}">Projects</a>
-        <a href="/publication.html" class="{% if page.url == '/publication.html' %}active{% endif %}">Publications</a>
-        <a href="/gallery.html" class="{% if page.url == '/gallery.html' %}active{% endif %}">Gallery</a>
-
+      <nav class="nav" aria-label="{{ ui.menu }}">
+        {% for item in site.data.navigation.main %}
+          {% assign active = false %}
+          {% if page_path == item.url %}
+            {% assign active = true %}
+          {% elsif item.url != '/' and page_path contains item.url %}
+            {% assign active = true %}
+          {% endif %}
+          <a href="{{ prefix | append: item.url | relative_url }}" class="{% if forloop.first %}brand {% endif %}{% if active %}active{% endif %}"{% if page_path == item.url %} aria-current="page"{% endif %}>{{ item[language] }}</a>
+        {% endfor %}
+      </nav>
+      <nav class="language-switch" aria-label="{{ ui.language }}">
+        <a href="{{ english_url }}" hreflang="en" lang="en" aria-label="English"{% if language == 'en' %} aria-current="page"{% endif %}>ENG</a>
+        <a href="{{ korean_url }}" hreflang="ko" lang="ko" aria-label="한국어"{% if language == 'ko' %} aria-current="page"{% endif %}>KOR</a>
       </nav>
     </div>
   </header>

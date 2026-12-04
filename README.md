@@ -64,6 +64,8 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 ├── _config.yml              # Jekyll 설정
 ├── _layouts/default.html    # 공통 HTML 레이아웃과 MathJax 설정
 ├── _includes/sidebar.html   # 페이지별 사이드바 내비게이션
+├── _data/navigation.yml     # 두 언어의 메뉴와 강의 목차
+├── en/                      # 한국어 페이지와 같은 경로를 쓰는 영어판
 ├── assets/css/site.css      # 사이트 스타일
 ├── index.html               # 홈
 ├── about.html               # 소개
@@ -89,6 +91,10 @@ bundle exec jekyll serve
 
 현재 저장소에 `Gemfile`이 없다면 먼저 GitHub Pages용 개발 환경을 준비하거나 Jekyll과 `jekyll-redirect-from`을 설치해야 합니다. 이 플러그인은 이전 장 주소를 새 주소로 연결합니다. 서버 실행 후 `http://localhost:4000`에서 페이지를 확인합니다.
 
+## 한국어판과 영어판
+
+기존 주소는 한국어판이고, 같은 경로 앞에 `/en`을 붙이면 영어판이 열립니다. 새 페이지는 두 경로에 같은 파일명으로 만들고, 각 본문의 내부 링크는 해당 언어의 페이지로 연결합니다. 공통 헤더가 두 페이지를 자동으로 짝지어 상단의 ENG/KOR 토글을 표시합니다. 메뉴 이름과 경로는 `_data/navigation.yml`, 갤러리 사진과 두 언어의 설명은 `_data/gallery.yml`에서 관리합니다.
+
 ## Study 페이지 작성 규칙
 
 각 학습 페이지는 YAML front matter와 공통 레이아웃을 사용합니다.
@@ -110,7 +116,7 @@ references:
 
 - URL과 파일명은 기존 번호 체계(`2-0`, `2-1`, ...)를 따릅니다.
 - 수식은 MathJax의 `\(...\)` 또는 `\[...\]` 문법을 사용합니다.
-- 새 페이지를 만들면 해당 chapter의 `index.html`, `study/index.html`, `_includes/sidebar.html`을 함께 갱신합니다.
+- 새 페이지를 만들면 두 언어의 해당 장 목차와 전체 Study 목차, `_data/navigation.yml`을 함께 갱신합니다.
 - 본문 끝에는 이전/다음 페이지 링크를 추가합니다.
 - 정의, 예시, 해석, 참고 자료의 순서로 작성해 개념과 활용을 함께 설명합니다.
 - Study의 모든 페이지에서 참고문헌을 처음 인용하는 순서대로 `references`에 적습니다. 인용할 문장이나 소목차 항목 끝에 `{% include study-cite.html key="ghallab" %}`처럼 해당 문헌의 키를 넣습니다. 본문 번호와 페이지 하단의 참고문헌 번호는 [1]부터 함께 매겨집니다.

@@ -1,0 +1,44 @@
+---
+layout: default
+title: "4-0. Temporal Planning Overview"
+references:
+  - key: concurrency
+    text: "M. Fox, D. Long. PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains. JAIR (2003). The Interpretation of Concurrent Plans."
+    url: "https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node6.html"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> › <a href="{{ '/en/study/4-temporal-planning/index.html' | relative_url }}">4. Temporal Planning</a> › 4-0. Temporal Planning Overview
+</div>
+<h1>4-0. Temporal Planning Overview</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>Actions with duration</h2>
+<p>Temporal planning assigns each action a start time \(s_i\) and duration \(d_i\). Action \(i\) ends at \(e_i=s_i+d_i\). Conditions can differ at the start, throughout execution and at the end. For example, preheating equipment requires power at the start and throughout the warm-up.</p>
+<ul>
+  <li><code>at start</code> marks a condition checked or effect applied at the start.</li>
+  <li><code>over all</code> marks a condition required throughout the open interval between the endpoints. Specify endpoint conditions separately if they must hold there too.</li>
+  <li><code>at end</code> marks a condition checked or effect applied at the end.</li>
+</ul>
+
+<h2>Concurrency and makespan</h2>
+<p>Actions may overlap when their conditions and effects are compatible and sufficient resources are available. In PDDL 2.1, one action cannot read a fact as a precondition at exactly the instant another updates it. A successor relying on an end effect must start after a positive time gap. {% include study-cite.html key="concurrency" %}</p>
+<p>If execution starts at time zero, the makespan is the latest action end time \(\max_i e_i\). Overlapping independent actions can reduce makespan below the sum of their durations.</p>
+
+<h2>Logistics example · Loading after two prerequisites</h2>
+<p>Inspection takes four minutes, printing the invoice takes three, and loading takes two. Inspection and printing use separate staff and equipment. Loading requires both completion records. Here the handoff policy adds 0.1 minutes after the last prerequisite finishes.</p>
+<table>
+  <caption>Dispatch schedule with time measured from zero</caption>
+  <thead><tr><th scope="col">Task</th><th scope="col">Start (min)</th><th scope="col">End (min)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Inspection</th><td>0</td><td>4</td></tr>
+    <tr><th scope="row">Invoice printing</th><td>0</td><td>3</td></tr>
+    <tr><th scope="row">Loading</th><td>4.1</td><td>6.1</td></tr>
+  </tbody>
+</table>
+<p>Inspection ends last, so loading starts no earlier than \(\max(4,3)+0.1=4.1\) minutes. If the same worker performs both prerequisites, they take seven minutes in sequence and the makespan becomes \(7+0.1+2=9.1\) minutes.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/4-temporal-planning/index.html' | relative_url }}">4. Temporal Planning</a></span>
+  <span><a href="{{ '/en/study/4-temporal-planning/4-1-durative-actions.html' | relative_url }}">4-1. Durative Actions and Concurrency</a> →</span>
+</div>

@@ -1,0 +1,92 @@
+---
+layout: default
+title: "6-1. Domain and Plan Representation for Task and Motion Planning in Uncertain Domains"
+references:
+  - key: kaelbling
+    text: "L. P. Kaelbling, T. Lozano-Pérez. Domain and Plan Representation for Task and Motion Planning in Uncertain Domains. IROS Workshop on Knowledge Representation for Autonomous Robots (2011)."
+    url: "https://people.csail.mit.edu/tlp/publications/IROSKR11.pdf"
+---
+
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/6-tamp/index.html' | relative_url }}">6. Task and Motion Planning</a> ›
+  6-1. Domain and Plan Representation for Task and Motion Planning in Uncertain Domains
+</div>
+
+<h1>6-1. Domain and Plan Representation for Task and Motion Planning in Uncertain Domains</h1>
+<p class="meta">Last updated: 2026-03-06</p>
+
+<h2>Paper Information</h2>
+
+<ul>
+  <li><strong>Authors: Leslie Kaelbling, Tomas Lozano-Perez</strong> </li>
+  <li><strong>Venue: IROS Workshop on Knowledge Representation for Autonomous Robots</strong> </li>
+  <li><strong>Year: 2011</strong> </li>
+</ul>
+
+
+<h2>Paper Overview</h2>
+
+
+<h3>1. Problem</h3>
+<p>
+This paper studies integrated task and motion planning under uncertainty. A robot cannot precisely know object locations, sensor observations or action outcomes. Achieving long-horizon goals therefore requires planning and execution that account for uncertainty. {% include study-cite.html key="kaelbling" %}</p>
+
+
+<h3>2. Motivation</h3>
+<p>
+Earlier approaches often assumed determinism or treated symbolic and geometric planning separately. Real robots face uncertainty in both object poses and observations. The authors integrate perception, estimation, geometric reasoning and symbolic planning to act reliably.</p>
+
+
+<h3>3. Approach</h3>
+<p>
+The approach combines the following principles.
+</p>
+
+<ul>
+  <li><strong>Belief-space planning.</strong> Plan with the robot's belief about the world.</li>
+  <li><strong>Hierarchical planning.</strong> Construct an abstract plan, then refine its steps.</li>
+  <li><strong>Determinized planning and replanning.</strong> Plan in a simplified deterministic model, then replan when execution differs from predictions.</li>
+  <li><strong>Symbolic and geometric integration.</strong> Combine logical planning with geometric reasoning to work in large state spaces.</li>
+</ul>
+
+<p>
+The authors represent beliefs using <strong>logical fluents</strong> and compute required conditions through regression.
+</p>
+
+
+
+
+
+<h3>4. Experimental Results</h3>
+<p>
+The paper illustrates a robot <strong>locating and switching off a sounding alarm</strong> in a house. Door and alarm locations are uncertain. The robot gathers information with sensors and revises its plan.
+</p>
+
+<ul>
+  <li>Coarse and fine sensors estimate door positions.</li>
+  <li>Unexpected observations trigger plan revision.</li>
+  <li>Hierarchical planning allows the robot to replan only the affected portion.</li>
+</ul>
+
+<p>
+The example shows how <strong>information gathering, execution monitoring and replanning</strong> support goal achievement under uncertainty.
+</p>
+
+
+<h3>5. Notes</h3>
+<p>
+Record your assessment, the method's strengths and weaknesses, and directions for further research.
+</p>
+
+
+
+
+
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-tamp/6-0-overview.html' | relative_url }}">6-0. TAMP Overview</a></span>
+  <span><a href="{{ '/en/study/6-tamp/6-2-paper.html' | relative_url }}">6-2. Paper 2</a> →</span>
+</div>

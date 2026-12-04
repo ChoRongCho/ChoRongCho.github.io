@@ -13,7 +13,7 @@
     layout.classList.toggle("sidebar-collapsed", !expanded);
     sidebar.inert = !expanded;
     toggle.setAttribute("aria-expanded", String(expanded));
-    const label = expanded ? "사이드바 접기" : "사이드바 펼치기";
+    const label = expanded ? toggle.dataset.collapseLabel : toggle.dataset.expandLabel;
     toggle.setAttribute("aria-label", label);
     toggle.title = label;
   }

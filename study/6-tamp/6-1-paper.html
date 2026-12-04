@@ -10,33 +10,33 @@ references:
 
 
 <div class="breadcrumb">
-  <a href="/study/index.html">Study</a> › 
-  <a href="/study/6-tamp/index.html">6. Task and Motion Planning</a> › 
+  <a href="{{ '/study/index.html' | relative_url }}">학습 노트</a> ›
+  <a href="{{ '/study/6-tamp/index.html' | relative_url }}">6. 작업 및 동작 계획</a> ›
   6-1. Domain and Plan Representation for Task and Motion Planning in Uncertain Domains
 </div>
 
 <h1>6-1. Domain and Plan Representation for Task and Motion Planning in Uncertain Domains</h1>
 <p class="meta">마지막 업데이트: 2026-03-06</p>
 
-<h2>Paper Information</h2>
+<h2>논문 정보</h2>
 
 <ul>
-  <li><strong>Authors: Leslie Kaelbling, Tomas Lozano-Perez</strong> </li>
-  <li><strong>Venue: IROS Workshop on Knowledge Representation for Autonomous Robots</strong> </li>
-  <li><strong>Year: 2011</strong> </li>
+  <li><strong>저자 · Leslie Kaelbling, Tomas Lozano-Perez</strong> </li>
+  <li><strong>발표처 · IROS Workshop on Knowledge Representation for Autonomous Robots</strong> </li>
+  <li><strong>연도 · 2011</strong> </li>
 </ul>
 
 
-<h2>Paper Overview</h2>
+<h2>논문 개요</h2>
 
 
-<h3>1. Problem</h3>
+<h3>1. 문제</h3>
 <p>
 이 논문은 로봇이 불확실한 환경에서 task planning과 motion planning을 함께 수행하는 문제를 다룬다. 실제 로봇 환경에서는 물체의 위치, 센서 관측 결과, 행동 결과 등이 확률적으로 변하기 때문에 정확한 상태를 알기 어렵다.
 이러한 상황에서 로봇이 장기적인 목표를 달성하기 위해서는 불확실성을 고려한 계획 수립과 실행이 필요하다. {% include study-cite.html key="kaelbling" %}</p>
 
 
-<h3>2. Motivation</h3>
+<h3>2. 연구 동기</h3>
 <p>
 기존의 TAMP 연구는 주로 결정론적 환경을 가정하거나, 기하학적 계획과 심볼릭 계획을 분리하여 처리하는 경우가 많았다.
 그러나 실제 로봇 환경에서는 물체의 위치나 센서 관측 등에 대한 불확실성이 존재한다.
@@ -44,7 +44,7 @@ references:
 지각(perception), 상태 추정(estimation), 기하학적 reasoning, 심볼릭 planning을 통합하여 불확실성을 처리할 수 있는 계획 방법이 필요하다.</p>
 
 
-<h3>3. Approach</h3>
+<h3>3. 접근 방법</h3>
 <p>
 저자들은 다음 원리를 결합한 계획 방법을 제안한다.
 </p>
@@ -64,7 +64,7 @@ references:
 
 
 
-<h3>4. Experimental Results</h3> 
+<h3>4. 실험 결과</h3>
 <p> 
 논문에서는 로봇이 집 안에서 <strong>알람이 울리는 위치를 찾아 끄는 시나리오</strong>를 예제로 사용한다. 로봇은 방 사이의 문 위치나 알람의 위치에 대해 불확실성을 가지며, 센서를 이용해 정보를 얻고 계획을 수정하면서 목표를 달성한다.
 </p> 
@@ -80,7 +80,7 @@ references:
 </p>
 
 
-<h3>5. Notes</h3>
+<h3>5. 논의</h3>
 <p>
 논문에 대한 견해, 제안한 방법의 장단점, 후속 연구 방향을 기록한다.
 </p>
@@ -92,6 +92,6 @@ references:
 
 
 <div class="prevnext">
-  <span>← <a href="/study/6-tamp/6-0-overview.html">6-0. TAMP Overview</a></span>
-  <span><a href="/study/6-tamp/6-2-paper.html">6-2. Paper2</a> →</span>
+  <span>← <a href="{{ '/study/6-tamp/6-0-overview.html' | relative_url }}">6-0. 작업 및 동작 계획 개요</a></span>
+  <span><a href="{{ '/study/6-tamp/6-2-paper.html' | relative_url }}">6-2. 논문 2</a> →</span>
 </div>

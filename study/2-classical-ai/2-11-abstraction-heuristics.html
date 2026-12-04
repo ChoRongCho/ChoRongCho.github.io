@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "2-11. Abstraction Heuristics"
+title: "2-11. 추상화 휴리스틱"
 references:
   - key: pdb
     text: "바젤 대학교 PDB 강의노트"
@@ -11,12 +11,12 @@ references:
 ---
 
 <div class="breadcrumb">
-  <a href="/study/index.html">Study</a> ›
-  <a href="/study/2-classical-ai/index.html">2. Classical AI Planning</a> ›
-  2-11. Abstraction Heuristics
+  <a href="{{ '/study/index.html' | relative_url }}">학습 노트</a> ›
+  <a href="{{ '/study/2-classical-ai/index.html' | relative_url }}">2. 고전적 AI 계획</a> ›
+  2-11. 추상화 휴리스틱
 </div>
 
-<h1>2-11. Abstraction Heuristics</h1>
+<h1>2-11. 추상화 휴리스틱</h1>
 <p class="meta">마지막 업데이트: 2026-12-04</p>
 
 <h2>작은 상태 공간에서 목표까지의 거리 구하기</h2>
@@ -41,7 +41,7 @@ references:
   추정값이 실제 비용보다 작아질 수 있다. 반대로 추상 공간에서도 목표로 가는 경로가 없다면 실제 상태에서도 목표에 도달할 수 없다.
 </p>
 
-<h2>Pattern Database</h2>
+<h2>패턴 데이터베이스</h2>
 <p>
   유한 도메인 상태 변수 중 일부를 고른 집합 \(P\)를 <strong>패턴(pattern)</strong>이라 한다.
   투영 \(\alpha_P(s)=s|_P\)는 \(P\)에 속한 변수의 값만 남긴다.
@@ -57,7 +57,7 @@ references:
   \(\prod_{v\in P}|D_v|\)이다. 함께 변해야 하는 변수들을 한 패턴에 넣을 때 얻는 정보와 표를 저장하는 비용을 함께 고려해야 한다.
 </p>
 
-<h2>Merge-and-Shrink</h2>
+<h2>병합·축소 추상화</h2>
 <p>
   <strong>Merge-and-shrink</strong>는 변수 하나씩을 나타내는 작은 전이 시스템들에서 출발한다.
   병합(merge)은 두 시스템을 같은 행동 이름에 맞추어 결합한다. 어떤 행동이 한 변수에서는 값을 바꾸고
@@ -80,7 +80,7 @@ references:
 
 <h2>물류 예제 · 같은 16개 상태를 묶는 두 방법</h2>
 <p>
-  <a href="/study/2-classical-ai/2-3-state-space.html">2-3의 상태 공간</a>에서 화물은 \(L\)에,
+  <a href="{{ '/study/2-classical-ai/2-3-state-space.html' | relative_url }}">2-3의 상태 공간</a>에서 화물은 \(L\)에,
   두 트럭 \(A,B\)는 \(R\)에 있다. 목표는 화물을 \(R\)에 내려놓는 것이며 운전·상차·하차의 비용은 각각 1이다.
   화물 위치만 패턴으로 선택하면 실제 상태 16개가 다음 네 항목으로 줄어든다.
 </p>
@@ -110,6 +110,6 @@ references:
 </p>
 
 <div class="prevnext">
-  <span>← <a href="/study/2-classical-ai/2-10-complexity.html">2-10. Complexity</a></span>
-  <span><a href="/study/2-classical-ai/2-12-potential-heuristics.html">2-12. Potential Heuristics</a> →</span>
+  <span>← <a href="{{ '/study/2-classical-ai/2-10-complexity.html' | relative_url }}">2-10. 계산 복잡도</a></span>
+  <span><a href="{{ '/study/2-classical-ai/2-12-potential-heuristics.html' | relative_url }}">2-12. 잠재 함수 휴리스틱</a> →</span>
 </div>
