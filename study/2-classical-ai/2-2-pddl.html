@@ -21,8 +21,8 @@ STRIPS 포맷에서 발전한 형태로, 계획 문제를 <em>domain</em>과 <em
 <p>
 <strong>PDDL 1.0</strong>은 STRIPS 기반의 불리언 명제 계획을 표현하는 가장 단순한 형태로, 
 <code>:predicates</code>, <code>:action</code> 구조를 중심으로 한다.<br>
-<strong>PDDL 2.0</strong>에서는 시간적 제약(temporal constraints)과 수치 변수(numeric fluents)가 도입되어,
-<code>:durative-actions</code>와 <code>:numeric-fluents</code>를 다룰 수 있다.<br>
+<strong>PDDL 2.1</strong>에서는 수치 변수(<code>:fluents</code>)와 지속 시간이 있는 행동(<code>:durative-actions</code>)을 표현할 수 있다.
+두 기능의 의미는 <a href="/study/4-numeric-planning/index.html">4장 Numeric Planning</a>과 <a href="/study/5-temporal-planning/index.html">5장 Temporal Planning</a>에서 다룬다.<br>
 <strong>PDDL 3.0</strong>은 <code>:constraints</code>와 <code>:preferences</code>를 추가하여 soft constraints 기반의 계획이 가능해졌다.
 </p>
 <p>
@@ -48,7 +48,7 @@ PDDL은 계획 문제를 다음 두 종류의 파일로 기술한다.
 <p>
 전통적인 STRIPS에서는 음의 전제조건(<code>not</code>)을 사용할 수 없으나, 
 이후 버전에서는 제한적으로 허용된다.
-또한 PDDL 2.0 이후에는 수치값을 다루는 <code>(increase (fuel) 10)</code> 같은 numeric expression도 지원되어, 
+또한 PDDL 2.1에서는 수치를 갱신하는 <code>(increase (fuel) 10)</code> 같은 효과도 지원되어,
 로봇 계획이나 자원 관리 문제에서도 사용된다.
 </p>
 

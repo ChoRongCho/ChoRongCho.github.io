@@ -1,6 +1,6 @@
 # Changmin Planning Notes
 
-AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 연구 소개, 프로젝트, 논문 목록과 함께 Classical AI Planning, domain-independent planner, Task and Motion Planning(TAMP), uncertainty에 관한 학습 노트를 제공합니다.
+AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 연구 소개, 프로젝트, 논문 목록과 함께 Classical AI Planning, domain-independent planner, Numeric Planning, Temporal Planning, Task and Motion Planning(TAMP), uncertainty에 관한 학습 노트를 제공합니다.
 
 - Website: [ChoRongCho.github.io](https://chorongcho.github.io/)
 - Author: Changmin Park
@@ -14,8 +14,10 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 | 1 | Introduction to AI | Agent, Propositional Logic, First-Order Logic, Logical Inference |
 | 2 | Classical AI Planning | Overview, Formalisms, PDDL, State/Plan Space, Relaxation, Planning Graph, Causal Graph, DTG, Landmarks, Complexity |
 | 3 | Domain-Independent Planner | Planner Overview, FF, Fast Downward, OPTIC |
-| 4 | Task and Motion Planning | Overview 및 관련 논문 정리 |
-| 5 | Uncertainty | Overview 및 관련 논문 정리 |
+| 4 | [Numeric Planning](study/4-numeric-planning/index.html) | 수치 상태, 자원 제약, 계획의 실행 가능성 |
+| 5 | [Temporal Planning](study/5-temporal-planning/index.html) | 지속 시간, 동시 실행, 전체 완료 시간 |
+| 6 | Task and Motion Planning | Overview 및 관련 논문 정리 |
+| 7 | Uncertainty | Overview 및 관련 논문 정리 |
 
 전체 목차는 [`study/index.html`](study/index.html)에서 확인할 수 있습니다.
 
@@ -70,8 +72,10 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
     ├── 1-introduction-to-ai/
     ├── 2-classical-ai/
     ├── 3-planner/
-    ├── 4-tamp/
-    └── 5-uncertainty/
+    ├── 4-numeric-planning/
+    ├── 5-temporal-planning/
+    ├── 6-tamp/
+    └── 7-uncertainty/
 ```
 
 ## 로컬 실행
@@ -82,7 +86,7 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 bundle exec jekyll serve
 ```
 
-현재 저장소에 `Gemfile`이 없다면 먼저 GitHub Pages용 개발 환경을 준비하거나 Jekyll을 설치해야 합니다. 서버 실행 후 `http://localhost:4000`에서 페이지를 확인합니다.
+현재 저장소에 `Gemfile`이 없다면 먼저 GitHub Pages용 개발 환경을 준비하거나 Jekyll과 `jekyll-redirect-from`을 설치해야 합니다. 이 플러그인은 이전 장 주소를 새 주소로 연결합니다. 서버 실행 후 `http://localhost:4000`에서 페이지를 확인합니다.
 
 ## Study 페이지 작성 규칙
 

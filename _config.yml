@@ -1,3 +1,5 @@
 title: "Changmin Planning Notes"
 markdown: kramdown
 theme: null
+plugins:
+  - jekyll-redirect-from

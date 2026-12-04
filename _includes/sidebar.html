@@ -77,13 +77,6 @@
 
   {% elsif page.url contains '/study/' %}
 
-    {%- assign sec1_active = page.url contains '/study/1-introduction-to-ai/' -%}
-    {%- assign sec2_active = page.url contains '/study/2-classical-ai/' -%}
-    {%- assign sec3_active = page.url contains '/study/3-planner/' -%}
-    {%- assign sec4_active = page.url contains '/study/4-tamp/' -%}
-    {%- assign sec5_active = page.url contains '/study/5-uncertainty/' -%}
-
-
     <h3>Study</h3>
     <ul>
       <li>
@@ -91,7 +84,7 @@
            class="{% if page.url == '/study/1-introduction-to-ai/' or page.url == '/study/1-introduction-to-ai/index.html' %}active{% endif %}">
           1. Introduction to AI
         </a>
-        {% if sec1_active %}
+        {% if page.url contains '/study/1-introduction-to-ai/' %}
         <ul>
           <li>
             <a href="{{ '/study/1-introduction-to-ai/1-0-agent.html' | relative_url }}"
@@ -126,7 +119,7 @@
            class="{% if page.url == '/study/2-classical-ai/' or page.url == '/study/2-classical-ai/index.html' %}active{% endif %}">
           2. Classical AI Planning
         </a>
-        {% if sec2_active %}
+        {% if page.url contains '/study/2-classical-ai/' %}
         <ul>
           <li>
             <a href="{{ '/study/2-classical-ai/2-0-overview.html' | relative_url }}"
@@ -203,7 +196,7 @@
            class="{% if page.url == '/study/3-planner/' or page.url == '/study/3-planner/index.html' %}active{% endif %}">
           3. Domain Independent Planner
         </a>
-        {% if sec3_active %}
+        {% if page.url contains '/study/3-planner/' %}
         <ul>
           <li>
             <a href="{{ '/study/3-planner/3-0-overview.html' | relative_url }}"
@@ -234,34 +227,68 @@
       </li>
 
       <li>
-        <a href="{{ '/study/4-tamp/index.html' | relative_url }}"
-           class="{% if page.url == '/study/4-tamp/' or page.url == '/study/4-tamp/index.html' %}active{% endif %}">
-          4. Task and Motion Planning
+        <a href="{{ '/study/4-numeric-planning/index.html' | relative_url }}"
+           class="{% if page.url == '/study/4-numeric-planning/' or page.url == '/study/4-numeric-planning/index.html' %}active{% endif %}">
+          4. Numeric Planning
         </a>
-        {% if sec4_active %}
+        {% if page.url contains '/study/4-numeric-planning/' %}
         <ul>
           <li>
-            <a href="{{ '/study/4-tamp/4-0-overview.html' | relative_url }}"
-               class="{% if page.url == '/study/4-tamp/4-0-overview.html' %}active{% endif %}">
-              4-0. Task and Motion Planning Overview
+            <a href="{{ '/study/4-numeric-planning/4-0-overview.html' | relative_url }}"
+               class="{% if page.url == '/study/4-numeric-planning/4-0-overview.html' %}active{% endif %}">
+              4-0. Numeric Planning Overview
+            </a>
+          </li>
+        </ul>
+        {% endif %}
+      </li>
+
+      <li>
+        <a href="{{ '/study/5-temporal-planning/index.html' | relative_url }}"
+           class="{% if page.url == '/study/5-temporal-planning/' or page.url == '/study/5-temporal-planning/index.html' %}active{% endif %}">
+          5. Temporal Planning
+        </a>
+        {% if page.url contains '/study/5-temporal-planning/' %}
+        <ul>
+          <li>
+            <a href="{{ '/study/5-temporal-planning/5-0-overview.html' | relative_url }}"
+               class="{% if page.url == '/study/5-temporal-planning/5-0-overview.html' %}active{% endif %}">
+              5-0. Temporal Planning Overview
+            </a>
+          </li>
+        </ul>
+        {% endif %}
+      </li>
+
+      <li>
+        <a href="{{ '/study/6-tamp/index.html' | relative_url }}"
+           class="{% if page.url == '/study/6-tamp/' or page.url == '/study/6-tamp/index.html' %}active{% endif %}">
+          6. Task and Motion Planning
+        </a>
+        {% if page.url contains '/study/6-tamp/' %}
+        <ul>
+          <li>
+            <a href="{{ '/study/6-tamp/6-0-overview.html' | relative_url }}"
+               class="{% if page.url == '/study/6-tamp/6-0-overview.html' %}active{% endif %}">
+              6-0. Task and Motion Planning Overview
             </a>
           </li>
           <li>
-            <a href="{{ '/study/4-tamp/4-1-paper.html' | relative_url }}"
-               class="{% if page.url == '/study/4-tamp/4-1-paper.html' %}active{% endif %}">
-              4-1. Paper 1
+            <a href="{{ '/study/6-tamp/6-1-paper.html' | relative_url }}"
+               class="{% if page.url == '/study/6-tamp/6-1-paper.html' %}active{% endif %}">
+              6-1. Paper 1
             </a>
           </li>
           <li>
-            <a href="{{ '/study/4-tamp/4-2-paper.html' | relative_url }}"
-               class="{% if page.url == '/study/4-tamp/4-2-paper.html' %}active{% endif %}">
-              4-2. Paper 2
+            <a href="{{ '/study/6-tamp/6-2-paper.html' | relative_url }}"
+               class="{% if page.url == '/study/6-tamp/6-2-paper.html' %}active{% endif %}">
+              6-2. Paper 2
             </a>
           </li>
           <li>
-            <a href="{{ '/study/4-tamp/4-3-paper.html' | relative_url }}"
-               class="{% if page.url == '/study/4-tamp/4-3-paper.html' %}active{% endif %}">
-              4-3. Paper 3
+            <a href="{{ '/study/6-tamp/6-3-paper.html' | relative_url }}"
+               class="{% if page.url == '/study/6-tamp/6-3-paper.html' %}active{% endif %}">
+              6-3. Paper 3
             </a>
           </li>
         </ul>
@@ -270,34 +297,34 @@
 
 
       <li>
-        <a href="{{ '/study/5-uncertainty/index.html' | relative_url }}"
-           class="{% if page.url == '/study/5-uncertainty/' or page.url == '/study/5-uncertainty/index.html' %}active{% endif %}">
-          5. Uncertainty
+        <a href="{{ '/study/7-uncertainty/index.html' | relative_url }}"
+           class="{% if page.url == '/study/7-uncertainty/' or page.url == '/study/7-uncertainty/index.html' %}active{% endif %}">
+          7. Uncertainty
         </a>
-        {% if sec5_active %}
+        {% if page.url contains '/study/7-uncertainty/' %}
         <ul>
           <li>
-            <a href="{{ '/study/5-uncertainty/5-0-overview.html' | relative_url }}"
-               class="{% if page.url == '/study/5-uncertainty/5-0-overview.html' %}active{% endif %}">
-              5-0. Uncertainty Overview
+            <a href="{{ '/study/7-uncertainty/7-0-overview.html' | relative_url }}"
+               class="{% if page.url == '/study/7-uncertainty/7-0-overview.html' %}active{% endif %}">
+              7-0. Uncertainty Overview
             </a>
           </li>
           <li>
-            <a href="{{ '/study/5-uncertainty/5-1-paper.html' | relative_url }}"
-               class="{% if page.url == '/study/5-uncertainty/5-1-paper.html' %}active{% endif %}">
-              5-1. Probability
+            <a href="{{ '/study/7-uncertainty/7-1-paper.html' | relative_url }}"
+               class="{% if page.url == '/study/7-uncertainty/7-1-paper.html' %}active{% endif %}">
+              7-1. Probability
             </a>
           </li>
           <li>
-            <a href="{{ '/study/5-uncertainty/5-2-paper.html' | relative_url }}"
-               class="{% if page.url == '/study/5-uncertainty/5-2-paper.html' %}active{% endif %}">
-              5-2. Distribution
+            <a href="{{ '/study/7-uncertainty/7-2-paper.html' | relative_url }}"
+               class="{% if page.url == '/study/7-uncertainty/7-2-paper.html' %}active{% endif %}">
+              7-2. Distribution
             </a>
           </li>
           <li>
-            <a href="{{ '/study/5-uncertainty/5-3-paper.html' | relative_url }}"
-               class="{% if page.url == '/study/5-uncertainty/5-3-paper.html' %}active{% endif %}">
-              5-3. Paper 3
+            <a href="{{ '/study/7-uncertainty/7-3-paper.html' | relative_url }}"
+               class="{% if page.url == '/study/7-uncertainty/7-3-paper.html' %}active{% endif %}">
+              7-3. Paper 3
             </a>
           </li>
         </ul>
