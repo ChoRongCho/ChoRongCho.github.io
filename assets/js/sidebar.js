@@ -1,0 +1,42 @@
+(() => {
+  const toggle = document.getElementById("sidebar-toggle");
+  const sidebar = document.getElementById("site-sidebar");
+  const narrowScreen = window.matchMedia("(max-width: 900px)");
+  const storageKey = "planning-notes.sidebar";
+  let preference;
+
+  function render() {
+    const expanded = preference === "open" || (preference !== "closed" && !narrowScreen.matches);
+    if (!expanded && sidebar.contains(document.activeElement)) toggle.focus();
+    sidebar.hidden = !expanded;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    const label = expanded ? "사이드바 접기" : "사이드바 펼치기";
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+  }
+
+  function restore() {
+    try {
+      preference = localStorage.getItem(storageKey);
+    } catch {
+      // Keep the current page usable when browser storage is unavailable.
+    }
+    render();
+  }
+
+  toggle.addEventListener("click", () => {
+    preference = sidebar.hidden ? "open" : "closed";
+    render();
+    try {
+      localStorage.setItem(storageKey, preference);
+    } catch {
+      // The selection still applies to the current page.
+    }
+  });
+  narrowScreen.addEventListener("change", render);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restore();
+  });
+  restore();
+  toggle.hidden = false;
+})();

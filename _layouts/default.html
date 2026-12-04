@@ -13,7 +13,8 @@
 
   <title>{{ page.title }} | Changmin Park</title>
 
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20260822-2">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261204">
+  <script defer src="{{ '/assets/js/sidebar.js' | relative_url }}"></script>
 
   <!-- MathJax for LaTeX rendering -->
   <script>
@@ -31,9 +32,12 @@
 <body>
   <header class="header">
     <div class="header-inner">
-      <a class="brand {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}" href="/">Home</a>
-
-      <nav class="nav">
+      <button type="button" id="sidebar-toggle" class="sidebar-toggle" hidden
+              aria-controls="site-sidebar" aria-expanded="true" aria-label="사이드바 접기" title="사이드바 접기">
+        <span class="sidebar-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" aria-label="주 메뉴">
+        <a class="brand {% if page.url == '/' or page.url == '/index.html' %}active{% endif %}" href="/">Home</a>
         <a href="/about.html" class="{% if page.url == '/about.html' %}active{% endif %}">About</a>
         <a href="/study/index.html" class="{% if page.url contains '/study/' %}active{% endif %}">Study</a>
         <a href="/projects/index.html" class="{% if page.url contains '/projects/' %}active{% endif %}">Projects</a>

@@ -10,6 +10,7 @@
 - [x] Numeric Planning, Temporal Planning, Domain Independent Planner 순서로 3~5장을 재배치하고 이전 강의 주소를 새 주소로 연결
 - [x] `assets/lecture/`의 강의·교재 다섯 종을 바탕으로 3장과 4장에 각각 다섯 절의 소목차, 참고 범위, 물류 예제 주제를 구성
 - [x] Study 전체에 페이지별 [1] 인용과 하단 참고문헌 목록을 적용하고 새 강의의 인용 작성법을 README에 기록
+- [x] 공통 헤더에 사이드바 접기·펼치기 버튼을 추가하고 상단 메뉴 글씨를 16px에서 18px로 조정
 
 UC Berkeley CS188의 2024년 봄 논리 강의노트 원본을 이곳에 보관합니다. 홈페이지에서는 대학이 제공하는 PDF로 연결합니다.
 
