@@ -1,6 +1,13 @@
 ---
 layout: default
 title: "2-11. Abstraction Heuristics"
+references:
+  - key: pdb
+    text: "바젤 대학교 PDB 강의노트"
+    url: "https://ai.dmi.unibas.ch/_files/teaching/hs24/po/slides/po-e06-handout4.pdf"
+  - key: merge-shrink
+    text: "Helmert 외, Merge-and-Shrink Abstraction"
+    url: "https://fai.cs.uni-saarland.de/hoffmann/papers/jacm14.pdf"
 ---
 
 <div class="breadcrumb">
@@ -39,8 +46,7 @@ title: "2-11. Abstraction Heuristics"
   유한 도메인 상태 변수 중 일부를 고른 집합 \(P\)를 <strong>패턴(pattern)</strong>이라 한다.
   투영 \(\alpha_P(s)=s|_P\)는 \(P\)에 속한 변수의 값만 남긴다.
   각 행동에서도 이 변수들에 관한 전제조건과 효과만 남긴다. 선택한 변수의 값을 바꾸지 않는 행동은
-  추상 그래프의 같은 상태에 머무르므로 목표까지의 최단 거리를 줄이지 않는다. 여기서는 모든 행동 비용이 0 이상이라고 가정한다.
-</p>
+  추상 그래프의 같은 상태에 머무르므로 목표까지의 최단 거리를 줄이지 않는다. 여기서는 모든 행동 비용이 0 이상이라고 가정한다. {% include study-cite.html key="pdb" %}</p>
 <ol>
   <li>패턴에 투영한 목표 조건을 만족하는 추상 상태를 모두 거리 0으로 둔다.</li>
   <li>전이의 역방향으로 탐색하여 각 추상 상태의 목표 거리를 구한다. 단위 비용이면 너비 우선 탐색을, 일반적인 비음수 비용이면 다익스트라 알고리즘을 사용할 수 있다.</li>
@@ -57,14 +63,11 @@ title: "2-11. Abstraction Heuristics"
   병합(merge)은 두 시스템을 같은 행동 이름에 맞추어 결합한다. 어떤 행동이 한 변수에서는 값을 바꾸고
   다른 변수에서는 특정 값을 요구한다면, 결합한 시스템은 두 조건을 동시에 표현한다.
   축소(shrink)는 한 시스템 안의 상태들을 그룹으로 묶고 그 사이의 전이를 보존한다.
-  병합과 축소를 반복한 뒤 마지막 그래프에서 목표 거리를 계산한다.
-</p>
+  병합과 축소를 반복한 뒤 마지막 그래프에서 목표 거리를 계산한다. {% include study-cite.html key="merge-shrink" %}</p>
 <p>
   PDB에서는 선택한 변수들의 값이 같으면 두 상태가 같은 표 항목을 사용한다. Merge-and-shrink에서는
   변수들을 결합한 뒤 어떤 값 조합들을 구별할지도 정할 수 있다. 어떤 시스템부터 병합하고 어느 상태들을 묶는지에 따라
   같은 메모리 한도에서도 서로 다른 목표 거리를 얻는다.
-  <a href="https://ai.dmi.unibas.ch/_files/teaching/hs24/po/slides/po-e06-handout4.pdf">바젤 대학교 PDB 강의노트</a> ·
-  <a href="https://fai.cs.uni-saarland.de/hoffmann/papers/jacm14.pdf">Helmert 외, Merge-and-Shrink Abstraction</a>
 </p>
 
 <h2>여러 추상화의 결합</h2>

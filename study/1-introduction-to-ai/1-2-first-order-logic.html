@@ -1,6 +1,10 @@
 ---
 layout: default
 title: "1-2. First-Order Logic"
+references:
+  - key: cs188
+    text: "UC Berkeley CS188 일차 논리 강의노트 (PDF), 1–2쪽"
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note09.pdf"
 ---
 
 <div class="breadcrumb">
@@ -16,8 +20,7 @@ title: "1-2. First-Order Logic"
 <p>
   “민아가 달을 본다”와 “준이 달을 본다”에 각각 명제 기호 하나를 붙이면 두 문장에 같은 달이 등장한다는 구조가 드러나지 않는다.
   일차 논리(first-order logic, FOL)는 두 문장을 <code>Sees(mina, moon)</code>과 <code>Sees(jun, moon)</code>으로 쓴다.
-  관찰자를 바꾸어도 ‘본다’라는 관계와 관찰 대상은 그대로이다.
-</p>
+  관찰자를 바꾸어도 ‘본다’라는 관계와 관찰 대상은 그대로이다. {% include study-cite.html key="cs188" %}</p>
 <dl>
   <dt><strong>논의 영역(domain)</strong></dt>
   <dd>변수가 가리킬 수 있는 객체들의 집합이다. 이 예에서는 사람과 천체를 함께 포함한다.</dd>
@@ -47,7 +50,6 @@ title: "1-2. First-Order Logic"
   \(\exists x\,(\mathrm{Person}(x) \land \neg\mathrm{Sees}(x,\mathrm{moon}))\)이다.
   나머지 사람들이 달을 보는지는 이 반례에 영향을 주지 않는다.
 </p>
-<p><a href="https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note09.pdf">UC Berkeley CS188 일차 논리 강의노트 (PDF), 1–2쪽</a></p>
 
 <h2>물류 예제 · 모든 상자가 같은 트럭에 있는가?</h2>
 <p>

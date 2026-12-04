@@ -48,6 +48,9 @@
     {% include sidebar.html %}
     <main class="content">
       {{ content }}
+      {% if page.url contains '/study/' %}
+        {% include study-references.html %}
+      {% endif %}
     </main>
   </div>
 </body>

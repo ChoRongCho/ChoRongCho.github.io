@@ -1,0 +1,24 @@
+<section class="study-references" aria-labelledby="references">
+  <h2 id="references">참고문헌</h2>
+  {% if page.references and page.references != empty %}
+  <ol role="list">
+    {% for reference in page.references %}
+    <li id="ref-{{ forloop.index }}">
+      <span>[{{ forloop.index }}]</span>
+      <span>
+        {%- if reference.url -%}
+          <a href="{{ reference.url | relative_url | escape }}">{{ reference.text | escape }}</a>
+        {%- else -%}
+          {{ reference.text | escape }}
+        {%- endif -%}
+        {% for section in reference.sections %}
+          <a href="{{ section.url | relative_url | escape }}">{{ section.text | escape }}</a>{% unless forloop.last %} · {% endunless %}
+        {% endfor %}
+      </span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>아직 등록된 참고문헌이 없다.</p>
+  {% endif %}
+</section>

@@ -2,6 +2,19 @@
 layout: default
 redirect_from: /study/5-temporal-planning/
 title: "4. Temporal Planning"
+references:
+  - key: temporal
+    text: "A. Bit-Monnot, A. Micheli. Temporal Planning. ICAPS Summer School (2020)."
+    url: "/assets/lecture/Temporal-Planning.pdf"
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), §§4.2–4.4."
+    url: "https://doi.org/10.1017/CBO9781139583923"
+  - key: bartak
+    text: "R. Barták. Temporal and Resource Planning. Planning & Scheduling (2014)."
+    url: "/assets/lecture/lecture08eng.pdf"
+  - key: timed-automata
+    text: "C. Baier, J.-P. Katoen. Principles of Model Checking (2008), §9.1 Timed Automata."
+    url: "https://mitpress.mit.edu/9780262026499/principles-of-model-checking/"
 ---
 
 <div class="breadcrumb"><a href="/study/index.html">Study</a> › 4. Temporal Planning</div>
@@ -10,25 +23,19 @@ title: "4. Temporal Planning"
 
 <p>검수와 송장 인쇄를 동시에 시작할 수 있다면 같은 출고 작업도 더 일찍 끝낼 수 있다.
   시간 계획은 목표를 달성할 행동과 각 행동의 시작 시각을 함께 정한다.
-  이 장에서는 지속 행동과 시간 제약을 먼저 다룬 뒤, 상태 기반 탐색과 타임라인 기반 계획을 비교하고 자원 제약이 있는 스케줄링으로 이어간다.</p>
+  이 장에서는 지속 행동과 시간 제약을 먼저 다룬 뒤, 상태 기반 탐색과 타임라인 기반 계획을 비교하고 자원 제약이 있는 스케줄링으로 이어간다. {% include study-cite.html key="temporal" %}</p>
 
 <h2>소목차</h2>
 <ol start="0">
   <li><a href="/study/4-temporal-planning/4-0-overview.html">Temporal Planning Overview</a> — 지속 시간, 시작·종료 조건, 동시 실행과 완료 시간</li>
   <li><a href="/study/4-temporal-planning/4-1-durative-actions.html">Durative Actions and Concurrency</a> — 시작·종료 시점, 불변 조건, 필수 동시성</li>
-  <li><a href="/study/4-temporal-planning/4-2-temporal-networks.html">Temporal Constraint Networks</a> — 시점·구간 관계, 단순 시간 네트워크(STN), 일관성</li>
+  <li><a href="/study/4-temporal-planning/4-2-temporal-networks.html">Temporal Constraint Networks</a> — 시점·구간 관계, 단순 시간 네트워크(STN), 일관성 {% include study-cite.html key="ghallab" %}</li>
   <li><a href="/study/4-temporal-planning/4-3-state-based-temporal-planning.html">State-Based Temporal Planning</a> — 시작·종료 사건을 이용한 전방 탐색과 SMT 인코딩</li>
-  <li><a href="/study/4-temporal-planning/4-4-timelines-and-chronicles.html">Timelines and Chronicles</a> — 타임라인과 토큰, 크로니클, 부분 계획의 정제</li>
-  <li><a href="/study/4-temporal-planning/4-5-resource-constrained-scheduling.html">Resource-Constrained Scheduling</a> — 계획과 스케줄링의 관계, 자원 용량 충돌</li>
+  <li><a href="/study/4-temporal-planning/4-4-timelines-and-chronicles.html">Timelines and Chronicles</a> — 타임라인과 토큰, 크로니클, 부분 계획의 정제 {% include study-cite.html key="ghallab" %} {% include study-cite.html key="bartak" %}</li>
+  <li><a href="/study/4-temporal-planning/4-5-resource-constrained-scheduling.html">Resource-Constrained Scheduling</a> — 계획과 스케줄링의 관계, 자원 용량 충돌 {% include study-cite.html key="bartak" %}</li>
 </ol>
+<p>선택 읽기 · 4-1 이후에는 시간 오토마타로 시계와 시간 제약을 표현하는 방법을 살펴볼 수 있다. {% include study-cite.html key="timed-automata" %}</p>
 
-<h2>구성에 사용한 자료</h2>
-<ul>
-  <li>Bit-Monnot·Micheli, <a href="{{ '/assets/lecture/Temporal-Planning.pdf' | relative_url }}"><cite>Temporal Planning</cite></a>. 4-1부터 4-5까지 시간 추론과 두 가지 계획 접근법을 연결하는 기본 강의이다.</li>
-  <li>Ghallab·Nau·Traverso, <cite>Automated Planning and Acting</cite>, §§4.2–4.4. 4-2의 시간 제약과 4-4의 크로니클·정제에 해당한다.</li>
-  <li>Barták, <a href="{{ '/assets/lecture/lecture08eng.pdf' | relative_url }}"><cite>Temporal and Resource Planning</cite></a>. 4-4의 크로니클과 4-5의 자원 용량 충돌을 다룬다.</li>
-  <li>선택 읽기 · Baier·Katoen, <cite>Principles of Model Checking</cite>, §9.1. 4-1 이후 시간 오토마타로 시계와 시간 제약을 표현하는 방법을 살펴볼 수 있다.</li>
-</ul>
 
 <div class="prevnext">
   <span>← <a href="/study/3-numeric-planning/3-5-subgoaling-and-regression.html">3-5. Subgoaling and Regression</a></span>

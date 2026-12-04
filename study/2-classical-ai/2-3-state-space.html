@@ -1,6 +1,13 @@
 ---
 layout: default
 title: "2-3. State Space"
+references:
+  - key: progression
+    text: "Progression and Regression — Saarland University"
+    url: "https://fai.cs.uni-saarland.de/teaching/winter18-19/planning-material/planning06-progression-and-regression-post-handout.pdf"
+  - key: strips
+    text: "Formalization of STRIPS in Situation Calculus — John McCarthy"
+    url: "https://www-formal.stanford.edu/jmc/strips/strips.html"
 ---
 
 <div class="breadcrumb">
@@ -37,8 +44,7 @@ title: "2-3. State Space"
 <h2>Progression</h2>
 <p>
   <strong>Progression</strong>은 initial state에서 시작해 action을 정방향으로 적용하는 방식이다.
-  현재 state \(s\)에서 action \(a\)의 precondition이 모두 참이면 action을 적용할 수 있다.
-</p>
+  현재 state \(s\)에서 action \(a\)의 precondition이 모두 참이면 action을 적용할 수 있다. {% include study-cite.html key="progression" %}</p>
 
 <p>
   \[
@@ -47,8 +53,7 @@ title: "2-3. State Space"
 </p>
 
 <p>
-  Action을 실행한 successor state는 delete list를 제거하고 add list를 추가하여 계산한다.
-</p>
+  Action을 실행한 successor state는 delete list를 제거하고 add list를 추가하여 계산한다. {% include study-cite.html key="strips" %}</p>
 
 <p>
   \[
@@ -229,11 +234,6 @@ title: "2-3. State Space"
   <a href="/study/2-classical-ai/2-12-potential-heuristics.html">2-12 잠재 함수 휴리스틱</a>에서 비교한다.
 </p>
 
-<h2>참고 자료</h2>
-<ul>
-  <li><a href="https://fai.cs.uni-saarland.de/teaching/winter18-19/planning-material/planning06-progression-and-regression-post-handout.pdf" target="_blank">Progression and Regression — Saarland University</a></li>
-  <li><a href="https://www-formal.stanford.edu/jmc/strips/strips.html" target="_blank">Formalization of STRIPS in Situation Calculus — John McCarthy</a></li>
-</ul>
 
 <div class="prevnext">
   <span>← <a href="/study/2-classical-ai/2-2-pddl.html">2-2. PDDL</a></span>

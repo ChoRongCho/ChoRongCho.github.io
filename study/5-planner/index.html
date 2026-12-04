@@ -2,6 +2,16 @@
 layout: default
 redirect_from: /study/3-planner/
 title: "5. Domain Independent Planner"
+references:
+  - key: ff
+    text: "J. Hoffmann, B. Nebel. The FF Planning System: Fast Plan Generation Through Heuristic Search. JAIR (2001)."
+    url: "https://doi.org/10.1613/jair.855"
+  - key: downward
+    text: "M. Helmert. The Fast Downward Planning System. JAIR (2006)."
+    url: "https://ai.dmi.unibas.ch/papers/helmert-jair06.pdf"
+  - key: optic
+    text: "J. Benton, A. Coles, A. Coles. Temporal Planning with Preferences and Time-Dependent Continuous Costs. ICAPS (2012)."
+    url: "https://ojs.aaai.org/index.php/ICAPS/article/view/13509"
 ---
 
 <div class="breadcrumb">
@@ -17,7 +27,7 @@ Domain Independent Planner는 특정 문제 도메인에 종속되지 않고, �
 </p>
 
 <p>
-대표적인 예로는 휴리스틱 기반 전진 탐색을 사용하는 FF Planner, 다양한 탐색 전략과 휴리스틱을 제공하는 Fast Downward Planner, 그리고 시간과 자원을 고려한 계획을 생성할 수 있는 OPTIC Planner 등이 있다. 각각의 플래너는 내부적으로 서로 다른 상태 표현 방식과 휴리스틱 계산 방법을 사용하며, 문제 특성에 따라 성능이 크게 달라질 수 있다.
+대표적인 예로는 휴리스틱 기반 전진 탐색을 사용하는 FF Planner {% include study-cite.html key="ff" %}, 다양한 탐색 전략과 휴리스틱을 제공하는 Fast Downward Planner {% include study-cite.html key="downward" %}, 그리고 시간과 자원을 고려한 계획을 생성할 수 있는 OPTIC Planner {% include study-cite.html key="optic" %} 등이 있다. 각각의 플래너는 내부적으로 서로 다른 상태 표현 방식과 휴리스틱 계산 방법을 사용하며, 문제 특성에 따라 성능이 크게 달라질 수 있다.
 </p>
 
 

@@ -1,6 +1,10 @@
 ---
 layout: default
 title: "1-0. Agent Overview"
+references:
+  - key: agents
+    text: "UC Berkeley CS188 · Agents"
+    url: "https://inst.eecs.berkeley.edu/~cs188/textbook/search/agents.html"
 ---
 
 <div class="breadcrumb">
@@ -18,8 +22,7 @@ title: "1-0. Agent Overview"
 </p>
 
 <p style="margin-left:1rem;">
-  환경에서 받은 개별 입력을 <i>지각(percept)</i>이라 한다. 에이전트의 행동 선택은 지금까지의 지각 이력(percept history)을 하나의 행동(action)에 대응시키는 함수로 표현할 수 있다.
-</p>
+  환경에서 받은 개별 입력을 <i>지각(percept)</i>이라 한다. 에이전트의 행동 선택은 지금까지의 지각 이력(percept history)을 하나의 행동(action)에 대응시키는 함수로 표현할 수 있다. {% include study-cite.html key="agents" %}</p>
 
 <p>
 에이전트는 <b>환경과 상호작용하며 의사결정을 내리는 역할</b>로 정의한다. 다음과 같이 다양한 대상이 이 역할을 수행할 수 있다.
@@ -72,7 +75,6 @@ title: "1-0. Agent Overview"
   과제를 기술할 때는 성과 기준(Performance measure), 환경(Environment), 행동을 실행할 수단(Actuators),
   정보를 받아들일 수단(Sensors)을 함께 적는다. 네 요소의 첫 글자를 따서 <strong>PEAS</strong>라고 한다.
 </p>
-<p><a href="https://inst.eecs.berkeley.edu/~cs188/textbook/search/agents.html">UC Berkeley CS188 · Agents</a></p>
 
 <h2>물류 예제 · 출발을 결정하려면 무엇을 관측해야 하는가?</h2>
 <p>

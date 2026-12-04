@@ -1,6 +1,13 @@
 ---
 layout: default
 title: "2-2. PDDL"
+references:
+  - key: examples
+    text: "PDDL Examples Repository (GitHub)"
+    url: "https://github.com/plan-99/pddl-examples"
+  - key: notes
+    text: "My PDDL Notes (Changmin Park)"
+    url: "https://github.com/plan-99/AI-Planning-Notes"
 ---
 
 
@@ -54,8 +61,7 @@ PDDL은 계획 문제를 다음 두 종류의 파일로 기술한다.
 
 <h2>예시</h2>
 <p>
-예를 들어, <em>Blocks World</em> 도메인에서는 다음과 같이 표현할 수 있다.
-</p>
+예를 들어, <em>Blocks World</em> 도메인에서는 다음과 같이 표현할 수 있다. {% include study-cite.html key="examples" %}</p>
 
 <pre><code>(define (domain blocks)
 (:predicates 
@@ -97,18 +103,9 @@ PDDL은 계획 문제를 다음 두 종류의 파일로 기술한다.
 위 예시에서 초기 상태는 A, B, C가 각각 테이블 위에 흩어져 있으며, 
 목표 상태는 A가 B 위에, B가 C 위에 쌓이는 상태이다.
 </p>
-
-<h2>참고 자료</h2>
-<p>
-링크<br>
-👉 <a href="https://github.com/plan-99/pddl-examples" target="_blank">PDDL Examples Repository (GitHub)</a><br>
-👉 <a href="https://github.com/plan-99/AI-Planning-Notes" target="_blank">My PDDL Notes (Changmin Park)</a>
-</p>
+<p>PDDL 표현에 관한 추가 예제는 저자의 학습 노트에서 다룬다. {% include study-cite.html key="notes" %}</p>
 
 <div class="prevnext">
 <span>← <a href="/study/2-classical-ai/2-1-problem-formulation.html">2-1. Problem Formalisms</a></span>
 <span><a href="/study/2-classical-ai/2-3-state-space.html">2-3. State Space</a> →</span>
 </div>
-</div>
-</body>
-</html>

@@ -97,6 +97,10 @@ bundle exec jekyll serve
 ---
 layout: default
 title: "2-x. Topic"
+references:
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), 제2장."
+    url: "https://doi.org/10.1017/CBO9781139583923"
 ---
 
 <div class="breadcrumb">...</div>
@@ -109,6 +113,8 @@ title: "2-x. Topic"
 - 새 페이지를 만들면 해당 chapter의 `index.html`, `study/index.html`, `_includes/sidebar.html`을 함께 갱신합니다.
 - 본문 끝에는 이전/다음 페이지 링크를 추가합니다.
 - 정의, 예시, 해석, 참고 자료의 순서로 작성해 개념과 활용을 함께 설명합니다.
+- Study의 모든 페이지에서 참고문헌을 처음 인용하는 순서대로 `references`에 적습니다. 인용할 문장이나 소목차 항목 끝에 `{% include study-cite.html key="ghallab" %}`처럼 해당 문헌의 키를 넣습니다. 본문 번호와 페이지 하단의 참고문헌 번호는 [1]부터 함께 매겨집니다.
+- 같은 문헌을 다시 인용할 때는 같은 키를 사용합니다. 한 문헌에서 여러 절을 인용하면 `sections`에 절별 제목과 링크를 적습니다. 실제 예시는 [수치 계획 개요](study/3-numeric-planning/3-0-overview.html)에 있습니다. 자료를 정하기 전에는 `references`를 생략하면 하단에 미등록 상태가 표시됩니다.
 
 ## 배포
 

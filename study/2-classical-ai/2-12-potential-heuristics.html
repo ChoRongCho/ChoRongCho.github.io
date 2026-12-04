@@ -1,6 +1,10 @@
 ---
 layout: default
 title: "2-12. Potential Heuristics"
+references:
+  - key: potentials
+    text: "Seipp·Pommerening·Helmert, New Optimization Functions for Potential Heuristics"
+    url: "https://ai.dmi.unibas.ch/papers/seipp-et-al-icaps2015.pdf"
 ---
 
 <div class="breadcrumb">
@@ -55,7 +59,7 @@ title: "2-12. Potential Heuristics"
 <p>
   가중치는 탐색 전에 구한다. 탐색 중에는 상태마다 현재 사실들의 가중치만 더하면 된다. 서로 다른 목적함수로
   여러 잠재 함수를 구한 경우에는 허용적인 값들의 최댓값을 사용할 수 있다.
-  <a href="https://ai.dmi.unibas.ch/papers/seipp-et-al-icaps2015.pdf">Seipp·Pommerening·Helmert, New Optimization Functions for Potential Heuristics</a>
+  {% include study-cite.html key="potentials" %}
 </p>
 
 <h2>물류 예제 · 상차와 하차에 가중치 부여하기</h2>

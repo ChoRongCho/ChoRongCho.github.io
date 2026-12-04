@@ -1,6 +1,10 @@
 ---
 layout: default
 title: "2-4. Plan Space"
+references:
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), §2.5 Plan-Space Search."
+    url: "https://doi.org/10.1017/CBO9781139583923"
 ---
 
 <div class="breadcrumb">
@@ -17,8 +21,7 @@ title: "2-4. Plan Space"
   State-space planning에서는 하나의 state를 search node로 사용하고, action을 적용하여 다음 state를 생성했다.
   반면 <strong>plan-space planning</strong>에서는 아직 완성되지 않은 partial plan 자체가 하나의 search node가 된다.
   즉, “현재 world가 어떤 state인가?”를 탐색하는 대신 “현재 plan에서 부족하거나 잘못된 부분은 무엇인가?”를 찾아
-  plan을 조금씩 수정한다. 이러한 이유로 plan-space planning을 <em>plan refinement planning</em>이라고 부르기도 한다.
-</p>
+  plan을 조금씩 수정한다. 이러한 이유로 plan-space planning을 <em>plan refinement planning</em>이라고 부르기도 한다. {% include study-cite.html key="ghallab" %}</p>
 
 <p>
   State-space planning이 매 순간 실행할 action을 순서대로 선택한다면, plan-space planning은 goal을 달성하는 데 필요한

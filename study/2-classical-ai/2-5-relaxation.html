@@ -1,6 +1,10 @@
 ---
 layout: default
 title: "2-5. Relaxation"
+references:
+  - key: hsp
+    text: "Bonet·Geffner, Planning as Heuristic Search"
+    url: "https://doi.org/10.1016/S0004-3702(01)00108-4"
 ---
 
 <div class="breadcrumb">
@@ -42,7 +46,7 @@ title: "2-5. Relaxation"
   예를 들어 비용 1인 행동 하나가 목표 사실 두 개를 동시에 만든다고 하자. 처음에 두 사실이 모두 거짓이고
   이것이 유일한 행동이면 최적 비용은 1이다. 각 사실의 비용은 1이므로 \(h_{\max}=1\), \(h_{\mathrm{add}}=2\)이다.
   이 차이는 삭제 효과보다도 여러 사실이 같은 행동에 의존하는 방식을 어떻게 셈하는가에서 생긴다.
-  <a href="https://doi.org/10.1016/S0004-3702(01)00108-4">Bonet·Geffner, Planning as Heuristic Search</a>
+  {% include study-cite.html key="hsp" %}
 </p>
 
 <h2>물류 예제 · 돌아오지 않고 하차하는 완화 계획</h2>

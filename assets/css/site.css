@@ -157,6 +157,10 @@ a:hover{text-decoration:underline}
 }
 
 .content h1{margin-top:0}
+.study-citation { white-space: nowrap; }
+.study-references { margin-top: 2rem; border-top: 1px solid var(--border); }
+.study-references ol { padding: 0; list-style: none; }
+.study-references li { display: flex; gap: .5em; margin: .4em 0; overflow-wrap: anywhere; }
 .meta{color:var(--muted);font-size:14px;margin-top:-8px;margin-bottom:16px}
 .breadcrumb{font-size:14px;color:var(--muted);margin-bottom:12px}
 .prevnext{

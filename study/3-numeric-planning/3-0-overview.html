@@ -2,6 +2,14 @@
 layout: default
 redirect_from: /study/4-numeric-planning/4-0-overview.html
 title: "3-0. Numeric Planning Overview"
+references:
+  - key: fox-long
+    text: "M. Fox, D. Long. PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains. JAIR (2003)."
+    sections:
+      - text: "Numeric Expressions, Conditions and Effects"
+        url: "https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node3.html"
+      - text: "Plan Metrics"
+        url: "https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node4.html"
 ---
 
 <div class="breadcrumb">
@@ -17,14 +25,12 @@ title: "3-0. Numeric Planning Overview"
 <p>행동의 <strong>전제조건</strong>은 실행 직전 상태에서 검사한다. 이동에 에너지 \(c\)가 필요하고
   잔량이 \(e\)라면 \(e \ge c\)여야 한다. 행동의 <strong>효과</strong>는 실행 후 상태를 정한다.
   이동 후 잔량은 \(e'=e-c\)가 된다. PDDL 2.1에서는 잔량을 수치 함수로 선언하고,
-  예를 들어 <code>(&gt;= (energy ?r) 3)</code>으로 전제조건을, <code>(decrease (energy ?r) 3)</code>으로 효과를 표현한다.</p>
+  예를 들어 <code>(&gt;= (energy ?r) 3)</code>으로 전제조건을, <code>(decrease (energy ?r) 3)</code>으로 효과를 표현한다. {% include study-cite.html key="fox-long" %}</p>
 
 <h2>실행 가능성과 계획의 품질</h2>
 <p>계획이 실행 가능하려면 각 행동의 전제조건이 그 행동을 실행할 시점에 충족되어야 한다.
   목표에 ‘도착 시 잔량 2 이상’이 포함되어 있으면 마지막 상태에서도 이 조건을 검사한다.
-  실행 가능한 계획이 여러 개라면 총에너지 소비량과 같은 목적함수로 계획의 품질을 비교할 수 있다.</p>
-<p><a href="https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node3.html">Fox &amp; Long, PDDL 2.1의 수치 조건과 효과</a> ·
-  <a href="https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume20/fox03a-html/node4.html">계획의 평가 기준</a></p>
+  실행 가능한 계획이 여러 개라면 총에너지 소비량과 같은 목적함수로 계획의 품질을 비교할 수 있다. {% include study-cite.html key="fox-long" %}</p>
 
 <h2>물류 예제 · 배송 후 배터리 잔량</h2>
 <p>상자를 실은 로봇이 잔량 7로 창고 A를 출발한다. A에서 B로 직접 이동하면 8을 소비한다.

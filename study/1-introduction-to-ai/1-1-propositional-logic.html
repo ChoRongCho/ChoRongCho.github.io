@@ -1,6 +1,13 @@
 ---
 layout: default
 title: "1-1. Propositional Logic"
+references:
+  - key: cs188
+    text: "UC Berkeley CS188 명제 논리 강의노트 (PDF)"
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note08.pdf"
+  - key: knights
+    text: "Harvard CS50 AI의 Knights 논리 퍼즐 실습"
+    url: "https://cs50.harvard.edu/ai/projects/1/knights/"
 ---
 
 <div class="breadcrumb">
@@ -30,8 +37,7 @@ title: "1-1. Propositional Logic"
 <p>
   “오늘 비가 온다”처럼 참인지 거짓인지 따질 수 있는 문장을 <strong>명제</strong>라고 한다.
   명제 논리에서는 이 문장 전체에 \(P\)라는 기호를 붙인다. \(P\)처럼 더 작은 논리식으로 나누지 않는 문장이
-  <strong>원자 명제</strong>이다. 원자 명제와 괄호, 다음 연결사들을 조합해 복합 문장을 만드는 법을 <strong>구문</strong>이라고 한다.
-</p>
+  <strong>원자 명제</strong>이다. 원자 명제와 괄호, 다음 연결사들을 조합해 복합 문장을 만드는 법을 <strong>구문</strong>이라고 한다. {% include study-cite.html key="cs188" %}</p>
 <ul>
   <li>\(\neg P\) (부정)는 \(P\)가 거짓일 때 참이다.</li>
   <li>\(P \land Q\) (논리곱)는 양쪽 모두 참일 때, \(P \lor Q\) (논리합)는 하나 이상 참일 때 참이다.</li>
@@ -79,11 +85,7 @@ title: "1-1. Propositional Logic"
 </table>
 <p>
   남은 행에서는 Bob만 참을 말한다. 이 해석을 각 발언에 대입하면 Bob은 Cal을 거짓말쟁이라고 정확히 지목했고,
-  Cal은 참을 말하는 Bob까지 거짓말쟁이라고 했다. 세 발언을 한꺼번에 만족시키는지 이렇게 검산할 수 있다.
-</p>
-<p>
-  <a href="https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note08.pdf">UC Berkeley CS188 명제 논리 강의노트 (PDF)</a> ·
-  <a href="https://cs50.harvard.edu/ai/projects/1/knights/">Harvard CS50 AI의 Knights 논리 퍼즐 실습</a>
+  Cal은 참을 말하는 Bob까지 거짓말쟁이라고 했다. 세 발언을 한꺼번에 만족시키는지 이렇게 검산할 수 있다. 같은 유형의 연습 문제는 Knights 실습에서 다룬다. {% include study-cite.html key="knights" %}
 </p>
 
 <h2>물류 예제 · 두 관측으로 상자의 위치 판단하기</h2>

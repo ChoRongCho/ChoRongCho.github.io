@@ -1,6 +1,10 @@
 ---
 layout: default
 title: "2-7. Causal Graph"
+references:
+  - key: downward
+    text: "M. Helmert. The Fast Downward Planning System. JAIR (2006)."
+    url: "https://ai.dmi.unibas.ch/papers/helmert-jair06.pdf"
 ---
 
 <!-- 본문 -->
@@ -18,9 +22,7 @@ title: "2-7. Causal Graph"
   인과 그래프(causal graph)는 변수 사이의 의존성을 나타내는 방향 그래프이다.
   앞 절의 <a href="/study/2-classical-ai/2-1-problem-formulation.html">2-1 FDR planning task</a>
   에서 보았듯이 FDR의 사실 하나는 변수와 값의 쌍으로 나타낸다. 계획 문제 전체의 구조를 파악하려면 변수 사이의 관계도 살펴야 한다.
-  인과 그래프를 이용하면 어떤 변수의 값이 다른 변수의 변화에 관여하는지 분석할 수 있다.
-
-</p>
+  인과 그래프를 이용하면 어떤 변수의 값이 다른 변수의 변화에 관여하는지 분석할 수 있다. {% include study-cite.html key="downward" %}</p>
 
 <h2>정의</h2>
 인과 그래프를 구성하려면 각 행동의 전제조건과 효과에 나타나는 변수를 비교한다. 서로 다른 두 변수 중 \(var1\)이 전제조건에 나타나고,
