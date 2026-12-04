@@ -1,12 +1,8 @@
 ko:
   menu: 주 메뉴
   language: 언어 선택
-  sidebar: 사이드바
   collapse_sidebar: 사이드바 접기
   expand_sidebar: 사이드바 펼치기
-  quick_links: 바로가기
-  study: 학습 노트
-  projects: 프로젝트
   reference: 참고문헌
   references: 참고문헌
   no_references: 아직 등록된 참고문헌이 없다.
@@ -14,12 +10,8 @@ ko:
 en:
   menu: Main navigation
   language: Select language
-  sidebar: Sidebar
   collapse_sidebar: Collapse sidebar
   expand_sidebar: Expand sidebar
-  quick_links: Quick Links
-  study: Study
-  projects: Projects
   reference: Reference
   references: References
   no_references: No references have been added yet.

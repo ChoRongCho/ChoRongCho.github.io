@@ -20,165 +20,113 @@ main:
 projects:
 - url: /projects/00_Personal/
   en: Personal Research
-  ko: 개인 연구
 - url: /projects/01_NACHI/
   en: NACHI
-  ko: NACHI
 - url: /projects/02_AVATAR/
   en: AVATAR
-  ko: AVATAR
 - url: /projects/03_BRL/
   en: BRL
-  ko: BRL
 study:
 - url: /study/1-introduction-to-ai/
   en: 1. Introduction to AI
-  ko: 1. 인공지능 입문
   lessons:
   - url: /study/1-introduction-to-ai/1-0-agent.html
     en: 1-0. Agent Overview
-    ko: 1-0. 에이전트 개요
   - url: /study/1-introduction-to-ai/1-1-propositional-logic.html
     en: 1-1. Propositional Logic
-    ko: 1-1. 명제 논리
   - url: /study/1-introduction-to-ai/1-2-first-order-logic.html
     en: 1-2. First-Order Logic
-    ko: 1-2. 일차 논리
   - url: /study/1-introduction-to-ai/1-3-logical-inference.html
     en: 1-3. Logical Inference
-    ko: 1-3. 논리적 추론
 - url: /study/2-classical-ai/
   en: 2. Classical AI Planning
-  ko: 2. 고전적 AI 계획
   lessons:
   - url: /study/2-classical-ai/2-0-overview.html
     en: 2-0. Planning Overview
-    ko: 2-0. 계획 개요
   - url: /study/2-classical-ai/2-1-problem-formulation.html
     en: 2-1. Problem Formalisms
-    ko: 2-1. 계획 문제의 형식화
   - url: /study/2-classical-ai/2-2-pddl.html
     en: 2-2. PDDL
-    ko: 2-2. PDDL
   - url: /study/2-classical-ai/2-3-state-space.html
     en: 2-3. State Space
-    ko: 2-3. 상태 공간
   - url: /study/2-classical-ai/2-4-plan-space.html
     en: 2-4. Plan Space
-    ko: 2-4. 계획 공간
   - url: /study/2-classical-ai/2-5-relaxation.html
     en: 2-5. Relaxation
-    ko: 2-5. 완화
   - url: /study/2-classical-ai/2-6-planning-graph.html
     en: 2-6. Planning Graph
-    ko: 2-6. 계획 그래프
   - url: /study/2-classical-ai/2-7-causal-graph.html
     en: 2-7. Causal Graph
-    ko: 2-7. 인과 그래프
   - url: /study/2-classical-ai/2-8-domain-transition-graph.html
     en: 2-8. Domain Transition Graph
-    ko: 2-8. 도메인 전이 그래프
   - url: /study/2-classical-ai/2-9-landmarks.html
     en: 2-9. Landmarks
-    ko: 2-9. 랜드마크
   - url: /study/2-classical-ai/2-10-complexity.html
     en: 2-10. Complexity
-    ko: 2-10. 계산 복잡도
   - url: /study/2-classical-ai/2-11-abstraction-heuristics.html
     en: 2-11. Abstraction Heuristics
-    ko: 2-11. 추상화 휴리스틱
   - url: /study/2-classical-ai/2-12-potential-heuristics.html
     en: 2-12. Potential Heuristics
-    ko: 2-12. 잠재 함수 휴리스틱
 - url: /study/3-numeric-planning/
   en: 3. Numeric Planning
-  ko: 3. 수치 계획
   lessons:
   - url: /study/3-numeric-planning/3-0-overview.html
     en: 3-0. Numeric Planning Overview
-    ko: 3-0. 수치 계획 개요
   - url: /study/3-numeric-planning/3-1-pddl-numeric-models.html
     en: 3-1. Numeric Models in PDDL 2.1
-    ko: 3-1. PDDL 2.1의 수치 모델
   - url: /study/3-numeric-planning/3-2-metrics-and-fragments.html
     en: 3-2. Plan Metrics and Language Fragments
-    ko: 3-2. 계획 평가 기준과 언어 부분집합
   - url: /study/3-numeric-planning/3-3-numeric-heuristic-search.html
     en: 3-3. Forward Heuristic Search
-    ko: 3-3. 전방 휴리스틱 탐색
   - url: /study/3-numeric-planning/3-4-interval-relaxation.html
     en: 3-4. Interval Relaxation
-    ko: 3-4. 구간 완화
   - url: /study/3-numeric-planning/3-5-subgoaling-and-regression.html
     en: 3-5. Subgoaling and Regression
-    ko: 3-5. 하위 목표와 회귀
 - url: /study/4-temporal-planning/
   en: 4. Temporal Planning
-  ko: 4. 시간 계획
   lessons:
   - url: /study/4-temporal-planning/4-0-overview.html
     en: 4-0. Temporal Planning Overview
-    ko: 4-0. 시간 계획 개요
   - url: /study/4-temporal-planning/4-1-durative-actions.html
     en: 4-1. Durative Actions and Concurrency
-    ko: 4-1. 지속 행동과 동시성
   - url: /study/4-temporal-planning/4-2-temporal-networks.html
     en: 4-2. Temporal Constraint Networks
-    ko: 4-2. 시간 제약 네트워크
   - url: /study/4-temporal-planning/4-3-state-based-temporal-planning.html
     en: 4-3. State-Based Temporal Planning
-    ko: 4-3. 상태 기반 시간 계획
   - url: /study/4-temporal-planning/4-4-timelines-and-chronicles.html
     en: 4-4. Timelines and Chronicles
-    ko: 4-4. 타임라인과 크로니클
   - url: /study/4-temporal-planning/4-5-resource-constrained-scheduling.html
     en: 4-5. Resource-Constrained Scheduling
-    ko: 4-5. 자원 제약 스케줄링
 - url: /study/5-planner/
   en: 5. Domain Independent Planner
-  ko: 5. 도메인 독립적 플래너
   lessons:
   - url: /study/5-planner/5-0-overview.html
     en: 5-0. Planner Overview
-    ko: 5-0. 플래너 개요
   - url: /study/5-planner/5-1-ff-planner.html
     en: 5-1. FF Planner
-    ko: 5-1. FF 플래너
   - url: /study/5-planner/5-2-fd-planner.html
     en: 5-2. Fast Downward
-    ko: 5-2. Fast Downward
   - url: /study/5-planner/5-3-optic-planner.html
     en: 5-3. OPTIC Planner
-    ko: 5-3. OPTIC 플래너
 - url: /study/6-tamp/
   en: 6. Task and Motion Planning
-  ko: 6. 작업 및 동작 계획
   lessons:
   - url: /study/6-tamp/6-0-overview.html
     en: 6-0. Task and Motion Planning Overview
-    ko: 6-0. 작업 및 동작 계획 개요
   - url: /study/6-tamp/6-1-paper.html
     en: 6-1. Paper 1
-    ko: 6-1. 논문 1
   - url: /study/6-tamp/6-2-paper.html
     en: 6-2. Paper 2
-    ko: 6-2. 논문 2
   - url: /study/6-tamp/6-3-paper.html
     en: 6-3. Paper 3
-    ko: 6-3. 논문 3
 - url: /study/7-uncertainty/
   en: 7. Uncertainty
-  ko: 7. 불확실성
   lessons:
   - url: /study/7-uncertainty/7-0-overview.html
     en: 7-0. Uncertainty Overview
-    ko: 7-0. 불확실성 개요
   - url: /study/7-uncertainty/7-1-paper.html
     en: 7-1. Probability
-    ko: 7-1. 확률
   - url: /study/7-uncertainty/7-2-paper.html
     en: 7-2. Distribution
-    ko: 7-2. 분포
   - url: /study/7-uncertainty/7-3-paper.html
     en: 7-3. Paper 3
-    ko: 7-3. 논문 3

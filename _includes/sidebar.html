@@ -1,24 +1,24 @@
 {% if page_path contains '/study/' %}
   {% assign sidebar_items = site.data.navigation.study %}
-  {% assign sidebar_title = ui.study %}
+  {% assign sidebar_title = 'Study' %}
 {% elsif page_path contains '/projects/' %}
   {% assign sidebar_items = site.data.navigation.projects %}
-  {% assign sidebar_title = ui.projects %}
+  {% assign sidebar_title = 'Projects' %}
 {% else %}
   {% assign sidebar_items = site.data.navigation.main | slice: 1, 5 %}
-  {% assign sidebar_title = ui.quick_links %}
+  {% assign sidebar_title = 'Quick Links' %}
 {% endif %}
-<aside class="sidebar" id="site-sidebar" aria-label="{{ ui.sidebar }}">
+<aside class="sidebar" id="site-sidebar" lang="en" aria-labelledby="sidebar-title">
   <div class="sidebar-panel">
-    <h3>{{ sidebar_title }}</h3>
+    <h3 id="sidebar-title">{{ sidebar_title }}</h3>
     <ul>
       {% for item in sidebar_items %}
         <li>
-          <a href="{{ prefix | append: item.url | relative_url }}"{% if page_path == item.url %} class="active" aria-current="page"{% endif %}>{{ item[language] }}</a>
+          <a href="{{ prefix | append: item.url | relative_url }}"{% if page_path == item.url %} class="active" aria-current="page"{% endif %}>{{ item.en }}</a>
           {% if item.lessons and page_path contains item.url %}
             <ul>
               {% for lesson in item.lessons %}
-                <li><a href="{{ prefix | append: lesson.url | relative_url }}"{% if page_path == lesson.url %} class="active" aria-current="page"{% endif %}>{{ lesson[language] }}</a></li>
+                <li><a href="{{ prefix | append: lesson.url | relative_url }}"{% if page_path == lesson.url %} class="active" aria-current="page"{% endif %}>{{ lesson.en }}</a></li>
               {% endfor %}
             </ul>
           {% endif %}
