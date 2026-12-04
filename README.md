@@ -1,6 +1,6 @@
 # Changmin Planning Notes
 
-AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 연구 소개, 프로젝트, 논문 목록과 함께 Classical AI Planning, domain-independent planner, Numeric Planning, Temporal Planning, Task and Motion Planning(TAMP), uncertainty에 관한 학습 노트를 제공합니다.
+AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 연구 소개, 프로젝트, 논문 목록과 함께 Classical AI Planning, Numeric Planning, Temporal Planning, domain-independent planner, Task and Motion Planning(TAMP), uncertainty에 관한 학습 노트를 제공합니다.
 
 - Website: [ChoRongCho.github.io](https://chorongcho.github.io/)
 - Author: Changmin Park
@@ -13,9 +13,9 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 | --- | --- | --- |
 | 1 | Introduction to AI | Agent, Propositional Logic, First-Order Logic, Logical Inference |
 | 2 | Classical AI Planning | Overview, Formalisms, PDDL, State/Plan Space, Relaxation, Planning Graph, Causal Graph, DTG, Landmarks, Complexity, Abstraction Heuristics, Potential Heuristics |
-| 3 | Domain-Independent Planner | Planner Overview, FF, Fast Downward, OPTIC |
-| 4 | [Numeric Planning](study/4-numeric-planning/index.html) | 수치 상태, 자원 제약, 계획의 실행 가능성 |
-| 5 | [Temporal Planning](study/5-temporal-planning/index.html) | 지속 시간, 동시 실행, 전체 완료 시간 |
+| 3 | [Numeric Planning](study/3-numeric-planning/index.html) | 개요 및 5개 절 구성 · PDDL 2.1 수치 모델, 평가 기준과 언어 제약, 전방 탐색, 구간 완화, 하위 목표와 회귀 |
+| 4 | [Temporal Planning](study/4-temporal-planning/index.html) | 개요 및 5개 절 구성 · 지속 행동과 동시성, 시간 제약 네트워크, 상태 기반 탐색, 타임라인과 크로니클, 자원 제약 스케줄링 |
+| 5 | [Domain-Independent Planner](study/5-planner/index.html) | Planner Overview, FF, Fast Downward, OPTIC |
 | 6 | Task and Motion Planning | Overview 및 관련 논문 정리 |
 | 7 | Uncertainty | Overview 및 관련 논문 정리 |
 
@@ -72,9 +72,9 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 └── study/                   # AI Planning 학습 노트
     ├── 1-introduction-to-ai/
     ├── 2-classical-ai/
-    ├── 3-planner/
-    ├── 4-numeric-planning/
-    ├── 5-temporal-planning/
+    ├── 3-numeric-planning/
+    ├── 4-temporal-planning/
+    ├── 5-planner/
     ├── 6-tamp/
     └── 7-uncertainty/
 ```

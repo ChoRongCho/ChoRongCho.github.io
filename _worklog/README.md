@@ -7,6 +7,8 @@
 - [x] AI 입문 1-1·1-2를 보강하고 1-3 논리적 추론을 추가. 1-0부터 1-3까지 각 강의 마지막에 물류 예제 배치
 - [x] 4장 Numeric Planning과 5장 Temporal Planning을 추가하고, 기존 TAMP와 Uncertainty 강의 주소를 6·7장으로 연결
 - [x] 2-5 삭제 완화 강의를 보강하고 2-11 추상화 휴리스틱과 2-12 잠재 함수 휴리스틱을 추가. 세 강의에 2-3의 물류 문제를 공통 예제로 수록
+- [x] Numeric Planning, Temporal Planning, Domain Independent Planner 순서로 3~5장을 재배치하고 이전 강의 주소를 새 주소로 연결
+- [x] `assets/lecture/`의 강의·교재 다섯 종을 바탕으로 3장과 4장에 각각 다섯 절의 소목차, 참고 범위, 물류 예제 주제를 구성
 
 UC Berkeley CS188의 2024년 봄 논리 강의노트 원본을 이곳에 보관합니다. 홈페이지에서는 대학이 제공하는 PDF로 연결합니다.
 
