@@ -95,6 +95,8 @@ study:
     en: 4-4. Timelines and Chronicles
   - url: /study/4-temporal-planning/4-5-resource-constrained-scheduling.html
     en: 4-5. Resource-Constrained Scheduling
+  - url: /study/4-temporal-planning/4-6-temporal-heuristics.html
+    en: 4-6. Temporal Heuristics
 - url: /study/5-planner/
   en: 5. Domain Independent Planner
   lessons:
@@ -112,10 +114,25 @@ study:
   - url: /study/6-uncertainty/6-0-overview.html
     en: 6-0. Uncertainty Overview
   - url: /study/6-uncertainty/6-1-paper.html
-    en: 6-1. Probability
+    en: 6-1. Probability and Conditional Probability
   - url: /study/6-uncertainty/6-2-paper.html
-    en: 6-2. Distributions
-  - url: /study/6-uncertainty/6-3-paper.html
-    en: 6-3. Paper 3
+    en: 6-2. Random Variables, Distributions and Expectation
+  - url: /study/6-uncertainty/6-3-bayesian-inference.html
+    en: 6-3. Bayesian Inference
+  - url: /study/6-uncertainty/6-4-markov-chains.html
+    en: 6-4. Markov Chains and State Transitions
+  - url: /study/6-uncertainty/6-5-mdp.html
+    en: 6-5. Markov Decision Processes (MDP)
+  - url: /study/6-uncertainty/6-6-hmm-bayes-filter.html
+    en: 6-6. Hidden Markov Models and Bayes Filtering
+  - url: /study/6-uncertainty/6-7-pomdp.html
+    en: 6-7. Partially Observable Markov Decision Processes (POMDP)
+  - url: /study/6-uncertainty/6-8-monte-carlo-rollouts.html
+    en: 6-8. Monte Carlo Estimation and Rollouts
+  - url: /study/6-uncertainty/6-9-mcts.html
+    en: 6-9. Monte Carlo Tree Search (MCTS)
+  - url: /study/6-uncertainty/6-10-pomcp.html
+    en: 6-10. Partially Observable Monte Carlo Planning (POMCP)
 - url: /study/7-blog/
-  en: 7. Personal Blog
+  label_lang: ko
+  ko: 7. 잡동사니

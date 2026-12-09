@@ -13,30 +13,29 @@ references:
 </div>
 
 <h1>6. Uncertainty</h1>
-<p class="meta">Last updated: 2026-12-08</p>
+<p class="meta">Last updated: 2026-12-09</p>
 
-<p>
-  Uncertainty arises when the environment is incompletely observed or actions have stochastic outcomes. Sensor noise and environmental change can obscure a robot's state. A <em>belief</em>, or a distribution over possible states, can guide decisions. {% include study-cite.html key="ghallab" %}</p>
-
-<p>
-  <strong>State uncertainty</strong> concerns the current state, while <strong>outcome uncertainty</strong> concerns the result of an action. Probabilistic models, Bayesian inference, MDPs and POMDPs are common tools for representing uncertainty and making decisions.
-</p>
-
-<p>
-  This chapter develops the mathematical foundations of uncertainty, starting with random variables, distributions and Bayes' rule. It then connects these concepts to decisions under full and partial observability through MDPs and POMDPs and examines applications in AI and robotics through selected papers.
-</p>
+<p>A delivery robot hears an alert at the entrance to an aisle. How likely is congestion, and would the direct route or the detour be faster? The first question calls for inference from an observation. The second requires comparing the consequences of actions.</p>
+<p>This chapter considers uncertainty both about the current state and about what an action will do in a known state. When the state is visible, the robot can use an MDP policy. When it receives only sensor readings, it can choose actions by updating a <strong>belief state</strong>, a distribution over the possible states. {% include study-cite.html key="ghallab" %}</p>
 
 <h2>Contents</h2>
 <ol start="0">
-  <li><a href="{{ '/en/study/6-uncertainty/6-0-overview.html' | relative_url }}">Uncertainty Overview</a></li>
-  <li><a href="{{ '/en/study/6-uncertainty/6-1-paper.html' | relative_url }}">Probability</a></li>
-  <li><a href="{{ '/en/study/6-uncertainty/6-2-paper.html' | relative_url }}">Distributions</a></li>
-  <li><a href="{{ '/en/study/6-uncertainty/6-3-paper.html' | relative_url }}">Paper 3</a></li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-0-overview.html' | relative_url }}">Uncertainty Overview</a> — Uncertainty in states, observations and outcomes</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-1-paper.html' | relative_url }}">Probability and Conditional Probability</a> — Events, joint and marginal probabilities, conditioning and independence</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-2-paper.html' | relative_url }}">Random Variables, Distributions and Expectation</a> — Discrete and continuous random variables, expectation and variance</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-3-bayesian-inference.html' | relative_url }}">Bayesian Inference</a> — Prior, likelihood, posterior and repeated observations</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-4-markov-chains.html' | relative_url }}">Markov Chains and State Transitions</a> — The Markov property, transition matrices and multistep prediction</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-5-mdp.html' | relative_url }}">Markov Decision Processes (MDP)</a> — Actions, rewards, policies and Bellman equations</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-6-hmm-bayes-filter.html' | relative_url }}">Hidden Markov Models and Bayes Filtering</a> — Hidden states, the observation model, prediction and correction</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-7-pomdp.html' | relative_url }}">Partially Observable Markov Decision Processes (POMDP)</a> — Choosing actions and gathering information in belief space</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-8-monte-carlo-rollouts.html' | relative_url }}">Monte Carlo Estimation and Rollouts</a> — Simulated trajectories and sample means of returns</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-9-mcts.html' | relative_url }}">Monte Carlo Tree Search (MCTS)</a> — Selection, expansion, rollouts, backpropagation and UCT</li>
+  <li><a href="{{ '/en/study/6-uncertainty/6-10-pomcp.html' | relative_url }}">Partially Observable Monte Carlo Planning (POMCP)</a> — History trees, root sampling and particle belief updates</li>
 </ol>
 
 <h2>Overview</h2>
 <p>
-  This chapter introduces uncertainty and its main research directions through representative papers.
+  Lessons 6-0 through 6-3 cover probability and inference from observations. Lessons 6-4 through 6-7 introduce state transitions, filtering and decisions under full and partial observability. Lessons 6-8 through 6-10 use simulation to estimate returns and select actions.
 </p>
 
 <div class="prevnext">

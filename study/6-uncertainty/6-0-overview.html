@@ -18,7 +18,7 @@ references:
 </div>
 
 <h1>6-0. 불확실성 개요</h1>
-<p class="meta">마지막 업데이트: 2026-03-09</p>
+<p class="meta">마지막 업데이트: 2026-12-09</p>
 <p>
   Uncertainty는 에이전트가 세계를 완전하고 정확하게 알지 못하거나, 어떤 행동을 수행했을 때
   그 결과를 결정적으로 예측할 수 없는 상황을 의미한다. 다시 말해, 현재 상태가 무엇인지
@@ -126,11 +126,11 @@ references:
   제공하기 때문에, uncertainty를 다루는 대표적인 모델로 널리 사용된다.
 </p>
 
-
-
-
+<h3>물류 예제 · 통로가 막힌 상황과 센서가 잘못 울린 상황의 구분</h3>
+<p>배송 로봇 앞에 두 경로가 있다. 직행 통로에 팔레트가 쌓여 있으면 통과 시간이 길어진다. 로봇이 받는 정보는 ‘경보’ 또는 ‘무경보’뿐이다. 팔레트가 쌓인 정도는 <strong>상태</strong>, 경보음은 <strong>관측</strong>, 직행을 택한 뒤 실제로 걸린 시간은 <strong>행동 결과</strong>이다.</p>
+<p>통로가 비어 있어도 반사광 때문에 경보가 울릴 수 있다. 따라서 같은 경보 한 번은 실제 혼잡과 오경보 양쪽에서 발생할 수 있다. 로봇은 평소 통로가 붐비는 빈도와 센서의 검출률을 함께 이용해 혼잡 확률을 갱신한다. 직행이 막혔을 때 잃는 시간과 재확인에 드는 시간을 비교하면, 센서를 한 번 더 읽을지 곧장 우회할지도 결정할 수 있다.</p>
 
 <div class="prevnext">
-  <span>← <a href="{{ '/study/6-uncertainty/index.html' | relative_url }}">6. 불확실성</a></span>
-  <span><a href="{{ '/study/6-uncertainty/6-1-paper.html' | relative_url }}">6-1. 확률</a> →</span>
+  <span>← <a href="{{ '/study/6-uncertainty/' | relative_url }}">6. 불확실성</a></span>
+  <span><a href="{{ '/study/6-uncertainty/6-1-paper.html' | relative_url }}">6-1. 확률과 조건부 확률</a> →</span>
 </div>

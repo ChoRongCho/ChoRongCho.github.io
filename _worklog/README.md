@@ -20,8 +20,25 @@
 - [x] 양팔 조작 영상을 2배속으로 편집하고 우측 상단에 흰색 x2를 표시한 영상과 미리보기로 교체
 - [x] 상단 메뉴 여섯 항목을 두 언어 모두 영문으로 표시하고 현재 언어의 페이지로 연결
 - [x] Projects 목록과 사이드바에 IITP-LLM과 AGI를 추가하고 각 과제의 한국어·영어 상세 페이지를 연결
+- [x] Study 7장의 이름을 한국어판과 영어판 모두 ‘잡동사니’로 통일
+- [x] 불확실성 6-3~6-6에 MDP, POMDP, MCTS, POMCP 강의 목차를 추가하고 각 절을 원본 PDF의 해당 범위에 연결
+- [x] 6장 전체를 6-0~6-10으로 재구성하고 베이지안 추론, 마르코프 연쇄, HMM·베이즈 필터, 몬테카를로 추정의 강의자료를 추가
+- [x] 6-0~6-10의 한국어·영어 강의 본문을 작성하고 각 절 마지막에 통로 혼잡 관측과 배송 경로 선택 예제를 수록
 
-UC Berkeley CS188의 2024년 봄 논리 강의노트 원본을 이곳에 보관합니다. 홈페이지에서는 대학이 제공하는 PDF로 연결합니다.
+다운로드한 강의자료는 `lecture-notes/`에 보관합니다. 홈페이지의 참고문헌은 대학에서 제공하는 원본으로 연결합니다.
 
 - [Note 8 명제 논리와 추론](lecture-notes/cs188-sp24-note08.pdf) · [원본 PDF](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note08.pdf)
 - [Note 9 일차 논리와 추론](lecture-notes/cs188-sp24-note09.pdf) · [원본 PDF](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note09.pdf)
+
+### 6장 불확실성
+
+| 강의 | 내려받은 자료 | 읽을 범위 |
+| --- | --- | --- |
+| 6-3 베이지안 추론 | [MIT 18.05 · Reading 11](lecture-notes/mit18-05-s22-reading11.pdf) | [1–8쪽 · 이산 가설의 사후분포와 순차 갱신](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class11-prep.pdf) |
+| 6-4 마르코프 연쇄 | [Berkeley CS 188 · Note 14](lecture-notes/cs188-sp24-note14.pdf) | [1–4쪽 · 상태 전이와 정상분포](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note14.pdf) |
+| 6-5 MDP | [Berkeley CS 188 · Note 17](lecture-notes/cs188-sp24-note17.pdf) | [1–6쪽 · MDP, 정책과 벨만 방정식](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note17.pdf) |
+| 6-5 MDP | [Berkeley CS 188 · Note 18](lecture-notes/cs188-sp24-note18.pdf) | [1–6쪽 · 가치 반복과 정책 반복](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note18.pdf) |
+| 6-6 HMM·베이즈 필터 | [Berkeley CS 188 · Note 15](lecture-notes/cs188-sp24-note15.pdf) | [1–6쪽 · 관측 모형, 전방 알고리즘과 상태 경로](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note15.pdf) |
+| 6-8 몬테카를로 추정 | [Stanford CS234 · Lecture 3](lecture-notes/cs234-sp24-lecture03.pdf) | [7–16쪽 · 누적 보상과 몬테카를로 정책 평가](https://web.stanford.edu/class/cs234/CS234Spr2024/slides/lecture3post.pdf#page=7) |
+| 6-8, 6-9 | [Berkeley CS 188 · Note 6](lecture-notes/cs188-sp24-note06.pdf) | [4–6쪽 · 롤아웃과 UCT](https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note06.pdf#page=4) |
+| 6-7, 6-9, 6-10 | [Fei Fang · Partially Observable Markov Decision Processes](lecture-notes/cmu-fang-sp18-pomdps.pdf) | [7–13쪽 · 신념 상태](https://www.andrew.cmu.edu/user/feif/08737S18/M4-3.pdf#page=7), [14–17쪽 · MCTS](https://www.andrew.cmu.edu/user/feif/08737S18/M4-3.pdf#page=14), [20–23쪽 · POMCP](https://www.andrew.cmu.edu/user/feif/08737S18/M4-3.pdf#page=20) |

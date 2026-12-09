@@ -13,8 +13,9 @@
     <h3 id="sidebar-title">{{ sidebar_title }}</h3>
     <ul>
       {% for item in sidebar_items %}
+        {% assign label_lang = item.label_lang | default: 'en' %}
         <li>
-          <a href="{{ prefix | append: item.url | relative_url }}"{% if page_path == item.url %} class="active" aria-current="page"{% endif %}>{{ item.en }}</a>
+          <a lang="{{ label_lang }}" href="{{ prefix | append: item.url | relative_url }}"{% if page_path == item.url %} class="active" aria-current="page"{% endif %}>{{ item[label_lang] }}</a>
           {% if item.lessons and page_path contains item.url %}
             <ul>
               {% for lesson in item.lessons %}

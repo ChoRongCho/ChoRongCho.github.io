@@ -1,0 +1,37 @@
+---
+layout: default
+title: "6-7. 부분 관측 마르코프 결정 과정 (POMDP)"
+redirect_from:
+  - /study/6-uncertainty/6-4-pomdp.html
+references:
+  - key: belief
+    text: "F. Fang. Partially Observable Markov Decision Processes (POMDPs). 08-537/737, Carnegie Mellon University (2018). PDF 7–13쪽."
+    url: "https://www.andrew.cmu.edu/user/feif/08737S18/M4-3.pdf#page=7"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/study/' | relative_url }}">학습 노트</a> › <a href="{{ '/study/6-uncertainty/' | relative_url }}">6. 불확실성</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">마지막 업데이트: 2026-12-09</p>
+
+<h2>숨은 상태에서의 행동 선택</h2>
+<p>부분 관측 마르코프 결정 과정(POMDP)에서는 행동을 고를 때 실제 상태 \(s\)가 숨겨져 있다. 행동 \(a\)를 수행하면 \(T(s'\mid s,a)\)에 따라 다음 상태로 전이하고, \(O(z\mid s',a)\)에 따라 관측 \(z\)를 얻는다. 보상과 할인율은 MDP에서처럼 행동의 장기 결과를 평가한다. 정보를 얻는 행동은 관측의 질을 바꾸고 이후 선택에 영향을 줄 수 있다. {% include study-cite.html key="belief" %}</p>
+<h2>신념 갱신과 이력</h2>
+<p>행동·관측 이력 \(h_t=(a_0,z_1,\ldots,a_{t-1},z_t)\)를 알고 있을 때의 상태분포 \(b_t(s)=P(S_t=s\mid h_t)\)를 신념 상태라 한다. 초기 신념과 모형이 주어지면 이력의 효과를 이 분포에 요약할 수 있다. 6-6의 예측과 보정에 행동을 포함하면 다음과 같다.</p>
+<p>\[\bar b(s')=\sum_s T(s'\mid s,a)b(s),\qquad b'(s')=\frac{O(z\mid s',a)\bar b(s')}{P(z\mid b,a)}.\]</p>
+<p>여기서 \(P(z\mid b,a)=\sum_x O(z\mid x,a)\bar b(x)\)이다. 같은 신념에 도달한 두 이력은 같은 행동에 대해 동일한 미래 분포를 예측하므로 정책을 \(\pi(b)\)로 정의할 수 있다.</p>
+<h2>신념 상태 MDP와 정보의 가치</h2>
+<p>신념을 MDP의 상태로 삼으면, 한 행동의 가치는 신념에서의 기대 즉시 보상과 관측별 다음 신념의 가치를 합해 얻는다. 따라서 센서를 읽는 행동은 관측 결과에 맞춰 <em>서로 다른</em> 후속 행동을 선택할 때 가치가 생긴다. 모든 관측에서 같은 행동이 최적이라면 그 결정에서 추가 관측의 가치는 0이다.</p>
+<p>상태가 두 개뿐이어도 한 상태의 신념 확률은 0과 1 사이의 어느 값이든 될 수 있다. 근사 방법의 하나는 이 구간에 격자를 두고 새 신념의 가치를 가까운 격자점들로 추정하는 것이다. 격자가 성기면 행동이 바뀌는 경계 부근에서 잘못된 선택을 할 수 있고, 상태 수가 늘면 필요한 격자점 수도 빠르게 증가한다.</p>
+<h2>물류 예제 · 출발 전에 센서를 다시 읽을 가치</h2>
+<p>현재 정보로 혼잡 확률이 0.2라고 하자. 직행은 비혼잡일 때 4분, 혼잡일 때 14분이고 우회는 6분이다. 지금 출발하면 두 경로 모두 기대 시간이 6분이다. 0.5분을 써서 한 번 더 확인할 수 있고 그동안 상태는 고정된다고 가정한다. 센서의 경보 확률은 혼잡일 때 0.8, 비혼잡일 때 0.1이다.</p>
+<p>경보가 울릴 확률은 0.24이다. 경보 뒤 혼잡 확률은 \(2/3\)이므로 우회가 빠르다. 무경보 뒤 혼잡 확률은 \(0.2\times0.2/0.76=1/19\)이므로 직행의 기대 시간은 \(4+10/19\)분이다. 관측별로 경로를 선택할 때 총 기대 시간은 다음과 같다.</p>
+<p>\[0.5+0.24\times6+0.76\times(4+10/19)=5.38\ \text{분}.\]</p>
+<p>재확인으로 절약하는 시간은 평균 0.62분이다. 판독 전후의 경로 선택만 비교하면 정보의 가치는 \(6-4.88=1.12\)분이므로, 판독 시간이 그보다 길어지면 이 조건에서는 바로 출발하는 편이 유리하다.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/study/6-uncertainty/6-6-hmm-bayes-filter.html' | relative_url }}">6-6. 은닉 마르코프 모형과 베이즈 필터</a></span>
+  <span><a href="{{ '/study/6-uncertainty/6-8-monte-carlo-rollouts.html' | relative_url }}">6-8. 몬테카를로 추정과 롤아웃</a> →</span>
+</div>

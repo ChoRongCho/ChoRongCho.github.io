@@ -1,7 +1,7 @@
 ---
 layout: default
 redirect_from: /en/study/7-uncertainty/7-2-paper.html
-title: "6-2. Distributions"
+title: "6-2. Random Variables, Distributions and Expectation"
 references:
   - key: blitzstein
     text: "J. K. Blitzstein, J. Hwang. Introduction to Probability, 2nd ed."
@@ -11,43 +11,27 @@ references:
 <div class="breadcrumb">
   <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
   <a href="{{ '/en/study/6-uncertainty/index.html' | relative_url }}">6. Uncertainty</a> ›
-  6-2. Distributions
+  6-2. Random Variables, Distributions and Expectation
 </div>
 
-<h1>6-2. Distributions</h1>
-<p class="meta">Last updated: 2026-03-09</p>
+<h1>6-2. Random Variables, Distributions and Expectation</h1>
+<p class="meta">Last updated: 2026-12-09</p>
 
-
-<h2>Distribution Overview</h2>
-<p>The notation and properties of distributions follow the probability textbook. {% include study-cite.html key="blitzstein" %}</p>
-
-
-<h3>1. Discrete Distributions</h3>
-
-<h4>1.1 Bernoulli Distribution</h4>
-
-<h4>1.2 Binomial Distribution</h4>
-
-
-<h3>2. Continuous Distributions</h3>
-
-<h4>2.1 Normal Distribution</h4>
-
-<h4>2.2 Standard Normal Distribution</h4>
-
-
-<h3>3. Sampling Distributions</h3>
-
-<h4>3.1 t Distribution</h4>
-
-<h4>3.2 Chi-square Distribution</h4>
-
-
-<h3>4. Conjugate Distributions</h3>
-
-
+<h2>Random variables and distributions</h2>
+<p>A random variable \(X\) assigns a number to each outcome of an experiment. If \(X\) counts heads in two coin tosses, heads–tails and tails–heads are different outcomes but both give \(X=1\). A distribution collects the probabilities of the outcomes that give each value. {% include study-cite.html key="blitzstein" %}</p>
+<p>A discrete variable has a probability mass function \(p(x)=P(X=x)\) whose masses sum to one. For a continuous variable with density \(f\), the interval probability is \(P(a\le X\le b)=\int_a^b f(x)\,dx\). Probability is the area under the density curve. A single point has zero probability.</p>
+<p>A binary success indicator has a Bernoulli distribution with success probability \(p\). The count of successes in \(n\) independent trials with the same \(p\) has a binomial distribution. If a continuous quantity follows a normal distribution \(N(\mu,\sigma^2)\), subtracting the mean and dividing by the standard deviation gives a standard normal variable \(Z=(X-\mu)/\sigma\).</p>
+<h2>Expectation and variance</h2>
+<p>The expectation weights each possible value by its probability. For a discrete variable, \(E[X]=\sum_x x p(x)\). For a variable with a density, \(E[X]=\int x f(x)\,dx\). The expectation describes an average over repetitions and can be a value that never occurs on a single trial.</p>
+<p>The variance \(\mathrm{Var}(X)=E[(X-E[X])^2]\) measures dispersion about the mean. Squaring the deviations prevents positive and negative deviations from cancelling. The standard deviation is the square root of the variance and has the same units as the observations.</p>
+<h2>Further topics · Sampling distributions and conjugate priors</h2>
+<p>Repeating the sampling process changes the sample mean and sample variance. The distribution of such a statistic is its sampling distribution. For independent observations from a normal population, the standardized sample mean \((\bar X-\mu)/(S/\sqrt n)\) follows a \(t\) distribution with \(n-1\) degrees of freedom. The statistic \((n-1)S^2/\sigma^2\) follows a chi-square distribution with \(n-1\) degrees of freedom, where \(S^2\) uses the denominator \(n-1\).</p>
+<p>A conjugate prior allows observations to update the parameters while keeping the posterior in the same distribution family. For example, start with a \(\mathrm{Beta}(\alpha,\beta)\) prior on the success probability of a Bernoulli trial. After \(k\) successes and \(n-k\) failures in independent trials at that probability, the posterior is \(\mathrm{Beta}(\alpha+k,\beta+n-k)\).</p>
+<h2>Logistics example · Expected delivery times and their variances</h2>
+<p>Suppose the direct route takes 4 minutes with probability 0.8 and 14 minutes with probability 0.2. A detour always takes 6 minutes. The direct route has expected time \(0.8\times4+0.2\times14=6\) minutes, equal to the detour. Its variance is \(0.8(4-6)^2+0.2(14-6)^2=16\) minutes squared. The variance of the detour is zero.</p>
+<p>With a 10-minute deadline, the direct route arrives late once in five trips on average. The detour always arrives on time. The two routes tie on mean time but differ in their probability of meeting the deadline.</p>
 
 <div class="prevnext">
-  <span>← <a href="{{ '/en/study/6-uncertainty/6-1-paper.html' | relative_url }}">6-1. Probability</a></span>
-  <span><a href="{{ '/en/study/6-uncertainty/6-3-paper.html' | relative_url }}">6-3. Paper 3</a> →</span>
+  <span>← <a href="{{ '/en/study/6-uncertainty/6-1-paper.html' | relative_url }}">6-1. Probability and Conditional Probability</a></span>
+  <span><a href="{{ '/en/study/6-uncertainty/6-3-bayesian-inference.html' | relative_url }}">6-3. Bayesian Inference</a> →</span>
 </div>

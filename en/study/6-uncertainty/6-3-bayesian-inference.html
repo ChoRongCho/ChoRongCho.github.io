@@ -1,0 +1,32 @@
+---
+layout: default
+title: "6-3. Bayesian Inference"
+references:
+  - key: bayes
+    text: "J. Orloff, J. Bloom. Bayesian Updating with Discrete Priors. MIT 18.05, Reading 11 (2022). PDF pp. 1–8."
+    url: "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class11-prep.pdf#page=1"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/' | relative_url }}">Study</a> › <a href="{{ '/en/study/6-uncertainty/' | relative_url }}">6. Uncertainty</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">Last updated: 2026-12-09</p>
+
+<h2>Prior and likelihood</h2>
+<p>Suppose a coin was drawn from one of two bags. Inferring its source requires both the chance that each bag was chosen and the chance of drawing the observed coin from that bag. For mutually exclusive, exhaustive hypotheses \(h_1,\ldots,h_m\), the prior \(P(h_i)\) gives each hypothesis a probability before the observation. With the observation \(z\) held fixed, \(P(z\mid h_i)\) is the likelihood as a function of the hypothesis. Likelihoods need not sum to one across hypotheses. {% include study-cite.html key="bayes" %}</p>
+<h2>Posterior and MAP</h2>
+<p>Multiplying each prior by its likelihood gives the joint probability of the hypothesis and observation. Their sum \(P(z)\) is the marginal likelihood, or evidence. When \(P(z)>0\), normalization gives</p>
+<p>\[ P(h_i\mid z)=\frac{P(z\mid h_i)P(h_i)}{\sum_j P(z\mid h_j)P(h_j)}. \]</p>
+<p>A hypothesis with the highest posterior probability is a maximum a posteriori (MAP) estimate. The common denominator cancels when comparing hypotheses. Choosing among actions with different losses may require the entire posterior distribution.</p>
+<h2>Updating from repeated observations</h2>
+<p>If the hypothesis stays fixed and observations are conditionally independent given it, the posterior after the first observation becomes the prior for the second. Updating both at once gives weights \(P(h_i)P(z_1\mid h_i)P(z_2\mid h_i)\). If the readings share an error, as when the second reading duplicates a stored record, the second likelihood must instead use \(P(z_2\mid h_i,z_1)\).</p>
+<h2>Logistics example · Updating congestion probability after two alerts</h2>
+<p>Use the frequencies in Lesson 6-1 as the sensor model. The prior probability of congestion is 0.2. The alert probabilities are 0.8 for a congested aisle and 0.1 for a clear one. After one alert, the two weights are \(0.2\times0.8=0.16\) and \(0.8\times0.1=0.08\), so the posterior congestion probability is \(0.16/0.24=2/3\).</p>
+<p>Suppose the aisle condition stays fixed and a second independent reading also produces an alert. The posterior after both alerts is \(0.2(0.8)^2/[0.2(0.8)^2+0.8(0.1)^2]=16/17\). If pallets can move between readings, the robot must predict the change in aisle condition before incorporating the second reading.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-uncertainty/6-2-paper.html' | relative_url }}">6-2. Random Variables, Distributions and Expectation</a></span>
+  <span><a href="{{ '/en/study/6-uncertainty/6-4-markov-chains.html' | relative_url }}">6-4. Markov Chains and State Transitions</a> →</span>
+</div>

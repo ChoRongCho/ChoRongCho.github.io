@@ -1,0 +1,32 @@
+---
+layout: default
+title: "6-4. Markov Chains and State Transitions"
+references:
+  - key: chain
+    text: "N. Sharma. Markov Models. UC Berkeley CS 188, Note 14 (Spring 2024). PDF pp. 1–4."
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note14.pdf#page=1"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/' | relative_url }}">Study</a> › <a href="{{ '/en/study/6-uncertainty/' | relative_url }}">6. Uncertainty</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">Last updated: 2026-12-09</p>
+
+<h2>State and the Markov property</h2>
+<p>Let \(S_t\) be the state at time \(t\). The process has the Markov property if, given the current state, its next-state distribution is independent of the preceding history. Thus \(P(S_{t+1}\mid S_0,\ldots,S_t)=P(S_{t+1}\mid S_t)\). Whether this holds depends on the choice of state. If a machine's failure probability depends on its running time since maintenance, that time belongs in the state. {% include study-cite.html key="chain" %}</p>
+<h2>Initial distribution and transition matrix</h2>
+<p>Consider finitely many states and a transition rule that stays fixed over time. In the transition matrix \(T_{ij}=P(S_{t+1}=j\mid S_t=i)\), rows denote current states and columns denote next states. Each row sums to one. The row vector \(p_0\) holds the probabilities assigned to the starting states.</p>
+<h2>Multistep prediction and stationary distributions</h2>
+<p>To find the probability of reaching \(j\) one step later, sum over all possible current states \(i\). This gives \(p_{t+1}(j)=\sum_i p_t(i)T_{ij}\), or \(p_{t+1}=p_tT\). After \(k\) steps, \(p_{t+k}=p_tT^k\).</p>
+<p>A stationary distribution satisfies \(p_*=p_*T\). Starting with this distribution keeps the distribution fixed even while individual states change. A finite irreducible, aperiodic chain converges to the same stationary distribution from every initial distribution. A chain that alternates deterministically between two states illustrates why the conditions matter. Starting from a known state, its distribution keeps oscillating.</p>
+<h2>Logistics example · Predicting congestion two steps ahead</h2>
+<p>Order the states as (clear, congested). A clear aisle becomes congested with probability 0.1 during the next step. A congested aisle stays congested with probability 0.6. The matrix is</p>
+<p>\[T=\begin{pmatrix}0.9 &amp; 0.1\\0.4 &amp; 0.6\end{pmatrix}.\]</p>
+<p>If the aisle is congested now, its distribution one step later is \((0.4,0.6)\). Two steps later the probability of congestion is \(0.4\times0.1+0.6\times0.6=0.40\). The first term describes an aisle that clears and fills again. The second describes uninterrupted congestion. The long-run congestion probability solves \(q=(1-q)0.1+0.6q\), giving \(q=0.2\).</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-uncertainty/6-3-bayesian-inference.html' | relative_url }}">6-3. Bayesian Inference</a></span>
+  <span><a href="{{ '/en/study/6-uncertainty/6-5-mdp.html' | relative_url }}">6-5. Markov Decision Processes (MDP)</a> →</span>
+</div>

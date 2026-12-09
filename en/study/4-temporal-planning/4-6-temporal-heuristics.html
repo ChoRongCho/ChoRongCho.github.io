@@ -1,0 +1,32 @@
+---
+layout: default
+title: "4-6. Temporal Heuristics"
+references:
+  - key: temporal
+    text: "A. Bit-Monnot, A. Micheli. Temporal Planning. ICAPS Summer School (2020). Slide 38, PDF p. 82."
+    url: "/assets/lecture/Temporal-Planning.pdf#page=82"
+  - key: sapa
+    text: "M. B. Do, S. Kambhampati. Sapa: A Multi-objective Metric Temporal Planner. JAIR 20 (2003), 155–194."
+    url: "https://doi.org/10.1613/jair.1156"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> › <a href="{{ '/en/study/4-temporal-planning/index.html' | relative_url }}">4. Temporal Planning</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">Lecture outline · Full notes forthcoming</p>
+
+<h2>Contents</h2>
+<ol>
+  <li>Estimating remaining action count and makespan · Action durations and concurrent execution {% include study-cite.html key="temporal" %}</li>
+  <li>Temporal relaxed planning graphs (TRPGs) · Propagating earliest fact times through action starts and ends {% include study-cite.html key="temporal" %}</li>
+  <li>A lower bound on goal completion time · Taking the maximum of the prerequisites’ earliest finish times and adding the next action’s duration</li>
+  <li>Time-dependent cost estimates in Sapa · Comparing execution costs across goal deadlines {% include study-cite.html key="sapa" %}</li>
+  <li>Logistics example · Estimating the earliest departure when loading and invoicing can overlap, then comparing standard and express shipping costs for different deadlines</li>
+</ol>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/4-temporal-planning/4-5-resource-constrained-scheduling.html' | relative_url }}">4-5. Resource-Constrained Scheduling</a></span>
+  <span><a href="{{ '/en/study/5-planner/index.html' | relative_url }}">5. Domain Independent Planner</a> →</span>
+</div>

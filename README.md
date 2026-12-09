@@ -1,6 +1,6 @@
 # Changmin Planning Notes
 
-AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 연구 소개, 프로젝트, 논문 목록과 함께 AI 계획과 불확실성에 관한 학습 노트, 개인 블로그를 제공합니다.
+AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 연구 소개, 프로젝트, 논문 목록과 함께 AI 계획과 불확실성에 관한 학습 노트, 개인 글을 모은 ‘잡동사니’를 제공합니다.
 
 - Website: [ChoRongCho.github.io](https://chorongcho.github.io/)
 - Author: Changmin Park
@@ -14,10 +14,10 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 | 1 | Introduction to AI | Agent, Propositional Logic, First-Order Logic, Logical Inference |
 | 2 | Classical AI Planning | Overview, Formalisms, PDDL, State/Plan Space, Relaxation, Planning Graph, Causal Graph, DTG, Landmarks, Complexity, Abstraction Heuristics, Potential Heuristics |
 | 3 | [Numeric Planning](study/3-numeric-planning/index.html) | 개요 및 5개 절 구성 · PDDL 2.1 수치 모델, 평가 기준과 언어 제약, 전방 탐색, 구간 완화, 하위 목표와 회귀 |
-| 4 | [Temporal Planning](study/4-temporal-planning/index.html) | 개요 및 5개 절 구성 · 지속 행동과 동시성, 시간 제약 네트워크, 상태 기반 탐색, 타임라인과 크로니클, 자원 제약 스케줄링 |
+| 4 | [Temporal Planning](study/4-temporal-planning/index.html) | 개요 및 6개 절 구성 · 지속 행동과 동시성, 시간 제약 네트워크, 상태 기반 탐색, 타임라인과 크로니클, 자원 제약 스케줄링, 시간 휴리스틱 |
 | 5 | [Domain-Independent Planner](study/5-planner/index.html) | Planner Overview, FF, Fast Downward, OPTIC |
-| 6 | [Uncertainty](study/6-uncertainty/index.html) | 불확실성 개요, 확률, 분포, 관련 논문 정리 |
-| 7 | [Personal Blog](study/7-blog/index.html) | 개인 글을 최신순으로 모은 목록 |
+| 6 | [Uncertainty](study/6-uncertainty/index.html) | 확률·기댓값 → 베이지안 추론 → 마르코프 연쇄·MDP → HMM·베이즈 필터·POMDP → 몬테카를로 추정·MCTS·POMCP |
+| 7 | [잡동사니](study/7-blog/index.html) | 개인 글을 최신순으로 모은 목록 |
 
 전체 목차는 [`study/index.html`](study/index.html)에서 확인할 수 있습니다.
 
@@ -93,7 +93,7 @@ bundle exec jekyll serve
 
 ## 한국어판과 영어판
 
-기존 주소는 한국어판이고, 같은 경로 앞에 `/en`을 붙이면 영어판이 열립니다. 새 페이지는 두 경로에 같은 파일명으로 만들고, 각 본문의 내부 링크는 해당 언어의 페이지로 연결합니다. 공통 헤더가 두 페이지를 자동으로 짝지어 상단의 ENG/KOR 토글을 표시합니다. 상단 메뉴와 사이드바는 두 언어에서 같은 영문 표기를 쓰며, 각 링크는 현재 언어의 페이지로 이어집니다. 메뉴 이름과 경로는 `_data/navigation.yml`, 갤러리 사진과 두 언어의 설명은 `_data/gallery.yml`에서 관리합니다.
+기존 주소는 한국어판이고, 같은 경로 앞에 `/en`을 붙이면 영어판이 열립니다. 새 페이지는 두 경로에 같은 파일명으로 만들고, 각 본문의 내부 링크는 해당 언어의 페이지로 연결합니다. 공통 헤더가 두 페이지를 자동으로 짝지어 상단의 ENG/KOR 토글을 표시합니다. 상단 메뉴와 사이드바는 두 언어에서 같은 이름을 쓰며, 각 링크는 현재 언어의 페이지로 이어집니다. 메뉴 이름과 경로는 `_data/navigation.yml`, 갤러리 사진과 두 언어의 설명은 `_data/gallery.yml`에서 관리합니다.
 
 ## Study 페이지 작성 규칙
 
@@ -122,9 +122,9 @@ references:
 - Study의 모든 페이지에서 참고문헌을 처음 인용하는 순서대로 `references`에 적습니다. 인용할 문장이나 소목차 항목 끝에 `{% include study-cite.html key="ghallab" %}`처럼 해당 문헌의 키를 넣습니다. 본문 번호와 페이지 하단의 참고문헌 번호는 [1]부터 함께 매겨집니다.
 - 같은 문헌을 다시 인용할 때는 같은 키를 사용합니다. 한 문헌에서 여러 절을 인용하면 `sections`에 절별 제목과 링크를 적습니다. 실제 예시는 [수치 계획 개요](study/3-numeric-planning/3-0-overview.html)에 있습니다. 자료를 정하기 전에는 `references`를 생략하면 하단에 미등록 상태가 표시됩니다.
 
-## 블로그 글 쓰기
+## 잡동사니에 글 쓰기
 
-한국어 글은 `study/7-blog/`, 영어 글은 `en/study/7-blog/`에 마크다운 파일로 추가합니다. 예를 들어 `first-note.md` 파일에 다음과 같이 제목과 작성일을 적고 그 아래에 본문을 쓰면, 해당 언어의 블로그 목록에 최신순으로 표시됩니다.
+한국어 글은 `study/7-blog/`, 영어 글은 `en/study/7-blog/`에 마크다운 파일로 추가합니다. 예를 들어 `first-note.md` 파일에 다음과 같이 제목과 작성일을 적고 그 아래에 본문을 쓰면, 해당 언어의 잡동사니 글 목록에 최신순으로 표시됩니다.
 
 ```markdown
 ---
@@ -136,7 +136,7 @@ date: 2026-12-08
 여기에 본문을 씁니다.
 ```
 
-번역은 다른 언어의 폴더에 같은 파일명으로 추가합니다. ENG/KOR 토글은 번역이 있으면 같은 글을, 한 언어로만 작성한 글에서는 상대 언어의 블로그 목록을 엽니다.
+번역은 다른 언어의 폴더에 같은 파일명으로 추가합니다. ENG/KOR 토글은 번역이 있으면 같은 글을, 한 언어로만 작성한 글에서는 상대 언어의 잡동사니 글 목록을 엽니다.
 
 ## 배포
 

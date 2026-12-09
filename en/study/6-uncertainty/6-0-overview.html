@@ -16,7 +16,7 @@ references:
 </div>
 
 <h1>6-0. Uncertainty Overview</h1>
-<p class="meta">Last updated: 2026-03-09</p>
+<p class="meta">Last updated: 2026-12-09</p>
 <p>
   Uncertainty arises when an agent lacks complete knowledge of the world or cannot predict an action's outcome with certainty. The current state may be unknown, or the same action may have different results. Robotics, autonomous driving, dialogue systems and many planning tasks face such uncertainty.
 </p>
@@ -77,11 +77,11 @@ references:
   Markov decision processes (MDPs) model stochastic transitions with full observability. Partially observable MDPs (POMDPs) also model incomplete state observations and integrate belief updates with action selection.
 </p>
 
-
-
-
+<h3>Logistics example · Distinguishing a blocked aisle from a faulty sensor alert</h3>
+<p>A delivery robot can take a direct aisle or a detour. Pallets in the direct aisle slow it down. Its sensor reports only an alert or no alert. The level of congestion is the <strong>state</strong>, the alert is an <strong>observation</strong>, and the travel time after choosing the aisle is an <strong>action outcome</strong>.</p>
+<p>Glare can trigger the sensor even when the aisle is clear. A single alert is therefore consistent with both congestion and a false alarm. The robot can combine the usual frequency of congestion with the sensor's detection rates to revise the probability that the aisle is congested. The time lost on a blocked route and the time needed for a second reading then determine whether checking again is worthwhile.</p>
 
 <div class="prevnext">
-  <span>← <a href="{{ '/en/study/6-uncertainty/index.html' | relative_url }}">6. Uncertainty</a></span>
-  <span><a href="{{ '/en/study/6-uncertainty/6-1-paper.html' | relative_url }}">6-1. Probability</a> →</span>
+  <span>← <a href="{{ '/en/study/6-uncertainty/' | relative_url }}">6. Uncertainty</a></span>
+  <span><a href="{{ '/en/study/6-uncertainty/6-1-paper.html' | relative_url }}">6-1. Probability and Conditional Probability</a> →</span>
 </div>

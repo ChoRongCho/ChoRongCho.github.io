@@ -1,0 +1,32 @@
+---
+layout: default
+title: "6-3. 베이지안 추론"
+references:
+  - key: bayes
+    text: "J. Orloff, J. Bloom. Bayesian Updating with Discrete Priors. MIT 18.05, Reading 11 (2022). PDF 1–8쪽."
+    url: "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class11-prep.pdf#page=1"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/study/' | relative_url }}">학습 노트</a> › <a href="{{ '/study/6-uncertainty/' | relative_url }}">6. 불확실성</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">마지막 업데이트: 2026-12-09</p>
+
+<h2>사전분포와 우도</h2>
+<p>동전 주머니 두 개 중 하나를 골랐다고 하자. 어느 주머니에서 뽑았는지 추론하려면 관측 전의 선택 확률과 각 주머니에서 관측한 동전이 나올 확률이 모두 필요하다. 유한한 가설 \(h_1,\ldots,h_m\)이 가능한 경우를 빠짐없이 나누면, 관측 전의 확률 \(P(h_i)\)를 사전확률이라 한다. 관측 \(z\)를 고정하고 가설별로 비교하는 \(P(z\mid h_i)\)가 우도이다. 가설들에 대한 우도의 합은 1일 필요가 없다. {% include study-cite.html key="bayes" %}</p>
+<h2>사후분포와 MAP</h2>
+<p>각 가설의 사전확률에 우도를 곱하면 가설과 관측의 결합 확률이 된다. 이 값들을 합한 \(P(z)\)가 주변우도이다. \(P(z)>0\)이면 다음 식으로 정규화한다.</p>
+<p>\[ P(h_i\mid z)=\frac{P(z\mid h_i)P(h_i)}{\sum_j P(z\mid h_j)P(h_j)}. \]</p>
+<p>가장 큰 사후확률을 갖는 가설이 최대사후확률(MAP) 추정치이다. 분모는 모든 가설에 공통이므로 MAP 가설만 찾을 때는 분자만 비교해도 된다. 행동별 손실이 다르면 의사결정에 사후분포 전체가 필요할 수 있다.</p>
+<h2>반복 관측의 순차 갱신</h2>
+<p>가설이 고정되어 있고 관측들이 그 가설 아래에서 조건부 독립이면, 첫 관측의 사후분포를 다음 관측의 사전분포로 사용한다. 두 관측을 한꺼번에 반영한 가중치는 \(P(h_i)P(z_1\mid h_i)P(z_2\mid h_i)\)이다. 같은 센서 기록을 복사한 경우처럼 오차를 공유하면 두 번째 우도에 \(P(z_2\mid h_i,z_1)\)를 사용해야 한다.</p>
+<h2>물류 예제 · 경보 두 번으로 통로 혼잡 확률 갱신</h2>
+<p>6-1의 관측 비율을 이 예제의 센서 모형으로 사용한다. 혼잡의 사전확률은 0.2이고, 혼잡할 때 경보가 울릴 확률은 0.8, 비어 있을 때는 0.1이다. 경보 한 번이 울리면 혼잡과 비혼잡의 가중치는 각각 \(0.2\times0.8=0.16\), \(0.8\times0.1=0.08\)이다. 혼잡의 사후확률은 \(0.16/0.24=2/3\)이다.</p>
+<p>통로 상태가 그대로인 동안 독립적인 두 번째 판독에서도 경보가 울렸다. 두 경보를 반영한 혼잡 확률은 \(0.2(0.8)^2/[0.2(0.8)^2+0.8(0.1)^2]=16/17\)이다. 두 판독 사이에 팔레트가 이동할 수 있다면, 두 번째 관측을 반영하기 전에 통로의 상태 변화도 예측해야 한다.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/study/6-uncertainty/6-2-paper.html' | relative_url }}">6-2. 확률변수, 분포와 기댓값</a></span>
+  <span><a href="{{ '/study/6-uncertainty/6-4-markov-chains.html' | relative_url }}">6-4. 마르코프 연쇄와 상태 전이</a> →</span>
+</div>

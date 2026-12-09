@@ -1,0 +1,42 @@
+---
+layout: default
+title: "6-9. 몬테카를로 트리 탐색 (MCTS)"
+redirect_from:
+  - /study/6-uncertainty/6-5-mcts.html
+references:
+  - key: uct
+    text: "N. Sharma. CS 188, Note 6: Monte Carlo Tree Search. UC Berkeley (Spring 2024). PDF 4–6쪽."
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note06.pdf#page=4"
+  - key: online
+    text: "F. Fang. Partially Observable Markov Decision Processes (POMDPs). 08-537/737, Carnegie Mellon University (2018). PDF 14–17쪽."
+    url: "https://www.andrew.cmu.edu/user/feif/08737S18/M4-3.pdf#page=14"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/study/' | relative_url }}">학습 노트</a> › <a href="{{ '/study/6-uncertainty/' | relative_url }}">6. 불확실성</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">마지막 업데이트: 2026-12-09</p>
+
+<h2>행동 가치를 저장하는 탐색 트리</h2>
+<p>몬테카를로 트리 탐색(MCTS)은 현재 상태를 루트로 삼고, 반복 시뮬레이션에서 공통으로 거친 선택을 트리에 저장한다. 각 상태 노드는 방문 수 \(N(s)\)를, 행동 가지는 선택 횟수 \(N(s,a)\)와 그 지점부터 얻은 누적 보상의 평균 \(Q(s,a)\)를 기록한다. 반복할수록 유망한 가지에 더 깊은 탐색을 배정할 수 있다. {% include study-cite.html key="uct" %}</p>
+<h2>한 회차의 네 단계</h2>
+<ol>
+<li><strong>선택.</strong> 루트에서 시작해 트리 정책으로 행동을 고른다. 확률적 환경에서는 시뮬레이터가 그 행동의 다음 상태를 추출한다.</li>
+<li><strong>확장.</strong> 아직 트리에 없는 후속 상태에 도달하면 해당 가지와 노드를 추가한다.</li>
+<li><strong>시뮬레이션.</strong> 새 노드에서 롤아웃 정책을 따라 종료 또는 정해진 깊이까지 진행한다.</li>
+<li><strong>역전파.</strong> 지나온 경로를 되짚으며 각 지점부터의 누적 보상 \(G\)로 방문 수와 평균을 갱신한다. 새 방문 수가 \(n\)이면 새 평균은 \(Q+(G-Q)/n\)이다.</li>
+</ol>
+<h2>UCT와 실행할 행동</h2>
+<p>UCT는 방문한 가지 중 다음 점수가 가장 큰 행동을 <em>시뮬레이션</em>한다. 미방문 행동은 먼저 한 번씩 시도한다.</p>
+<p>\[Q(s,a)+c\sqrt{\frac{\ln N(s)}{N(s,a)}}.\]</p>
+<p>첫 항은 지금까지 얻은 평균 보상이고, 두 번째 항은 덜 방문한 행동에 주는 탐색 보너스이다. \(c>0\)는 보상 단위에 맞춰 선택한다. 정해진 시간이나 시뮬레이션 횟수를 다 쓰면 탐색을 멈춘다. 실제 실행 기준으로는 루트에서 가장 많이 방문한 행동이나 평균 가치가 가장 높은 행동을 사용할 수 있다. 여기서는 평균 가치가 가장 높은 행동을 실행한다. {% include study-cite.html key="online" %}</p>
+<h2>물류 예제 · 시뮬레이션 여덟 번으로 경로 비교</h2>
+<p>이번에는 경로를 정한 뒤에 혼잡이 생길 수 있다. 현재 배차 상태는 보이며, 시뮬레이터가 직행의 다음 통행 시간을 표본으로 뽑는다. 여덟 회 중 직행 여섯 회는 4분 다섯 번과 14분 한 번, 우회 두 회는 모두 6분이었다. 보상이 시간의 음수이므로 평균 가치는 직행 \(-34/6\), 우회 \(-6\)이다.</p>
+<p>예산이 여덟 회라면 평균 가치 기준으로 직행을 실행한다. 한 번 더 탐색할 수 있다면 \(c=1\)일 때 UCT 점수는 직행 \(-34/6+\sqrt{\ln(8)/6}\approx-5.08\), 우회 \(-6+\sqrt{\ln(8)/2}\approx-4.98\)이다. 이번 추가 시뮬레이션은 방문 수가 적은 우회에 배정된다.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/study/6-uncertainty/6-8-monte-carlo-rollouts.html' | relative_url }}">6-8. 몬테카를로 추정과 롤아웃</a></span>
+  <span><a href="{{ '/study/6-uncertainty/6-10-pomcp.html' | relative_url }}">6-10. 부분 관측 몬테카를로 계획 (POMCP)</a> →</span>
+</div>

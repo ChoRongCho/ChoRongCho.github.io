@@ -1,0 +1,37 @@
+---
+layout: default
+title: "6-10. 부분 관측 몬테카를로 계획 (POMCP)"
+redirect_from:
+  - /study/6-uncertainty/6-6-pomcp.html
+references:
+  - key: pomcp
+    text: "F. Fang. Partially Observable Markov Decision Processes (POMDPs). 08-537/737, Carnegie Mellon University (2018). PDF 20–23쪽."
+    url: "https://www.andrew.cmu.edu/user/feif/08737S18/M4-3.pdf#page=20"
+  - key: silver
+    text: "D. Silver, J. Veness. Monte-Carlo Planning in Large POMDPs. NeurIPS 23 (2010), §3."
+    url: "https://proceedings.neurips.cc/paper/2010/file/edfbe1afcf9246bb0d40eb4d8027d90f-Paper.pdf"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/study/' | relative_url }}">학습 노트</a> › <a href="{{ '/study/6-uncertainty/' | relative_url }}">6. 불확실성</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">마지막 업데이트: 2026-12-09</p>
+
+<h2>숨은 상태를 공유하는 이력 트리</h2>
+<p>부분 관측 환경에서는 같은 경보를 들은 로봇도 실제로는 서로 다른 상태에 있을 수 있다. 의사결정 시점에 구분할 수 없는 두 상태에서 서로 다른 행동을 고르도록 탐색하면, 실제 로봇이 실행할 수 없는 정책을 평가하게 된다. PO-UCT는 트리의 노드를 행동·관측 이력 \(h\)로 구분한다. 한 노드에서 행동 \(a\)를 고른 뒤 모의 관측 \(z\)가 나오면 자식 이력 \(haz\)로 내려간다. {% include study-cite.html key="pomcp" %}</p>
+<h2>생성 모형과 루트 표본 추출</h2>
+<p>POMCP는 이력 트리 탐색과 입자로 표현한 신념을 결합한다. 생성 모형 \(G(s,a)\)에 상태와 행동을 주면 다음 상태, 관측, 보상 \((s',z,r)\)의 표본 하나가 나온다. 시뮬레이션을 시작할 때마다 현재 루트의 신념 \(b(h)\)에서 숨은 상태를 하나 뽑는다. 그 뒤에는 생성 모형으로 상태를 이어 가며 관측에 따라 트리의 가지를 고른다. 따라서 시뮬레이션의 각 내부 노드에서 전체 상태분포에 대한 베이즈 계산을 할 필요가 없다. {% include study-cite.html key="silver" %}</p>
+<h2>시뮬레이션과 가치 갱신</h2>
+<p>트리 정책은 \(N(h)\), \(N(h,a)\), \(Q(h,a)\)로 UCT 점수를 계산한다. 같은 이력에 도착한 시뮬레이션은 숨은 상태가 달라도 통계를 공유한다. 새 이력에서는 롤아웃으로 남은 보상을 추정하고, 돌아오는 길에 각 이력·행동 쌍의 방문 수와 평균 누적 보상을 갱신한다. 시뮬레이터 내부의 상태는 전이를 생성할 때 사용하며, 여기서 행동을 고르는 정책의 입력은 로봇이 얻을 수 있는 이력이다.</p>
+<h2>실제 관측, 입자 갱신과 하위 트리 재사용</h2>
+<p>실제로 \(a\)를 수행하고 \(z\)를 받으면 \(haz\)가 새 루트가 된다. 그 가지를 방문했던 시뮬레이션의 후속 상태 표본들이 새 신념을 근사한다. 관측이 이산형이면 이전 루트 입자를 뽑아 실제 행동을 모의 실행하고, 실제와 같은 관측을 낸 후속 상태를 모아 입자를 보충할 수 있다. 드문 관측은 일치하는 표본이 적어 더 많은 시뮬레이션이 필요하다. 해당 하위 트리가 이미 있으면 방문 수와 가치를 이어 쓰고, 없으면 갱신된 신념에서 새 탐색을 시작한다.</p>
+<h2>물류 예제 · 입자로 통로 상태를 추적하고 배송 경로 재계획</h2>
+<p>6-7의 재확인 행동을 사용한다. 루트의 입자 100개 중 20개는 혼잡, 80개는 비혼잡이다. 상태가 변하지 않는 재확인을 입자마다 한 번 모의 실행했다고 하자. 한 가능한 결과로 혼잡 입자 16개와 비혼잡 입자 8개에서 경보가 울렸다.</p>
+<p>실제 경보를 받으면 ‘재확인 → 경보’ 가지의 24개 입자를 새 루트에 모은다. 이 표본의 혼잡 비율은 \(16/24=2/3\)이다. 이때 직행의 기대 시간 추정은 \(4+10(2/3)\approx10.67\)분, 우회는 6분이다. 판독 시간은 이미 들었으므로 이후 경로만 비교해 우회를 선택한다. 표본을 다시 뽑으면 입자 수와 추정값은 달라질 수 있다.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/study/6-uncertainty/6-9-mcts.html' | relative_url }}">6-9. 몬테카를로 트리 탐색 (MCTS)</a></span>
+  <span><a href="{{ '/study/7-blog/' | relative_url }}">7. 잡동사니</a> →</span>
+</div>

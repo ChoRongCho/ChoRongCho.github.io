@@ -1,0 +1,32 @@
+---
+layout: default
+title: "4-6. 시간 휴리스틱"
+references:
+  - key: temporal
+    text: "A. Bit-Monnot, A. Micheli. Temporal Planning. ICAPS Summer School (2020). 슬라이드 38, PDF 82쪽."
+    url: "/assets/lecture/Temporal-Planning.pdf#page=82"
+  - key: sapa
+    text: "M. B. Do, S. Kambhampati. Sapa: A Multi-objective Metric Temporal Planner. JAIR 20 (2003), 155–194."
+    url: "https://doi.org/10.1613/jair.1156"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/study/index.html' | relative_url }}">학습 노트</a> › <a href="{{ '/study/4-temporal-planning/index.html' | relative_url }}">4. 시간 계획</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">강의 구성 · 본문 작성 예정</p>
+
+<h2>소목차</h2>
+<ol>
+  <li>목표까지 남은 행동 수와 시간 추정 · 행동의 지속 시간과 동시 실행 {% include study-cite.html key="temporal" %}</li>
+  <li>시간 완화 계획 그래프(TRPG) · 행동의 시작·종료 사건을 따라 조건이 가장 일찍 성립하는 시각 전파 {% include study-cite.html key="temporal" %}</li>
+  <li>목표 완료 시각의 하한 · 병렬 선행 작업의 가장 이른 종료 시각 중 최댓값에 후속 작업의 지속 시간 더하기</li>
+  <li>Sapa의 시간 의존적 비용 추정 · 목표 달성 기한에 따른 실행 비용 비교 {% include study-cite.html key="sapa" %}</li>
+  <li>물류 예제 · 상차와 송장 발행을 병행할 때 가장 이른 출발 시각을 추정하고, 배송 기한에 따라 일반·특급 운송 비용 비교</li>
+</ol>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/study/4-temporal-planning/4-5-resource-constrained-scheduling.html' | relative_url }}">4-5. 자원 제약 스케줄링</a></span>
+  <span><a href="{{ '/study/5-planner/index.html' | relative_url }}">5. 도메인 독립적 플래너</a> →</span>
+</div>

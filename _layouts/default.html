@@ -79,8 +79,8 @@
         {% endfor %}
       </nav>
       <nav class="language-switch" aria-label="{{ ui.language }}">
-        <a href="{{ english_url }}" hreflang="en" lang="en"{% if blog_index_fallback and language == 'ko' %} data-blog-index aria-label="English blog index" title="English blog index"{% else %} aria-label="English"{% endif %}{% if language == 'en' %} aria-current="page"{% endif %}>ENG</a>
-        <a href="{{ korean_url }}" hreflang="ko" lang="ko"{% if blog_index_fallback and language == 'en' %} data-blog-index aria-label="한국어 블로그 목록" title="한국어 블로그 목록"{% else %} aria-label="한국어"{% endif %}{% if language == 'ko' %} aria-current="page"{% endif %}>KOR</a>
+        <a href="{{ english_url }}" hreflang="en" lang="en"{% if blog_index_fallback and language == 'ko' %} data-blog-index aria-label="Post list in English" title="Post list in English"{% else %} aria-label="English"{% endif %}{% if language == 'en' %} aria-current="page"{% endif %}>ENG</a>
+        <a href="{{ korean_url }}" hreflang="ko" lang="ko"{% if blog_index_fallback and language == 'en' %} data-blog-index aria-label="잡동사니 한국어 글 목록" title="잡동사니 한국어 글 목록"{% else %} aria-label="한국어"{% endif %}{% if language == 'ko' %} aria-current="page"{% endif %}>KOR</a>
       </nav>
     </div>
   </header>

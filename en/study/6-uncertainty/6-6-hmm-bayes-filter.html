@@ -1,0 +1,32 @@
+---
+layout: default
+title: "6-6. Hidden Markov Models and Bayes Filtering"
+references:
+  - key: filter
+    text: "N. Sharma. Hidden Markov Models. UC Berkeley CS 188, Note 15 (Spring 2024). PDF pp. 1–6."
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note15.pdf#page=1"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/' | relative_url }}">Study</a> › <a href="{{ '/en/study/6-uncertainty/' | relative_url }}">6. Uncertainty</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">Last updated: 2026-12-09</p>
+
+<h2>Hidden states and the observation model</h2>
+<p>A hidden Markov model (HMM) distinguishes a changing state \(S_t\) from a signal \(Z_t\) that can be observed. The initial distribution represents uncertainty about the starting state. The transition model \(T(s'\mid s)\) describes how states change. The observation model \(O(z\mid s')\) gives the distribution of signals emitted in the new state. Given the current state, the current signal is conditionally independent of earlier states and signals. {% include study-cite.html key="filter" %}</p>
+<h2>Prediction and correction</h2>
+<p>Let \(b_{t-1}\) summarize observations through time \(t-1\). First sum over transitions out of the possible previous states to obtain a prediction \(\bar b_t\). Next multiply by the likelihood of the observed signal \(z_t\) and normalize.</p>
+<p>\[\bar b_t(s')=\sum_s T(s'\mid s)b_{t-1}(s),\qquad b_t(s')=\frac{O(z_t\mid s')\bar b_t(s')}{\sum_x O(z_t\mid x)\bar b_t(x)}.\]</p>
+<p>The denominator is the predicted probability of receiving \(z_t\). Repeating the calculation from the previous distribution implements forward filtering. A Bayes filter for a controlled process also conditions the transition on the action just taken.</p>
+<h2>Current state and most likely path</h2>
+<p>Filtering <strong>sums</strong> the probabilities of all paths ending in a given state to obtain its current posterior probability. To recover the <strong>single most probable path</strong> explaining an observation sequence, the Viterbi algorithm keeps the best predecessor path for each state and stores its predecessor. It then traces back from the final time. Picking the most probable filtered state independently at every time can even produce an impossible transition.</p>
+<h2>Logistics example · An alert followed by a quiet reading</h2>
+<p>Use the transition model from Lesson 6-4 and start with the stationary congestion probability of 0.2. The first one-step prediction is again 0.2. With alert likelihoods of 0.8 under congestion and 0.1 in a clear aisle, the first alert raises the congestion probability to \(2/3\).</p>
+<p>The aisle can change before the next reading. Its predicted congestion probability is now \((2/3)0.6+(1/3)0.1=13/30\). The next reading is quiet, with likelihood 0.2 under congestion and 0.9 in a clear aisle. Correction gives \(\frac{(13/30)0.2}{(13/30)0.2+(17/30)0.9}=26/179\approx0.145\). The transition model carries information from the first alert into the second estimate.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-uncertainty/6-5-mdp.html' | relative_url }}">6-5. Markov Decision Processes (MDP)</a></span>
+  <span><a href="{{ '/en/study/6-uncertainty/6-7-pomdp.html' | relative_url }}">6-7. Partially Observable Markov Decision Processes (POMDP)</a> →</span>
+</div>
