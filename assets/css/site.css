@@ -1,6 +1,15 @@
 :root{
   --bg:#ffffff; --text:#111; --muted:#666; --border:#e5e7eb; --accent:#1f6feb;
+  --surface:#ffffff; --surface-border:#d1d5db; --hover:#f5f7fa;
+  --selected:#263b40; --selected-text:#ffffff; --shadow:0 2px 6px rgb(0 0 0 / 6%);
   --max: 2160px;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --bg:#12171b; --text:#e7edf2; --muted:#a9b6c1; --border:#343f49; --accent:#8cbeff;
+  --surface:#1b2228; --surface-border:#45515d; --hover:#27323d;
+  --selected:#a6caff; --selected-text:#12171b; --shadow:0 2px 6px rgb(0 0 0 / 24%);
+  color-scheme: dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
@@ -27,7 +36,8 @@ a:hover{text-decoration:underline}
   font-size:1.125rem;
 }
 
-.sidebar-toggle {
+.sidebar-toggle,
+.theme-toggle {
   flex: 0 0 40px;
   height: 40px;
   padding: 0;
@@ -37,9 +47,13 @@ a:hover{text-decoration:underline}
   color: var(--text);
   cursor: pointer;
 }
-.sidebar-toggle:not([hidden]) { display: grid; place-items: center; }
-.sidebar-toggle:hover { background: #f5f7fa; }
-.sidebar-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:is(.sidebar-toggle, .theme-toggle):not([hidden]) { display: grid; place-items: center; }
+:is(.sidebar-toggle, .theme-toggle):hover { background: var(--hover); }
+:is(.sidebar-toggle, .theme-toggle):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle { font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.theme-toggle .theme-sun,
+.theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
+.theme-toggle[aria-pressed="true"] .theme-sun { display: block; }
 .sidebar-icon {
   position: relative;
   width: 20px;
@@ -84,15 +98,19 @@ a:hover{text-decoration:underline}
 .nav a{
   text-decoration:none;
 }
-.nav a:not(.brand){color:var(--text)}
 .nav a:hover{
   text-decoration:underline;
 }
 
+.header-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
 .language-switch {
   display: flex;
   flex: none;
-  margin-inline-start: auto;
   padding: 2px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -106,18 +124,18 @@ a:hover{text-decoration:underline}
   min-height: 30px;
   border-radius: 5px;
 }
-.language-switch a[aria-current="page"] { background: #263b40; color: white; }
+.language-switch a[aria-current="page"] { background: var(--selected); color: var(--selected-text); }
 .language-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (max-width: 640px) {
   .header-inner {
     display: grid;
     grid-template-columns: 40px 1fr;
-    grid-template-areas: "sidebar language" "menu menu";
+    grid-template-areas: "sidebar settings" "menu menu";
     gap: 6px 12px;
   }
   .sidebar-toggle { grid-area: sidebar; }
-  .language-switch { grid-area: language; }
+  .header-settings { grid-area: settings; }
   .nav { grid-area: menu; }
 }
 
@@ -153,10 +171,10 @@ a:hover{text-decoration:underline}
 .sidebar-panel{
   width:var(--sidebar-width);
   padding:16px;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 12px;
-  border: 1px solid #d1d5db;             /* 기존보다 조금만 진하게 */
-  box-shadow: 0 2px 6px rgba(0,0,0,0.06); /* 아주 은은한 그림자 */
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow);
 }
 .sidebar-collapsed .sidebar-panel {
   opacity: 0;
@@ -199,6 +217,27 @@ a:hover{text-decoration:underline}
 .sidebar a.active{color:var(--accent);font-weight:600}
 
 .home-profile { display: flex; align-items: center; gap: 20px; }
+.home-profile img { flex: none; border-radius: 10px; }
+.home-profile h2 { margin: 0; }
+.home-profile .profile-affiliation { margin: 4px 0; color: var(--muted); }
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+.home-links a {
+  display: block;
+  padding: 6px 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+}
+.home-links a:hover { background: var(--hover); }
 @media (max-width: 600px) {
   .home-profile { flex-direction: column; align-items: flex-start; }
 }
@@ -307,8 +346,8 @@ ol[start="0"] > li::marker {
   border:1px solid var(--border);
   border-radius:12px;
   overflow:hidden;
-  background:#fff;
-  box-shadow:0 2px 6px rgba(0,0,0,0.06);
+  background:var(--surface);
+  box-shadow:var(--shadow);
 }
 
 .gallery-item img,

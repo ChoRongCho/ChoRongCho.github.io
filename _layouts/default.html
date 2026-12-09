@@ -42,8 +42,9 @@
   <link rel="alternate" hreflang="en" href="{{ english_url }}">
   <link rel="alternate" hreflang="ko" href="{{ korean_url }}">
   {% endunless %}
+  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/language.js' | relative_url }}"></script>
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261204-3">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261209-1">
   <script defer src="{{ '/assets/js/sidebar.js' | relative_url }}?v=20261204-3"></script>
 
   <!-- MathJax for LaTeX rendering -->
@@ -78,10 +79,17 @@
           <a lang="en" href="{{ prefix | append: item.url | relative_url }}" class="{% if forloop.first %}brand {% endif %}{% if active %}active{% endif %}"{% if page_path == item.url %} aria-current="page"{% endif %}>{{ item.en }}</a>
         {% endfor %}
       </nav>
-      <nav class="language-switch" aria-label="{{ ui.language }}">
-        <a href="{{ english_url }}" hreflang="en" lang="en"{% if blog_index_fallback and language == 'ko' %} data-blog-index aria-label="Post list in English" title="Post list in English"{% else %} aria-label="English"{% endif %}{% if language == 'en' %} aria-current="page"{% endif %}>ENG</a>
-        <a href="{{ korean_url }}" hreflang="ko" lang="ko"{% if blog_index_fallback and language == 'en' %} data-blog-index aria-label="잡동사니 한국어 글 목록" title="잡동사니 한국어 글 목록"{% else %} aria-label="한국어"{% endif %}{% if language == 'ko' %} aria-current="page"{% endif %}>KOR</a>
-      </nav>
+      <div class="header-settings">
+        <button type="button" id="theme-toggle" class="theme-toggle" hidden aria-pressed="false"
+                aria-label="{{ ui.dark_mode }}" title="{{ ui.dark_mode }}">
+          <span class="theme-moon" aria-hidden="true">☾</span>
+          <span class="theme-sun" aria-hidden="true">☀</span>
+        </button>
+        <nav class="language-switch" aria-label="{{ ui.language }}">
+          <a href="{{ english_url }}" hreflang="en" lang="en"{% if blog_index_fallback and language == 'ko' %} data-blog-index aria-label="Post list in English" title="Post list in English"{% else %} aria-label="English"{% endif %}{% if language == 'en' %} aria-current="page"{% endif %}>ENG</a>
+          <a href="{{ korean_url }}" hreflang="ko" lang="ko"{% if blog_index_fallback and language == 'en' %} data-blog-index aria-label="잡동사니 한국어 글 목록" title="잡동사니 한국어 글 목록"{% else %} aria-label="한국어"{% endif %}{% if language == 'ko' %} aria-current="page"{% endif %}>KOR</a>
+        </nav>
+      </div>
     </div>
   </header>
 

@@ -13,7 +13,7 @@ references:
 </div>
 
 <h1>4-2. Temporal Constraint Networks</h1>
-<p class="meta">Lecture outline · Full notes forthcoming</p>
+<p class="meta">Lecture outline and worked logistics example</p>
 
 <h2>Contents</h2>
 <ol>
@@ -22,6 +22,23 @@ references:
   <li>Consistency, earliest starts and latest starts</li>
   <li>Logistics example · Reconciling delivery windows with loading order</li>
 </ol>
+
+<h2 id="delivery-timing">Logistics example · Scheduling departure after inspection and loading</h2>
+<p>The <a href="{{ '/en/study/3-numeric-planning/3-1-pddl-numeric-models.html' | relative_url }}">delivery robot from Lesson 3-1</a>
+  starts loading after inspection and invoice printing. The two jobs can run in parallel from minute 0. Inspection takes 4 minutes and printing takes 3.
+  After both finish, handoff takes 1 minute and loading takes another 2. Departures are permitted from minute 7 through minute 9.</p>
+<p>Let \(L\) be the start of loading and \(D\) be departure. Inspection and printing finish at minutes 4 and 3.
+  Allowing time for handoff gives \(L-4 \ge 1\) and \(L-3 \ge 1\), so \(L \ge 5\).
+  If the robot leaves immediately after loading, \(D-L=2\). The departure window requires \(7 \le D \le 9\).
+  Loading can therefore begin as early as minute 5 and the robot can depart at minute 7.</p>
+<figure class="study-figure">
+  <img src="{{ '/assets/images/study/delivery-timeline-en.png' | relative_url }}"
+       width="1040" height="420" loading="lazy"
+       alt="Inspection runs from minute 0 to 4, printing from 0 to 3, handoff from 4 to 5, and loading from 5 to 7. Departure is at minute 7.">
+  <figcaption>Parallel inspection and printing with a departure at minute 7</figcaption>
+</figure>
+<p>If inspection takes 7 minutes, the earliest loading start moves to minute 8 and departure to minute 10.
+  Even with inspection and printing in parallel, \(D \le 9\) is then impossible, so the temporal constraints are inconsistent.</p>
 
 <div class="prevnext">
   <span>← <a href="{{ '/en/study/4-temporal-planning/4-1-durative-actions-and-concurrency.html' | relative_url }}">4-1. Durative Actions and Concurrency</a></span>

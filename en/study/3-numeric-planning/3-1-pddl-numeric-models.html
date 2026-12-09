@@ -12,7 +12,7 @@ references:
 </div>
 
 <h1>3-1. Numeric Models in PDDL 2.1</h1>
-<p class="meta">Lecture outline · Full notes forthcoming</p>
+<p class="meta">Lecture outline and worked logistics example</p>
 
 <h2>Contents</h2>
 <ol>
@@ -21,6 +21,20 @@ references:
   <li>Assignments, increases, decreases and state transitions</li>
   <li>Logistics example · Specifying charging and movement</li>
 </ol>
+
+<h2>Logistics example · Choosing a delivery route with limited battery charge</h2>
+<p>After inspection and loading, a robot travels from the dispatch dock to its delivery point. It has 6 units of charge and a capacity of 8.
+  The direct trip requires 7 units. The route via a charging station requires 4 units on the first leg and 5 on the second. One charging action adds 4 units.</p>
+<p>Use the numeric fluent <code>(charge ?r)</code> in the movement precondition <code>(&gt;= (charge ?r) (energy ?from ?to))</code>.
+  Moving decreases the charge by the energy required for that leg. Charging requires the robot to be at the station and the resulting charge to stay within capacity 8.</p>
+<figure class="study-figure">
+  <img src="{{ '/assets/images/study/delivery-battery-en.png' | relative_url }}"
+       width="1040" height="420" loading="lazy"
+       alt="Battery charge is 6 at dispatch, 2 on arrival at the station, 6 after charging, and 1 at delivery.">
+  <figcaption>Battery charge after each action on the route through the charging station</figcaption>
+</figure>
+<p>The direct move fails its precondition at the dock. On the route through the station, the charge changes from \(6 \to 2 \to 6 \to 1\).
+  The second move becomes applicable after charging. <a href="{{ '/en/study/4-temporal-planning/4-2-temporal-constraint-networks.html' | relative_url }}#delivery-timing">The same delivery in Lesson 4-2</a> shows how to determine when the robot can depart.</p>
 
 <div class="prevnext">
   <span>← <a href="{{ '/en/study/3-numeric-planning/3-0-numeric-planning-overview.html' | relative_url }}">3-0. Numeric Planning Overview</a></span>

@@ -12,7 +12,7 @@ references:
 </div>
 
 <h1>3-1. PDDL 2.1의 수치 모델</h1>
-<p class="meta">강의 구성 · 본문 작성 예정</p>
+<p class="meta">강의 구성과 물류 예제</p>
 
 <h2>소목차</h2>
 <ol>
@@ -21,6 +21,21 @@ references:
   <li>대입·증가·감소 효과와 상태 전이</li>
   <li>물류 예제 · 충전과 이동 행동의 명세</li>
 </ol>
+
+<h2>물류 예제 · 배터리 잔량으로 배송 경로 고르기</h2>
+<p>검수와 상차를 마친 로봇은 출고장에서 배송 지점까지 이동한다. 배터리 잔량은 6, 용량은 8이다.
+  직행에는 7이 필요하다. 충전소를 거치는 경로에서는 첫 구간에 4, 두 번째 구간에 5가 필요하며, 충전 행동 한 번으로 잔량을 4만큼 늘릴 수 있다.</p>
+<p>수치 변수 <code>(charge ?r)</code>에 이동의 전제조건 <code>(&gt;= (charge ?r) (energy ?from ?to))</code>을 두고,
+  이동 효과로 해당 구간의 소비량만큼 잔량을 줄인다. 충전 행동은 충전소에 있고 충전 뒤 잔량이 용량 8을 넘지 않을 때 적용할 수 있다.</p>
+<figure class="study-figure">
+  <img src="{{ '/assets/images/study/delivery-battery-ko.png' | relative_url }}"
+       width="1040" height="420" loading="lazy"
+       alt="배터리 잔량은 출고장에서 6, 충전소 도착 후 2, 충전 후 6, 배송 지점에서 1이다.">
+  <figcaption>충전소 경유 경로에서 각 행동 직후의 배터리 잔량</figcaption>
+</figure>
+<p>직행은 출발 전에 전제조건을 만족하지 못한다. 충전소 경유 경로에서는 잔량이 \(6 \to 2 \to 6 \to 1\)로 바뀐다.
+  두 번째 이동은 충전 전에는 적용할 수 없지만 충전 후에는 가능하다. 출발 시각을 정하는 제약은
+  <a href="{{ '/study/4-temporal-planning/4-2-temporal-constraint-networks.html' | relative_url }}#delivery-timing">4-2의 같은 배송 예제</a>에서 살펴본다.</p>
 
 <div class="prevnext">
   <span>← <a href="{{ '/study/3-numeric-planning/3-0-numeric-planning-overview.html' | relative_url }}">3-0. 수치 계획 개요</a></span>

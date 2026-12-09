@@ -3,6 +3,7 @@ ko:
   language: 언어 선택
   collapse_sidebar: 사이드바 접기
   expand_sidebar: 사이드바 펼치기
+  dark_mode: 다크 모드
   reference: 참고문헌
   references: 참고문헌
   no_references: 아직 등록된 참고문헌이 없다.
@@ -12,6 +13,7 @@ en:
   language: Select language
   collapse_sidebar: Collapse sidebar
   expand_sidebar: Expand sidebar
+  dark_mode: Dark mode
   reference: Reference
   references: References
   no_references: No references have been added yet.

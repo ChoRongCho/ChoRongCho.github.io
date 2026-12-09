@@ -148,6 +148,7 @@
     caption: Morning Sky
     alt: A thin white contrail crosses the pale morning sky above silhouetted trees
 - video: /assets/videos/dual_mani-2x.webm
+  id: dual-arm-manipulation
   type: video/webm
   poster: /assets/videos/dual_mani-poster.jpg
   ko:

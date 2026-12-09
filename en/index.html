@@ -7,14 +7,13 @@ title: "Home"
 
 <div class="home-profile">
 
-  <img src="{{ '/assets/images/temp_image.png' | relative_url }}"
+  <img src="{{ '/assets/images/profile.webp' | relative_url }}"
        alt="Changmin Park"
-       width="180"
-       style="border-radius: 10px;">
+       width="180" height="317">
 
   <div>
-    <h2 style="margin: 0;">Changmin Park</h2>
-    <p style="margin: 4px 0; color: #555;">
+    <h2>Changmin Park</h2>
+    <p class="profile-affiliation">
       Ph.D. Student, AIROBOTICS Lab, Sogang University<br>
       Email: <a href="mailto:cmp9877@gmail.com">cmp9877@gmail.com</a>
     </p>
@@ -28,5 +27,10 @@ title: "Home"
     <p>
       I also study symbolic planning, abstraction and optimization for long-horizon robotic tasks.
     </p>
+    <ul class="home-links">
+      <li><a href="{{ '/en/projects/00_Personal/' | relative_url }}">Selected Research</a></li>
+      <li><a href="{{ '/en/gallery.html' | relative_url }}#dual-arm-manipulation">Dual-Arm Demo</a></li>
+      <li><a href="{{ '/en/study/' | relative_url }}">Study</a></li>
+    </ul>
   </div>
 </div>

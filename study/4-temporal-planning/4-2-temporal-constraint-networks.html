@@ -13,7 +13,7 @@ references:
 </div>
 
 <h1>4-2. 시간 제약 네트워크</h1>
-<p class="meta">강의 구성 · 본문 작성 예정</p>
+<p class="meta">강의 구성과 물류 예제</p>
 
 <h2>소목차</h2>
 <ol>
@@ -22,6 +22,23 @@ references:
   <li>일관성 판정과 가장 이른·늦은 시작 시각</li>
   <li>물류 예제 · 배송 시간창과 상하차 순서의 양립 가능성</li>
 </ol>
+
+<h2 id="delivery-timing">물류 예제 · 검수와 상차 순서를 지키며 출발 시각 정하기</h2>
+<p><a href="{{ '/study/3-numeric-planning/3-1-pddl-numeric-models.html' | relative_url }}">3-1의 배송 로봇</a>은
+  검수와 송장 인쇄가 끝난 뒤 상차를 시작한다. 두 작업은 출고 준비를 시작한 시각 0분부터 병행할 수 있으며, 검수에는 4분, 인쇄에는 3분이 걸린다.
+  두 작업이 모두 끝나면 인계에 1분, 상차에 2분이 더 필요하다. 출발 허용 시간은 7분부터 9분까지이다.</p>
+<p>상차 시작 시각을 \(L\), 출발 시각을 \(D\)라 두면, 검수와 인쇄의 종료 시각은 각각 4와 3이다.
+  인계 시간을 반영한 제약 \(L-4 \ge 1\), \(L-3 \ge 1\)로부터 \(L \ge 5\)를 얻는다.
+  상차가 끝나면 바로 출발한다고 하면 \(D-L=2\)이고, 출발 시간창은 \(7 \le D \le 9\)이다.
+  따라서 가장 이른 상차 시작은 5분, 가장 이른 출발은 7분이다.</p>
+<figure class="study-figure">
+  <img src="{{ '/assets/images/study/delivery-timeline-ko.png' | relative_url }}"
+       width="1040" height="420" loading="lazy"
+       alt="검수는 0~4분, 송장 인쇄는 0~3분, 인계는 4~5분, 상차는 5~7분이다. 7분에 출발한다.">
+  <figcaption>검수와 송장을 병행한 뒤 7분에 출발하는 일정</figcaption>
+</figure>
+<p>검수에 7분이 걸리면 상차는 아무리 빨라도 8분에 시작하고 출발은 10분이 된다.
+  이 경우 두 작업을 병행해도 \(D \le 9\)를 만족할 수 없으므로 시간 제약이 일관성을 잃는다.</p>
 
 <div class="prevnext">
   <span>← <a href="{{ '/study/4-temporal-planning/4-1-durative-actions-and-concurrency.html' | relative_url }}">4-1. 지속 행동과 동시성</a></span>

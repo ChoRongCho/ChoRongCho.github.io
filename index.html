@@ -7,14 +7,13 @@ title: "홈"
 
 <div class="home-profile">
 
-  <img src="{{ '/assets/images/temp_image.png' | relative_url }}"
+  <img src="{{ '/assets/images/profile.webp' | relative_url }}"
        alt="박창민"
-       width="180"
-       style="border-radius: 10px;">
+       width="180" height="317">
 
   <div>
-    <h2 style="margin: 0;">박창민</h2>
-    <p style="margin: 4px 0; color: #555;">
+    <h2>박창민</h2>
+    <p class="profile-affiliation">
       서강대학교 인공지능로봇연구실 박사과정<br>
       이메일 <a href="mailto:cmp9877@gmail.com">cmp9877@gmail.com</a>
     </p>
@@ -22,5 +21,10 @@ title: "홈"
     <p>
       인공지능 계획, 로보틱스, 작업 및 동작 계획(TAMP)을 연구합니다. 특히 로봇이 여러 단계에 걸친 작업을 수행하는 데 필요한 기호 계획, 문제 추상화, 최적화에 관심이 있습니다. 학습 노트에는 고전적 AI 계획과 계획 알고리즘을 정리했습니다.
     </p>
+    <ul class="home-links">
+      <li><a href="{{ '/projects/00_Personal/' | relative_url }}">대표 연구</a></li>
+      <li><a href="{{ '/gallery.html' | relative_url }}#dual-arm-manipulation">양팔 조작 영상</a></li>
+      <li><a href="{{ '/study/' | relative_url }}">Study</a></li>
+    </ul>
   </div>
 </div>
