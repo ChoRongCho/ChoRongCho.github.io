@@ -108,25 +108,16 @@ study:
     en: 5-2. Fast Downward
   - url: /study/5-planner/5-3-optic-planner.html
     en: 5-3. OPTIC Planner
-- url: /study/6-tamp/
-  en: 6. Task and Motion Planning
+- url: /study/6-uncertainty/
+  en: 6. Uncertainty
   lessons:
-  - url: /study/6-tamp/6-0-overview.html
-    en: 6-0. Task and Motion Planning Overview
-  - url: /study/6-tamp/6-1-paper.html
-    en: 6-1. Paper 1
-  - url: /study/6-tamp/6-2-paper.html
-    en: 6-2. Paper 2
-  - url: /study/6-tamp/6-3-paper.html
+  - url: /study/6-uncertainty/6-0-overview.html
+    en: 6-0. Uncertainty Overview
+  - url: /study/6-uncertainty/6-1-paper.html
+    en: 6-1. Probability
+  - url: /study/6-uncertainty/6-2-paper.html
+    en: 6-2. Distributions
+  - url: /study/6-uncertainty/6-3-paper.html
     en: 6-3. Paper 3
-- url: /study/7-uncertainty/
-  en: 7. Uncertainty
-  lessons:
-  - url: /study/7-uncertainty/7-0-overview.html
-    en: 7-0. Uncertainty Overview
-  - url: /study/7-uncertainty/7-1-paper.html
-    en: 7-1. Probability
-  - url: /study/7-uncertainty/7-2-paper.html
-    en: 7-2. Distribution
-  - url: /study/7-uncertainty/7-3-paper.html
-    en: 7-3. Paper 3
+- url: /study/7-blog/
+  en: 7. Personal Blog

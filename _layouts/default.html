@@ -1,13 +1,28 @@
 {%- assign language = page.lang | default: 'ko' -%}
 {%- assign ui = site.data.interface[language] -%}
 {%- assign prefix = '' -%}
-{%- assign page_path = page.url | remove: 'index.html' -%}
+{%- assign page_path = page.url | replace: '/index.html', '/' -%}
 {%- if language == 'en' -%}
   {%- assign prefix = '/en' -%}
   {%- assign page_path = page_path | remove_first: '/en' -%}
 {%- endif -%}
 {%- assign korean_url = page_path | relative_url -%}
 {%- assign english_url = '/en' | append: page_path | relative_url -%}
+{%- if page.layout == 'blog-post' -%}
+  {%- assign translation_path = page_path -%}
+  {%- if language == 'ko' -%}
+    {%- assign translation_path = '/en' | append: page_path -%}
+  {%- endif -%}
+  {%- assign translation = site.pages | where: 'url', translation_path | first -%}
+  {%- unless translation -%}
+    {%- assign blog_index_fallback = true -%}
+    {%- if language == 'ko' -%}
+      {%- assign english_url = '/en/study/7-blog/' | relative_url -%}
+    {%- else -%}
+      {%- assign korean_url = '/study/7-blog/' | relative_url -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ language }}">
 <head>
@@ -21,10 +36,12 @@
 
   <meta name="robots" content="index, follow">
 
-  <title>{{ page.title }} | Changmin Park</title>
+  <title>{{ page.title | escape }} | Changmin Park</title>
 
+  {% unless blog_index_fallback %}
   <link rel="alternate" hreflang="en" href="{{ english_url }}">
   <link rel="alternate" hreflang="ko" href="{{ korean_url }}">
+  {% endunless %}
   <script defer src="{{ '/assets/js/language.js' | relative_url }}"></script>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261204-3">
   <script defer src="{{ '/assets/js/sidebar.js' | relative_url }}?v=20261204-3"></script>
@@ -62,8 +79,8 @@
         {% endfor %}
       </nav>
       <nav class="language-switch" aria-label="{{ ui.language }}">
-        <a href="{{ english_url }}" hreflang="en" lang="en" aria-label="English"{% if language == 'en' %} aria-current="page"{% endif %}>ENG</a>
-        <a href="{{ korean_url }}" hreflang="ko" lang="ko" aria-label="한국어"{% if language == 'ko' %} aria-current="page"{% endif %}>KOR</a>
+        <a href="{{ english_url }}" hreflang="en" lang="en"{% if blog_index_fallback and language == 'ko' %} data-blog-index aria-label="English blog index" title="English blog index"{% else %} aria-label="English"{% endif %}{% if language == 'en' %} aria-current="page"{% endif %}>ENG</a>
+        <a href="{{ korean_url }}" hreflang="ko" lang="ko"{% if blog_index_fallback and language == 'en' %} data-blog-index aria-label="한국어 블로그 목록" title="한국어 블로그 목록"{% else %} aria-label="한국어"{% endif %}{% if language == 'ko' %} aria-current="page"{% endif %}>KOR</a>
       </nav>
     </div>
   </header>

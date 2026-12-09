@@ -1,6 +1,6 @@
 # Changmin Planning Notes
 
-AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 연구 소개, 프로젝트, 논문 목록과 함께 Classical AI Planning, Numeric Planning, Temporal Planning, domain-independent planner, Task and Motion Planning(TAMP), uncertainty에 관한 학습 노트를 제공합니다.
+AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 연구 소개, 프로젝트, 논문 목록과 함께 AI 계획과 불확실성에 관한 학습 노트, 개인 블로그를 제공합니다.
 
 - Website: [ChoRongCho.github.io](https://chorongcho.github.io/)
 - Author: Changmin Park
@@ -16,8 +16,8 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 | 3 | [Numeric Planning](study/3-numeric-planning/index.html) | 개요 및 5개 절 구성 · PDDL 2.1 수치 모델, 평가 기준과 언어 제약, 전방 탐색, 구간 완화, 하위 목표와 회귀 |
 | 4 | [Temporal Planning](study/4-temporal-planning/index.html) | 개요 및 5개 절 구성 · 지속 행동과 동시성, 시간 제약 네트워크, 상태 기반 탐색, 타임라인과 크로니클, 자원 제약 스케줄링 |
 | 5 | [Domain-Independent Planner](study/5-planner/index.html) | Planner Overview, FF, Fast Downward, OPTIC |
-| 6 | Task and Motion Planning | Overview 및 관련 논문 정리 |
-| 7 | Uncertainty | Overview 및 관련 논문 정리 |
+| 6 | [Uncertainty](study/6-uncertainty/index.html) | 불확실성 개요, 확률, 분포, 관련 논문 정리 |
+| 7 | [Personal Blog](study/7-blog/index.html) | 개인 글을 최신순으로 모은 목록 |
 
 전체 목차는 [`study/index.html`](study/index.html)에서 확인할 수 있습니다.
 
@@ -77,8 +77,8 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
     ├── 3-numeric-planning/
     ├── 4-temporal-planning/
     ├── 5-planner/
-    ├── 6-tamp/
-    └── 7-uncertainty/
+    ├── 6-uncertainty/
+    └── 7-blog/
 ```
 
 ## 로컬 실행
@@ -121,6 +121,22 @@ references:
 - 정의, 예시, 해석, 참고 자료의 순서로 작성해 개념과 활용을 함께 설명합니다.
 - Study의 모든 페이지에서 참고문헌을 처음 인용하는 순서대로 `references`에 적습니다. 인용할 문장이나 소목차 항목 끝에 `{% include study-cite.html key="ghallab" %}`처럼 해당 문헌의 키를 넣습니다. 본문 번호와 페이지 하단의 참고문헌 번호는 [1]부터 함께 매겨집니다.
 - 같은 문헌을 다시 인용할 때는 같은 키를 사용합니다. 한 문헌에서 여러 절을 인용하면 `sections`에 절별 제목과 링크를 적습니다. 실제 예시는 [수치 계획 개요](study/3-numeric-planning/3-0-overview.html)에 있습니다. 자료를 정하기 전에는 `references`를 생략하면 하단에 미등록 상태가 표시됩니다.
+
+## 블로그 글 쓰기
+
+한국어 글은 `study/7-blog/`, 영어 글은 `en/study/7-blog/`에 마크다운 파일로 추가합니다. 예를 들어 `first-note.md` 파일에 다음과 같이 제목과 작성일을 적고 그 아래에 본문을 쓰면, 해당 언어의 블로그 목록에 최신순으로 표시됩니다.
+
+```markdown
+---
+layout: blog-post
+title: "첫 번째 기록"
+date: 2026-12-08
+---
+
+여기에 본문을 씁니다.
+```
+
+번역은 다른 언어의 폴더에 같은 파일명으로 추가합니다. ENG/KOR 토글은 번역이 있으면 같은 글을, 한 언어로만 작성한 글에서는 상대 언어의 블로그 목록을 엽니다.
 
 ## 배포
 

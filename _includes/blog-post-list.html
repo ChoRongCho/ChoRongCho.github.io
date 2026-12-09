@@ -1,0 +1,13 @@
+{% assign posts = site.pages | where: 'layout', 'blog-post' | where: 'lang', page.lang | sort: 'date' | reverse %}
+{% if posts.size > 0 %}
+  <ul>
+    {% for post in posts %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+        · <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>{% if page.lang == 'en' %}No posts yet.{% else %}아직 게시된 글이 없다.{% endif %}</p>
+{% endif %}

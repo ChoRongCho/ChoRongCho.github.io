@@ -1,5 +1,5 @@
 (() => {
-  const links = document.querySelectorAll(".language-switch a");
+  const links = document.querySelectorAll(".language-switch a:not([data-blog-index])");
   function preserveLocation() {
     for (const link of links) {
       const url = new URL(link.href);
