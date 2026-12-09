@@ -1,0 +1,33 @@
+---
+layout: default
+title: "6-4. 마르코프 연쇄와 상태 전이"
+redirect_from: /study/6-uncertainty/6-4-markov-chains.html
+references:
+  - key: chain
+    text: "N. Sharma. Markov Models. UC Berkeley CS 188, Note 14 (Spring 2024). PDF 1–4쪽."
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note14.pdf#page=1"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/study/' | relative_url }}">학습 노트</a> › <a href="{{ '/study/6-uncertainty/' | relative_url }}">6. 불확실성</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">마지막 업데이트: 2026-12-09</p>
+
+<h2>상태와 마르코프 성질</h2>
+<p>시간 \(t\)의 상태를 \(S_t\)라 하자. 현재 상태가 주어졌을 때 다음 상태의 분포가 이전 이력에 의존하지 않으면 마르코프 성질이 성립한다. 즉 \(P(S_{t+1}\mid S_0,\ldots,S_t)=P(S_{t+1}\mid S_t)\)이다. 이 성질은 상태를 어떻게 정의하느냐에 달려 있다. 기계의 고장 확률이 마지막 정비 이후의 가동 시간에 따라 달라진다면 가동 시간을 상태에 포함해야 한다. {% include study-cite.html key="chain" %}</p>
+<h2>초기분포와 전이행렬</h2>
+<p>유한 상태에서 시간에 따라 전이 법칙이 일정하다고 하자. 전이행렬의 원소 \(T_{ij}=P(S_{t+1}=j\mid S_t=i)\)에서 행은 현재 상태, 열은 다음 상태이다. 각 행의 합은 1이다. 초기분포 \(p_0\)는 시작 시점의 상태에 부여한 확률을 모은 행벡터이다.</p>
+<h2>여러 단계 예측과 정상분포</h2>
+<p>한 단계 후 \(j\)에 도달할 확률은 현재 가능한 각 상태 \(i\)를 거쳐 갈 확률을 더한 \(p_{t+1}(j)=\sum_i p_t(i)T_{ij}\)이다. 따라서 \(p_{t+1}=p_tT\)이고 \(k\)단계 후에는 \(p_{t+k}=p_tT^k\)이다.</p>
+<p>\(p_*=p_*T\)를 만족하는 확률분포를 정상분포라 한다. 그 분포에서 시작하면 상태가 계속 바뀌어도 전체 분포는 시간에 따라 일정하다. 유한 연쇄에서 모든 상태가 서로 도달 가능하고 비주기적이면 어떤 초기분포에서 출발해도 같은 정상분포로 수렴한다. 반면 두 상태를 번갈아 방문하는 연쇄는 한 상태에서 출발하면 분포가 계속 진동한다.</p>
+<h2>물류 예제 · 두 시간 단계 후의 통로 혼잡 확률</h2>
+<p>상태 순서를 (비혼잡, 혼잡)으로 둔다. 비어 있는 통로가 다음 단계에 혼잡해질 확률은 0.1이고, 이미 혼잡한 통로가 계속 혼잡할 확률은 0.6이다.</p>
+<p>\[T=\begin{pmatrix}0.9 &amp; 0.1\\0.4 &amp; 0.6\end{pmatrix}.\]</p>
+<p>지금 혼잡하다면 한 단계 후의 분포는 \((0.4,0.6)\)이다. 두 단계 후 혼잡할 확률은 \(0.4\times0.1+0.6\times0.6=0.40\)이다. 앞 항은 한 번 비었다가 다시 혼잡해지는 경로이고, 뒤 항은 두 단계 내내 혼잡한 경로이다. 장기 혼잡 확률 \(q\)는 \(q=(1-q)0.1+0.6q\)를 만족하므로 0.2이다.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/study/6-uncertainty/6-3-bayesian-inference.html' | relative_url }}">6-3. 베이지안 추론</a></span>
+  <span><a href="{{ '/study/6-uncertainty/6-5-markov-decision-processes.html' | relative_url }}">6-5. 마르코프 결정 과정 (MDP)</a> →</span>
+</div>

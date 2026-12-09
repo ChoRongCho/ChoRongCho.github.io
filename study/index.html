@@ -21,7 +21,7 @@ references:
   <li>
     <a href="{{ '/study/1-introduction-to-ai/index.html' | relative_url }}">인공지능 입문</a>
     <ul>
-      <li><a href="{{ '/study/1-introduction-to-ai/1-0-agent.html' | relative_url }}">1-0. 에이전트 개요</a></li>
+      <li><a href="{{ '/study/1-introduction-to-ai/1-0-agent-overview.html' | relative_url }}">1-0. 에이전트 개요</a></li>
       <li><a href="{{ '/study/1-introduction-to-ai/1-1-propositional-logic.html' | relative_url }}">1-1. 명제 논리</a></li>
       <li><a href="{{ '/study/1-introduction-to-ai/1-2-first-order-logic.html' | relative_url }}">1-2. 일차 논리</a></li>
       <li><a href="{{ '/study/1-introduction-to-ai/1-3-logical-inference.html' | relative_url }}">1-3. 논리적 추론</a></li>
@@ -30,17 +30,17 @@ references:
   <li>
     <a href="{{ '/study/2-classical-ai/index.html' | relative_url }}">고전적 AI 계획</a>
     <ul>
-      <li><a href="{{ '/study/2-classical-ai/2-0-overview.html' | relative_url }}">2-0. 계획 개요</a></li>
-      <li><a href="{{ '/study/2-classical-ai/2-1-problem-formulation.html' | relative_url }}">2-1. 계획 문제의 형식화</a></li>
+      <li><a href="{{ '/study/2-classical-ai/2-0-classical-planning-overview.html' | relative_url }}">2-0. 계획 개요</a></li>
+      <li><a href="{{ '/study/2-classical-ai/2-1-planning-formalisms.html' | relative_url }}">2-1. 계획 문제의 형식화</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-2-pddl.html' | relative_url }}">2-2. PDDL</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-3-state-space.html' | relative_url }}">2-3. 상태 공간</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-4-plan-space.html' | relative_url }}">2-4. 계획 공간</a></li>
-      <li><a href="{{ '/study/2-classical-ai/2-5-relaxation.html' | relative_url }}">2-5. 완화</a></li>
+      <li><a href="{{ '/study/2-classical-ai/2-5-delete-relaxation.html' | relative_url }}">2-5. 완화</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-6-planning-graph.html' | relative_url }}">2-6. 계획 그래프</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-7-causal-graph.html' | relative_url }}">2-7. 인과 그래프</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-8-domain-transition-graph.html' | relative_url }}">2-8. 도메인 전이 그래프</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-9-landmarks.html' | relative_url }}">2-9. 랜드마크</a></li>
-      <li><a href="{{ '/study/2-classical-ai/2-10-complexity.html' | relative_url }}">2-10. 계산 복잡도</a></li>
+      <li><a href="{{ '/study/2-classical-ai/2-10-planning-complexity.html' | relative_url }}">2-10. 계산 복잡도</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-11-abstraction-heuristics.html' | relative_url }}">2-11. 추상화 휴리스틱</a></li>
       <li><a href="{{ '/study/2-classical-ai/2-12-potential-heuristics.html' | relative_url }}">2-12. 잠재 함수 휴리스틱</a></li>
     </ul>
@@ -48,10 +48,10 @@ references:
   <li>
     <a href="{{ '/study/3-numeric-planning/index.html' | relative_url }}">수치 계획</a> {% include study-cite.html key="numeric" %}
     <ul>
-      <li><a href="{{ '/study/3-numeric-planning/3-0-overview.html' | relative_url }}">3-0. 수치 계획 개요</a></li>
+      <li><a href="{{ '/study/3-numeric-planning/3-0-numeric-planning-overview.html' | relative_url }}">3-0. 수치 계획 개요</a></li>
       <li><a href="{{ '/study/3-numeric-planning/3-1-pddl-numeric-models.html' | relative_url }}">3-1. PDDL 2.1의 수치 모델</a></li>
-      <li><a href="{{ '/study/3-numeric-planning/3-2-metrics-and-fragments.html' | relative_url }}">3-2. 계획 평가 기준과 언어 부분집합</a></li>
-      <li><a href="{{ '/study/3-numeric-planning/3-3-numeric-heuristic-search.html' | relative_url }}">3-3. 전방 휴리스틱 탐색</a></li>
+      <li><a href="{{ '/study/3-numeric-planning/3-2-plan-metrics-and-language-fragments.html' | relative_url }}">3-2. 계획 평가 기준과 언어 부분집합</a></li>
+      <li><a href="{{ '/study/3-numeric-planning/3-3-forward-heuristic-search.html' | relative_url }}">3-3. 전방 휴리스틱 탐색</a></li>
       <li><a href="{{ '/study/3-numeric-planning/3-4-interval-relaxation.html' | relative_url }}">3-4. 구간 완화</a></li>
       <li><a href="{{ '/study/3-numeric-planning/3-5-subgoaling-and-regression.html' | relative_url }}">3-5. 하위 목표와 회귀</a></li>
     </ul>
@@ -59,9 +59,9 @@ references:
   <li>
     <a href="{{ '/study/4-temporal-planning/index.html' | relative_url }}">시간 계획</a> {% include study-cite.html key="temporal" %}
     <ul>
-      <li><a href="{{ '/study/4-temporal-planning/4-0-overview.html' | relative_url }}">4-0. 시간 계획 개요</a></li>
-      <li><a href="{{ '/study/4-temporal-planning/4-1-durative-actions.html' | relative_url }}">4-1. 지속 행동과 동시성</a></li>
-      <li><a href="{{ '/study/4-temporal-planning/4-2-temporal-networks.html' | relative_url }}">4-2. 시간 제약 네트워크</a></li>
+      <li><a href="{{ '/study/4-temporal-planning/4-0-temporal-planning-overview.html' | relative_url }}">4-0. 시간 계획 개요</a></li>
+      <li><a href="{{ '/study/4-temporal-planning/4-1-durative-actions-and-concurrency.html' | relative_url }}">4-1. 지속 행동과 동시성</a></li>
+      <li><a href="{{ '/study/4-temporal-planning/4-2-temporal-constraint-networks.html' | relative_url }}">4-2. 시간 제약 네트워크</a></li>
       <li><a href="{{ '/study/4-temporal-planning/4-3-state-based-temporal-planning.html' | relative_url }}">4-3. 상태 기반 시간 계획</a></li>
       <li><a href="{{ '/study/4-temporal-planning/4-4-timelines-and-chronicles.html' | relative_url }}">4-4. 타임라인과 크로니클</a></li>
       <li><a href="{{ '/study/4-temporal-planning/4-5-resource-constrained-scheduling.html' | relative_url }}">4-5. 자원 제약 스케줄링</a></li>
@@ -71,26 +71,26 @@ references:
   <li>
     <a href="{{ '/study/5-planner/index.html' | relative_url }}">도메인 독립적 플래너</a>
     <ul>
-      <li><a href="{{ '/study/5-planner/5-0-overview.html' | relative_url }}">5-0. 플래너 개요</a></li>
+      <li><a href="{{ '/study/5-planner/5-0-planner-overview.html' | relative_url }}">5-0. 플래너 개요</a></li>
       <li><a href="{{ '/study/5-planner/5-1-ff-planner.html' | relative_url }}">5-1. FF 플래너</a></li>
-      <li><a href="{{ '/study/5-planner/5-2-fd-planner.html' | relative_url }}">5-2. Fast Downward</a></li>
+      <li><a href="{{ '/study/5-planner/5-2-fast-downward-planner.html' | relative_url }}">5-2. Fast Downward</a></li>
       <li><a href="{{ '/study/5-planner/5-3-optic-planner.html' | relative_url }}">5-3. OPTIC 플래너</a></li>
     </ul>
   </li>
   <li>
     <a href="{{ '/study/6-uncertainty/index.html' | relative_url }}">불확실성</a>
     <ul>
-      <li><a href="{{ '/study/6-uncertainty/6-0-overview.html' | relative_url }}">6-0. 불확실성 개요</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-1-paper.html' | relative_url }}">6-1. 확률과 조건부 확률</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-2-paper.html' | relative_url }}">6-2. 확률변수, 분포와 기댓값</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-0-uncertainty-overview.html' | relative_url }}">6-0. 불확실성 개요</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-1-probability-and-conditional-probability.html' | relative_url }}">6-1. 확률과 조건부 확률</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-2-random-variables-distributions-and-expectation.html' | relative_url }}">6-2. 확률변수, 분포와 기댓값</a></li>
       <li><a href="{{ '/study/6-uncertainty/6-3-bayesian-inference.html' | relative_url }}">6-3. 베이지안 추론</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-4-markov-chains.html' | relative_url }}">6-4. 마르코프 연쇄와 상태 전이</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-5-mdp.html' | relative_url }}">6-5. 마르코프 결정 과정 (MDP)</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-6-hmm-bayes-filter.html' | relative_url }}">6-6. 은닉 마르코프 모형과 베이즈 필터</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-7-pomdp.html' | relative_url }}">6-7. 부분 관측 마르코프 결정 과정 (POMDP)</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-8-monte-carlo-rollouts.html' | relative_url }}">6-8. 몬테카를로 추정과 롤아웃</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-9-mcts.html' | relative_url }}">6-9. 몬테카를로 트리 탐색 (MCTS)</a></li>
-      <li><a href="{{ '/study/6-uncertainty/6-10-pomcp.html' | relative_url }}">6-10. 부분 관측 몬테카를로 계획 (POMCP)</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-4-markov-chains-and-state-transitions.html' | relative_url }}">6-4. 마르코프 연쇄와 상태 전이</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-5-markov-decision-processes.html' | relative_url }}">6-5. 마르코프 결정 과정 (MDP)</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-6-hidden-markov-models-and-bayes-filtering.html' | relative_url }}">6-6. 은닉 마르코프 모형과 베이즈 필터</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-7-partially-observable-markov-decision-processes.html' | relative_url }}">6-7. 부분 관측 마르코프 결정 과정 (POMDP)</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-8-monte-carlo-estimation-and-rollouts.html' | relative_url }}">6-8. 몬테카를로 추정과 롤아웃</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-9-monte-carlo-tree-search.html' | relative_url }}">6-9. 몬테카를로 트리 탐색 (MCTS)</a></li>
+      <li><a href="{{ '/study/6-uncertainty/6-10-partially-observable-monte-carlo-planning.html' | relative_url }}">6-10. 부분 관측 몬테카를로 계획 (POMCP)</a></li>
     </ul>
   </li>
   <li><a href="{{ '/study/7-blog/' | relative_url }}">잡동사니</a></li>

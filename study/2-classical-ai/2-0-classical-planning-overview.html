@@ -1,0 +1,95 @@
+---
+layout: default
+title: "2-0. AI 계획"
+redirect_from: /study/2-classical-ai/2-0-overview.html
+references:
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), 제1–2장."
+    url: "https://doi.org/10.1017/CBO9781139583923"
+---
+
+
+<div class="breadcrumb">
+  <a href="{{ '/study/index.html' | relative_url }}">학습 노트</a> ›
+  <a href="{{ '/study/2-classical-ai/index.html' | relative_url }}">2. 고전적 AI 계획</a> ›
+  2-0. 계획 개요
+</div>
+
+<h1>2-0. 계획 개요</h1>
+<p class="meta">마지막 업데이트: 2025-12-12</p>
+
+<h2>계획이란 무엇인가?</h2>
+<p> 계획(planning)이란 <b>목표를 달성하기 위해 수행할 행동과 그 순서를 미리 정하는 과정</b>이다.
+    인공지능에서는 목표를 달성할 수 있는 행동의 조합을 검토하고,
+     그 결과를 예측하며, 그중 가장 적절한 행동 순서를 선택한다. {% include study-cite.html key="ghallab" %}</p>
+<p> 예를 들어 등교 경로를 계획하는 과정은 다음과 같다. </p>
+<ul> 
+  <li>버스, 지하철, 도보 등 가능한 이동 수단을 나열한다.</li>
+  <li>각 이동 수단의 소요 시간과 비용을 예측하여 비교한다.</li>
+  <li>목표에 맞는 경로를 선택하고 행동 순서를 정한다.</li>
+</ul> 
+<p> AI 계획에서는 컴퓨터가 논리적 규칙과 모델을 이용해 이 과정을 수행한다. </p>
+
+
+<h2>계획이 필요한 이유</h2>
+<p> 컵을 집거나 책상을 정리하는 등 일상적인 행동은 명시적인 계획을 세우지 않고도 수행할 수 있다.
+  다음과 같이 <b>새롭고 복잡하며 제약이 많은 문제</b>에서는 계획이 필요하다. </p>
+<ul> 
+  <li>여러 로봇이 공장에서 동시에 조립 작업을 해야 하는 경우</li> 
+  <li>우주선이 고장 없이 여러 임무를 수행해야 하는 경우</li> 
+  <li>재난 구조 현장에서 사람·장비·경로를 조정해야 하는 경우</li> 
+</ul> 
+
+<p> 이러한 문제에서 <b>최적 계획(optimal plan; PlanOpt)</b>이 필요한지는 과제의 요구 사항에 따라 달라진다.
+  많은 실제 문제에서는 목표를 달성하는 <b>실행 가능한 계획(feasible plan)</b>으로 충분하다. 그러한 계획의 존재 여부를 판정하는 문제를 PlanEx라 한다. </p>
+
+
+
+<h2>도메인 독립적 계획</h2>
+<p> <b>도메인 독립적 계획(domain-independent planning)</b>에서는 여러 문제 분야에 동일한 계획 알고리즘을 적용한다. </p>
+<p> 이 방식에서는 <b>PDDL과 같은 언어</b>로 문제의 규칙과 모델을 기술하면,
+  플래너가 그 규칙을 기반으로 자동으로 계획을 생성한다. </p>
+<p>적용 예는 다음과 같다.</p>
+<ul> 
+  <li>로봇 조립 문제 (Gripper, Blocksworld)</li>
+  <li>게임 속 전략 문제 (15-puzzle)</li> 
+  <li>물건 배달 문제 (Logistics)</li> 
+</ul> <p> 이처럼 서로 다른 문제에도 <b>동일한 플래너</b>를 사용할 수 있다. </p>
+
+
+
+
+<h2>고전적 AI 계획과 현대 계획 기법의 비교</h2>
+
+<p>
+고전적인 AI Planning은 <b>Restricted Model</b>을 기반으로 한다.
+즉, 세계는 유한(Finite)하고, 완전 관측 가능(Fully Observable)하며, 결정론적(Deterministic)이고,  
+정적(Static)이며, 목표는 단순하고(Restricted Goals), 행동은 순차적(Sequential Plans)이고,  
+시간은 고려되지 않으며(Implicit Time), 오프라인에서 계획한다고 가정한다(Offline Planning).
+이 조건에서 계획 문제는 <b>거대한 상태 그래프에서 경로를 찾는 문제</b>로 단순화된다.
+</p>
+
+<p>
+모델을 단순화해도 <b>상태 공간의 폭발(graph explosion)</b>로 인해 목표까지의 경로를 찾기 어려울 수 있다.
+</p>
+
+<p>
+실제 환경에서는 고전적 모델의 가정이 성립하지 않을 수 있다.
+이를 해결하기 위해 최근에는 강화학습(RL), 모방학습(IL), 디퓨전 정책(Diffusion Policy),  
+LLM 기반 계획 등 다양한 현대적 방법들이 복잡한 계획 문제를 다루기 위해 등장했다.
+</p>
+
+
+<p>
+따라서 Classical Planning은 “문제를 추상적으로 구조화하는 틀”을 제공하고,  
+현대적 기법들은 “현실 세계에서 불확실성과 연속성을 다루는 방법”을 제공한다.
+두 접근은 상호 보완적이다. 2025년 기준으로 <b>기호적 계획과 학습 기반 계획</b>을 결합하는 연구가 활발하다.
+</p>
+
+
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/study/2-classical-ai/index.html' | relative_url }}">2. 고전적 AI 계획</a></span>
+  <span><a href="{{ '/study/2-classical-ai/2-1-planning-formalisms.html' | relative_url }}">2-1. 계획 문제의 형식화</a> →</span>
+</div>

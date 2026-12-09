@@ -1,0 +1,38 @@
+---
+layout: default
+title: "6-7. Partially Observable Markov Decision Processes (POMDP)"
+redirect_from:
+  - /en/study/6-uncertainty/6-4-pomdp.html
+  - /en/study/6-uncertainty/6-7-pomdp.html
+references:
+  - key: belief
+    text: "F. Fang. Partially Observable Markov Decision Processes (POMDPs). 08-537/737, Carnegie Mellon University (2018). PDF pp. 7–13."
+    url: "https://www.andrew.cmu.edu/user/feif/08737S18/M4-3.pdf#page=7"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/' | relative_url }}">Study</a> › <a href="{{ '/en/study/6-uncertainty/' | relative_url }}">6. Uncertainty</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">Last updated: 2026-12-09</p>
+
+<h2>Choosing actions with a hidden state</h2>
+<p>In a partially observable Markov decision process (POMDP), the underlying state \(s\) is hidden when the agent chooses an action. After action \(a\), the system transitions according to \(T(s'\mid s,a)\) and emits observation \(z\) according to \(O(z\mid s',a)\). Rewards and a discount factor evaluate long-term consequences as in an MDP. A sensing action can change the quality of the observation and thereby influence later choices. {% include study-cite.html key="belief" %}</p>
+<h2>Updating beliefs from history</h2>
+<p>The belief \(b_t(s)=P(S_t=s\mid h_t)\) conditions the state distribution on the action–observation history \(h_t=(a_0,z_1,\ldots,a_{t-1},z_t)\). Given the model and initial belief, this distribution summarizes the history for future decisions. Including the action in the prediction and correction steps of Lesson 6-6 gives</p>
+<p>\[\bar b(s')=\sum_s T(s'\mid s,a)b(s),\qquad b'(s')=\frac{O(z\mid s',a)\bar b(s')}{P(z\mid b,a)}.\]</p>
+<p>Here \(P(z\mid b,a)=\sum_x O(z\mid x,a)\bar b(x)\). Histories that yield the same belief predict the same future distribution under each action, so the policy can be written as \(\pi(b)\).</p>
+<h2>The belief-state MDP and the value of information</h2>
+<p>Treating beliefs as MDP states gives an action value consisting of the expected immediate reward plus the discounted value of the next belief, averaged over observations. Sensing can pay off by enabling <em>different</em> actions after different observations. If the same action is optimal under every reading, extra information has zero value for that decision.</p>
+<p>Even with only two states, the probability assigned to one state can take any value from zero to one. One approximation lays a grid over this interval and estimates a new belief's value from nearby grid points. A coarse grid can select the wrong action near a decision boundary, and the number of required grid points grows rapidly with the number of states.</p>
+<h2>Logistics example · Is another sensor reading worth the wait?</h2>
+<p>Suppose the current congestion probability is 0.2. The direct route takes 4 minutes if clear and 14 if congested. A detour takes 6. Leaving now gives an expected time of 6 minutes on either route. A second check takes 0.5 minutes and the aisle condition stays fixed during the check. The sensor sounds with probability 0.8 under congestion and 0.1 in a clear aisle.</p>
+<p>An alert occurs with probability 0.24 and raises the congestion probability to \(2/3\), making the detour faster in expectation. A quiet reading gives a congestion probability of \(0.2\times0.2/0.76=1/19\), so the expected direct-route time is \(4+10/19\) minutes. Choosing the route after reading the sensor gives total expected time</p>
+<p>\[0.5+0.24\times6+0.76\times(4+10/19)=5.38\ \text{minutes}.\]</p>
+<p>Checking saves 0.62 minutes on average. Before charging for the check, the information is worth \(6-4.88=1.12\) minutes. If a reading took longer than that, departing immediately would be preferable under these assumptions.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-uncertainty/6-6-hidden-markov-models-and-bayes-filtering.html' | relative_url }}">6-6. Hidden Markov Models and Bayes Filtering</a></span>
+  <span><a href="{{ '/en/study/6-uncertainty/6-8-monte-carlo-estimation-and-rollouts.html' | relative_url }}">6-8. Monte Carlo Estimation and Rollouts</a> →</span>
+</div>

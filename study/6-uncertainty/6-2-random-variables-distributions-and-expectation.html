@@ -1,0 +1,40 @@
+---
+layout: default
+redirect_from:
+  - /study/5-uncertainty/5-2-paper.html
+  - /study/7-uncertainty/7-2-paper.html
+  - /study/6-uncertainty/6-2-paper.html
+title: "6-2. 확률변수, 분포와 기댓값"
+references:
+  - key: blitzstein
+    text: "J. K. Blitzstein, J. Hwang. Introduction to Probability, 2판."
+    url: "https://doi.org/10.1201/9780429428357"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/study/index.html' | relative_url }}">학습 노트</a> ›
+  <a href="{{ '/study/6-uncertainty/index.html' | relative_url }}">6. 불확실성</a> ›
+  6-2. 확률변수, 분포와 기댓값
+</div>
+
+<h1>6-2. 확률변수, 분포와 기댓값</h1>
+<p class="meta">마지막 업데이트: 2026-12-09</p>
+
+<h2>확률변수와 분포</h2>
+<p>확률변수 \(X\)는 실험 결과마다 수를 대응시키는 함수이다. 예를 들어 동전을 두 번 던질 때 \(X\)를 앞면의 개수로 정하면, 앞·뒤와 뒤·앞은 서로 다른 결과지만 둘 다 \(X=1\)에 해당한다. 분포는 이렇게 같은 값에 대응하는 결과들의 확률을 모아 나타낸다. {% include study-cite.html key="blitzstein" %}</p>
+<p>이산 확률변수는 확률질량함수 \(p(x)=P(X=x)\)로 표현하며 모든 질량의 합은 1이다. 밀도 \(f\)를 갖는 연속 확률변수에서는 구간 확률 \(P(a\le X\le b)=\int_a^b f(x)\,dx\)를 구한다. 이때 밀도 곡선 아래의 넓이가 확률이며 한 점의 확률은 0이다.</p>
+<p>성공 여부를 0과 1로 기록하면 성공확률 \(p\)인 베르누이 분포를 얻는다. 같은 \(p\)로 독립 시행을 \(n\)번 반복한 성공 횟수는 이항 분포를 따른다. 연속량을 정규 분포 \(N(\mu,\sigma^2)\)로 모형화하면, 평균을 빼고 표준편차로 나눈 \(Z=(X-\mu)/\sigma\)는 표준정규 분포를 따른다.</p>
+<h2>기댓값과 분산</h2>
+<p>기댓값은 각 값에 발생 확률을 가중치로 준 평균이다. 이산형에서는 \(E[X]=\sum_x x p(x)\), 밀도가 있는 연속형에서는 \(E[X]=\int x f(x)\,dx\)이다. 반복 실험의 평균을 예측하는 값이므로 실제 한 번의 결과로 나올 필요는 없다.</p>
+<p>분산 \(\mathrm{Var}(X)=E[(X-E[X])^2]\)은 값들이 평균에서 얼마나 퍼지는지 나타낸다. 편차를 제곱하므로 양수와 음수가 상쇄되지 않는다. 표준편차는 분산의 제곱근이며 원래 측정값과 단위가 같다.</p>
+<h2>심화 · 표집 분포와 켤레 분포</h2>
+<p>같은 크기의 표본을 반복해 뽑으면 표본평균과 표본분산도 매번 달라진다. 이 통계량의 분포를 표집 분포라 한다. 정규 모집단에서 독립 표본을 뽑으면 표본평균을 표준화한 \((\bar X-\mu)/(S/\sqrt n)\)은 자유도 \(n-1\)인 \(t\) 분포를, \((n-1)S^2/\sigma^2\)는 자유도 \(n-1\)인 카이제곱 분포를 따른다. 여기서 \(S^2\)는 분모가 \(n-1\)인 표본분산이다.</p>
+<p>켤레 사전분포를 사용하면 관측 뒤에도 같은 분포족 안에서 모수를 갱신할 수 있다. 예를 들어 성공확률의 사전분포가 \(\mathrm{Beta}(\alpha,\beta)\)이고 독립 베르누이 시행에서 성공 \(k\)회, 실패 \(n-k\)회를 관측하면 사후분포는 \(\mathrm{Beta}(\alpha+k,\beta+n-k)\)이다.</p>
+<h2>물류 예제 · 직행로와 우회로의 기대 배송 시간과 분산</h2>
+<p>직행은 확률 0.8로 4분, 확률 0.2로 14분 걸린다고 하자. 우회는 항상 6분이다. 직행의 기대 시간은 \(0.8\times4+0.2\times14=6\)분으로 우회와 같다. 직행의 분산은 \(0.8(4-6)^2+0.2(14-6)^2=16\)분²이고 우회의 분산은 0이다.</p>
+<p>도착 기한이 10분이라면 직행은 다섯 번 중 평균 한 번 늦고 우회는 매번 기한 안에 도착한다. 평균 배송 시간을 평가할 때 동점이던 두 경로도 기한 준수 확률로 평가하면 순위가 달라진다.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/study/6-uncertainty/6-1-probability-and-conditional-probability.html' | relative_url }}">6-1. 확률과 조건부 확률</a></span>
+  <span><a href="{{ '/study/6-uncertainty/6-3-bayesian-inference.html' | relative_url }}">6-3. 베이지안 추론</a> →</span>
+</div>

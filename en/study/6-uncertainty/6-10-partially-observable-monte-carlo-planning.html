@@ -1,0 +1,38 @@
+---
+layout: default
+title: "6-10. Partially Observable Monte Carlo Planning (POMCP)"
+redirect_from:
+  - /en/study/6-uncertainty/6-6-pomcp.html
+  - /en/study/6-uncertainty/6-10-pomcp.html
+references:
+  - key: pomcp
+    text: "F. Fang. Partially Observable Markov Decision Processes (POMDPs). 08-537/737, Carnegie Mellon University (2018). PDF pp. 20–23."
+    url: "https://www.andrew.cmu.edu/user/feif/08737S18/M4-3.pdf#page=20"
+  - key: silver
+    text: "D. Silver, J. Veness. Monte-Carlo Planning in Large POMDPs. NeurIPS 23 (2010), §3."
+    url: "https://proceedings.neurips.cc/paper/2010/file/edfbe1afcf9246bb0d40eb4d8027d90f-Paper.pdf"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/' | relative_url }}">Study</a> › <a href="{{ '/en/study/6-uncertainty/' | relative_url }}">6. Uncertainty</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">Last updated: 2026-12-09</p>
+
+<h2>A history tree shared across hidden states</h2>
+<p>Two robots with the same alert history may be in different underlying states. A search that chooses different actions based on a distinction unavailable at decision time evaluates a policy the robot cannot execute. PO-UCT indexes its decision nodes by action–observation histories \(h\). After action \(a\) and simulated observation \(z\), the search descends to the child history \(haz\). {% include study-cite.html key="pomcp" %}</p>
+<h2>The generative model and root sampling</h2>
+<p>POMCP combines history-tree search with a particle representation of belief. Given a state and action, the generative model \(G(s,a)\) samples a successor, observation and reward \((s',z,r)\). At the start of each simulation, draw a hidden state from the current root belief \(b(h)\). Then propagate that state with the simulator and traverse the tree according to the observations it emits. This avoids computing a full Bayesian update at every internal node of every simulation. {% include study-cite.html key="silver" %}</p>
+<h2>Simulation and value updates</h2>
+<p>The tree policy computes a UCT score from \(N(h)\), \(N(h,a)\) and \(Q(h,a)\). Simulations reaching the same history share those statistics even when their hidden states differ. At a new history, use a rollout to estimate the remaining return. On the way back, update each visited history–action pair's count and mean return. The simulator uses its hidden state to generate transitions. The policy used here chooses actions using the history available to the robot.</p>
+<h2>Real observations, particle updates and subtree reuse</h2>
+<p>After executing \(a\) and receiving \(z\), make \(haz\) the new root. Successor states from simulations that visited this branch approximate the new belief. For discrete observations, particles can be replenished by sampling old root particles, simulating the real action and retaining successors whose generated observation matches the real one. Rare observations yield fewer matching particles and may require more simulations. Reuse the branch's counts and values if the subtree exists. Otherwise start a fresh search from the updated belief.</p>
+<h2>Logistics example · Updating aisle particles and replanning the route</h2>
+<p>Use the check action from Lesson 6-7. Of 100 root particles, 20 represent congestion and 80 a clear aisle. Suppose one check is simulated per particle, with the aisle condition fixed during the check. In one possible sample, 16 congested particles and 8 clear particles emit an alert.</p>
+<p>If the real reading is an alert, the 24 particles in the check–alert branch form the new root sample. Their congestion fraction is \(16/24=2/3\). The estimated direct-route time is \(4+10(2/3)\approx10.67\) minutes, while the detour takes 6. With the check time already spent, the robot compares the remaining travel times and takes the detour. A different sample can give different counts and estimates.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-uncertainty/6-9-monte-carlo-tree-search.html' | relative_url }}">6-9. Monte Carlo Tree Search (MCTS)</a></span>
+  <span><a lang="ko" href="{{ '/en/study/7-blog/' | relative_url }}">7. 잡동사니</a> →</span>
+</div>

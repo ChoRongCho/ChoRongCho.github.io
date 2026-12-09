@@ -38,8 +38,8 @@ AI Planning과 Robotics를 공부하며 정리한 개인 홈페이지입니다. 
 
 | 페이지 | 상태 | 보완할 내용 |
 | --- | --- | --- |
-| [`2-0. Planning Overview`](study/2-classical-ai/2-0-overview.html) | 초안 작성 | 오탈자 교정, 고전적 계획의 가정과 PlanEx/PlanOpt 설명 보강 |
-| [`2-1. Problem Formalisms`](study/2-classical-ai/2-1-problem-formulation.html) | 작성 중 | FDR complete assignment 예시와 상태 전이 정의 완성, 기호 통일 |
+| [`2-0. Planning Overview`](study/2-classical-ai/2-0-classical-planning-overview.html) | 초안 작성 | 오탈자 교정, 고전적 계획의 가정과 PlanEx/PlanOpt 설명 보강 |
+| [`2-1. Problem Formalisms`](study/2-classical-ai/2-1-planning-formalisms.html) | 작성 중 | FDR complete assignment 예시와 상태 전이 정의 완성, 기호 통일 |
 | [`2-2. PDDL`](study/2-classical-ai/2-2-pddl.html) | 초안 작성 | PDDL 버전별 기능 검증, requirements와 실행 가능한 예제 추가 |
 | [`2-7. Causal Graph`](study/2-classical-ai/2-7-causal-graph.html) | 작성 중 | 수학적 edge 정의, arc 유형, 구체적인 FDR 예시와 그래프 추가 |
 | [`2-8. Domain Transition Graph`](study/2-classical-ai/2-8-domain-transition-graph.html) | 골격 작성 | 정식 정의, transition label, 예시 그래프, 활용 방법 추가 |
@@ -114,13 +114,13 @@ references:
 <p class="meta">마지막 업데이트: YYYY-MM-DD</p>
 ```
 
-- URL과 파일명은 기존 번호 체계(`2-0`, `2-1`, ...)를 따릅니다.
+- 강의 파일명은 `장-절-영문-주제.html` 형식으로 씁니다. 예를 들어 6-3은 `6-3-bayesian-inference.html`입니다. 파일명을 바꿀 때는 원래 주소를 해당 페이지의 `redirect_from`에 추가합니다.
 - 수식은 MathJax의 `\(...\)` 또는 `\[...\]` 문법을 사용합니다.
 - 새 페이지를 만들면 두 언어의 해당 장 목차와 전체 Study 목차, `_data/navigation.yml`을 함께 갱신합니다.
 - 본문 끝에는 이전/다음 페이지 링크를 추가합니다.
 - 정의, 예시, 해석, 참고 자료의 순서로 작성해 개념과 활용을 함께 설명합니다.
 - Study의 모든 페이지에서 참고문헌을 처음 인용하는 순서대로 `references`에 적습니다. 인용할 문장이나 소목차 항목 끝에 `{% include study-cite.html key="ghallab" %}`처럼 해당 문헌의 키를 넣습니다. 본문 번호와 페이지 하단의 참고문헌 번호는 [1]부터 함께 매겨집니다.
-- 같은 문헌을 다시 인용할 때는 같은 키를 사용합니다. 한 문헌에서 여러 절을 인용하면 `sections`에 절별 제목과 링크를 적습니다. 실제 예시는 [수치 계획 개요](study/3-numeric-planning/3-0-overview.html)에 있습니다. 자료를 정하기 전에는 `references`를 생략하면 하단에 미등록 상태가 표시됩니다.
+- 같은 문헌을 다시 인용할 때는 같은 키를 사용합니다. 한 문헌에서 여러 절을 인용하면 `sections`에 절별 제목과 링크를 적습니다. 실제 예시는 [수치 계획 개요](study/3-numeric-planning/3-0-numeric-planning-overview.html)에 있습니다. 자료를 정하기 전에는 `references`를 생략하면 하단에 미등록 상태가 표시됩니다.
 
 ## 잡동사니에 글 쓰기
 

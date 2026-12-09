@@ -28,7 +28,7 @@ study:
 - url: /study/1-introduction-to-ai/
   en: 1. Introduction to AI
   lessons:
-  - url: /study/1-introduction-to-ai/1-0-agent.html
+  - url: /study/1-introduction-to-ai/1-0-agent-overview.html
     en: 1-0. Agent Overview
   - url: /study/1-introduction-to-ai/1-1-propositional-logic.html
     en: 1-1. Propositional Logic
@@ -39,9 +39,9 @@ study:
 - url: /study/2-classical-ai/
   en: 2. Classical AI Planning
   lessons:
-  - url: /study/2-classical-ai/2-0-overview.html
+  - url: /study/2-classical-ai/2-0-classical-planning-overview.html
     en: 2-0. Planning Overview
-  - url: /study/2-classical-ai/2-1-problem-formulation.html
+  - url: /study/2-classical-ai/2-1-planning-formalisms.html
     en: 2-1. Problem Formalisms
   - url: /study/2-classical-ai/2-2-pddl.html
     en: 2-2. PDDL
@@ -49,7 +49,7 @@ study:
     en: 2-3. State Space
   - url: /study/2-classical-ai/2-4-plan-space.html
     en: 2-4. Plan Space
-  - url: /study/2-classical-ai/2-5-relaxation.html
+  - url: /study/2-classical-ai/2-5-delete-relaxation.html
     en: 2-5. Relaxation
   - url: /study/2-classical-ai/2-6-planning-graph.html
     en: 2-6. Planning Graph
@@ -59,7 +59,7 @@ study:
     en: 2-8. Domain Transition Graph
   - url: /study/2-classical-ai/2-9-landmarks.html
     en: 2-9. Landmarks
-  - url: /study/2-classical-ai/2-10-complexity.html
+  - url: /study/2-classical-ai/2-10-planning-complexity.html
     en: 2-10. Complexity
   - url: /study/2-classical-ai/2-11-abstraction-heuristics.html
     en: 2-11. Abstraction Heuristics
@@ -68,13 +68,13 @@ study:
 - url: /study/3-numeric-planning/
   en: 3. Numeric Planning
   lessons:
-  - url: /study/3-numeric-planning/3-0-overview.html
+  - url: /study/3-numeric-planning/3-0-numeric-planning-overview.html
     en: 3-0. Numeric Planning Overview
   - url: /study/3-numeric-planning/3-1-pddl-numeric-models.html
     en: 3-1. Numeric Models in PDDL 2.1
-  - url: /study/3-numeric-planning/3-2-metrics-and-fragments.html
+  - url: /study/3-numeric-planning/3-2-plan-metrics-and-language-fragments.html
     en: 3-2. Plan Metrics and Language Fragments
-  - url: /study/3-numeric-planning/3-3-numeric-heuristic-search.html
+  - url: /study/3-numeric-planning/3-3-forward-heuristic-search.html
     en: 3-3. Forward Heuristic Search
   - url: /study/3-numeric-planning/3-4-interval-relaxation.html
     en: 3-4. Interval Relaxation
@@ -83,11 +83,11 @@ study:
 - url: /study/4-temporal-planning/
   en: 4. Temporal Planning
   lessons:
-  - url: /study/4-temporal-planning/4-0-overview.html
+  - url: /study/4-temporal-planning/4-0-temporal-planning-overview.html
     en: 4-0. Temporal Planning Overview
-  - url: /study/4-temporal-planning/4-1-durative-actions.html
+  - url: /study/4-temporal-planning/4-1-durative-actions-and-concurrency.html
     en: 4-1. Durative Actions and Concurrency
-  - url: /study/4-temporal-planning/4-2-temporal-networks.html
+  - url: /study/4-temporal-planning/4-2-temporal-constraint-networks.html
     en: 4-2. Temporal Constraint Networks
   - url: /study/4-temporal-planning/4-3-state-based-temporal-planning.html
     en: 4-3. State-Based Temporal Planning
@@ -100,38 +100,38 @@ study:
 - url: /study/5-planner/
   en: 5. Domain Independent Planner
   lessons:
-  - url: /study/5-planner/5-0-overview.html
+  - url: /study/5-planner/5-0-planner-overview.html
     en: 5-0. Planner Overview
   - url: /study/5-planner/5-1-ff-planner.html
     en: 5-1. FF Planner
-  - url: /study/5-planner/5-2-fd-planner.html
+  - url: /study/5-planner/5-2-fast-downward-planner.html
     en: 5-2. Fast Downward
   - url: /study/5-planner/5-3-optic-planner.html
     en: 5-3. OPTIC Planner
 - url: /study/6-uncertainty/
   en: 6. Uncertainty
   lessons:
-  - url: /study/6-uncertainty/6-0-overview.html
+  - url: /study/6-uncertainty/6-0-uncertainty-overview.html
     en: 6-0. Uncertainty Overview
-  - url: /study/6-uncertainty/6-1-paper.html
+  - url: /study/6-uncertainty/6-1-probability-and-conditional-probability.html
     en: 6-1. Probability and Conditional Probability
-  - url: /study/6-uncertainty/6-2-paper.html
+  - url: /study/6-uncertainty/6-2-random-variables-distributions-and-expectation.html
     en: 6-2. Random Variables, Distributions and Expectation
   - url: /study/6-uncertainty/6-3-bayesian-inference.html
     en: 6-3. Bayesian Inference
-  - url: /study/6-uncertainty/6-4-markov-chains.html
+  - url: /study/6-uncertainty/6-4-markov-chains-and-state-transitions.html
     en: 6-4. Markov Chains and State Transitions
-  - url: /study/6-uncertainty/6-5-mdp.html
+  - url: /study/6-uncertainty/6-5-markov-decision-processes.html
     en: 6-5. Markov Decision Processes (MDP)
-  - url: /study/6-uncertainty/6-6-hmm-bayes-filter.html
+  - url: /study/6-uncertainty/6-6-hidden-markov-models-and-bayes-filtering.html
     en: 6-6. Hidden Markov Models and Bayes Filtering
-  - url: /study/6-uncertainty/6-7-pomdp.html
+  - url: /study/6-uncertainty/6-7-partially-observable-markov-decision-processes.html
     en: 6-7. Partially Observable Markov Decision Processes (POMDP)
-  - url: /study/6-uncertainty/6-8-monte-carlo-rollouts.html
+  - url: /study/6-uncertainty/6-8-monte-carlo-estimation-and-rollouts.html
     en: 6-8. Monte Carlo Estimation and Rollouts
-  - url: /study/6-uncertainty/6-9-mcts.html
+  - url: /study/6-uncertainty/6-9-monte-carlo-tree-search.html
     en: 6-9. Monte Carlo Tree Search (MCTS)
-  - url: /study/6-uncertainty/6-10-pomcp.html
+  - url: /study/6-uncertainty/6-10-partially-observable-monte-carlo-planning.html
     en: 6-10. Partially Observable Monte Carlo Planning (POMCP)
 - url: /study/7-blog/
   label_lang: ko

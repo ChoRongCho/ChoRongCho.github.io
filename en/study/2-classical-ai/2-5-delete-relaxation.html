@@ -1,0 +1,59 @@
+---
+layout: default
+title: "2-5. Relaxation"
+redirect_from: /en/study/2-classical-ai/2-5-relaxation.html
+references:
+  - key: hsp
+    text: "Bonet·Geffner, Planning as Heuristic Search"
+    url: "https://doi.org/10.1016/S0004-3702(01)00108-4"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-5. Relaxation
+</div>
+
+<h1>2-5. Relaxation</h1>
+<p class="meta">Last updated: 2026-12-04</p>
+
+<h2>What changes when delete effects are ignored?</h2>
+<p>
+  A <strong>relaxation</strong> removes constraints to obtain an easier problem. In STRIPS with positive preconditions and goals, <strong>delete relaxation</strong> preserves action preconditions, add effects and costs but removes delete effects. Applying \(a\) in state \(s\) yields \(s\cup\operatorname{add}(a)\). A fact that becomes true therefore remains true.
+</p>
+<p>
+  Every original plan is also a relaxed plan. With nonnegative costs, the optimal relaxed cost \(h^+(s)\) and true optimal cost \(h^*(s)\) satisfy \(h^+(s)\le h^*(s)\). Computing \(h^+\) still requires finding the cheapest combination of actions that jointly achieves the goals. Search often uses cheaper estimates.
+</p>
+
+<h2>Two ways to propagate fact costs</h2>
+<p>
+  Initialize facts in the current state to cost zero and the rest to \(\infty\). For each action, combine the costs of its preconditions and add its own cost. This gives a candidate cost for each add effect. Lower estimates whenever a cheaper candidate is found and repeat until no value changes. An empty set of preconditions costs zero.
+</p>
+<table>
+  <thead><tr><th scope="col">Heuristic</th><th scope="col">Combining preconditions and goal facts</th><th scope="col">Property of the estimate</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">\(h_{\max}\)</th><td>Take the maximum individual fact cost.</td><td>A lower bound, since achieving all facts requires achieving the most expensive one.</td></tr>
+    <tr><th scope="row">\(h_{\mathrm{add}}\)</th><td>Add the individual fact costs.</td><td>Shared actions may be counted more than once, so the estimate can exceed the optimum.</td></tr>
+  </tbody>
+</table>
+<p>
+  Suppose the only action costs one and achieves two initially false goals together. The optimal cost is one. Each fact costs one, so \(h_{\max}=1\) and \(h_{\mathrm{add}}=2\). The difference comes from how the two heuristics count an action shared by several facts. {% include study-cite.html key="hsp" %}
+</p>
+
+<h2>Logistics example · Unloading without the return trip</h2>
+<p>
+  Trucks \(A,B\) start at \(R\) and the package is at \(L\). The goal is to unload it at \(R\). In <a href="{{ '/en/study/2-classical-ai/2-3-state-space.html' | relative_url }}">the original problem from Lesson 2-3</a>, driving to \(L\), loading, driving to \(R\) and unloading require four unit-cost actions. Delete relaxation permits these three:
+</p>
+<ol>
+  <li>Drive \(A\) from \(R\) to \(L\). Adding \(at(A,L)\) leaves the initial fact \(at(A,R)\) true.</li>
+  <li>Load the package at \(L\) onto \(A\). Both \(at(A,L)\) and \(at(p,L)\) hold.</li>
+  <li>Unload at \(R\). Both \(in(p,A)\) and \(at(A,R)\) remain true without a return drive.</li>
+</ol>
+<p>
+  Only unloading achieves the goal. Unloading requires loading, and the first load requires a drive to \(L\). No shorter relaxed plan exists, so \(h^+(s_0)=3\). Allowing a truck to be at two locations removes one drive from the true optimum of four.
+</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/2-4-plan-space.html' | relative_url }}">2-4. Plan Space</a></span>
+  <span><a href="{{ '/en/study/2-classical-ai/2-6-planning-graph.html' | relative_url }}">2-6. Planning Graph</a> →</span>
+</div>

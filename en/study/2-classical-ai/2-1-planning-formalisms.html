@@ -1,0 +1,222 @@
+---
+layout: default
+title: "2-1. Problem Formalisms"
+redirect_from: /en/study/2-classical-ai/2-1-problem-formulation.html
+references:
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), §2.1."
+    url: "https://doi.org/10.1017/CBO9781139583923"
+---
+
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/2-classical-ai/index.html' | relative_url }}">2. Classical AI Planning</a> ›
+  2-1. Problem Formalisms
+</div>
+
+<h1>2-1. Problem Formalisms</h1>
+<p class="meta">Last updated: 2025-12-12</p>
+
+<h2>Transition System</h2>
+<h3>Definition</h3>
+<p>
+  In classical planning, a <em>transition system</em> is a directed graph representing the <em>state space</em>. Its components follow. {% include study-cite.html key="ghallab" %}</p>
+
+<p>
+  \[
+  \Theta = (S, L, T, c, I, S^G)
+  \]
+</p>
+
+<ul>
+  <li><strong>\(S\)</strong>: a finite set of states</li>
+  <li><strong>\(L\)</strong>: a finite set of transition labels</li>
+  <li><strong>\(T \subseteq S \times L \times S \) </strong>: a transition relation</li>
+  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: the cost function</li>
+  <li><strong>\(I \in S \)</strong>: the initial state</li>
+  <li><strong>\(S^G \subseteq S \)</strong>: the set of goal states</li>
+</ul>
+<h3>Terminology</h3>
+<p>
+  The number of states is the size of \(\Theta\). If every state \(s\) and label \(l\) have at most one successor \(s^\prime\), then \(\Theta\) is deterministic. If \(c(l)=1\) for every label, the costs are unit costs.
+</p>
+<p>
+  If a sequence of transitions leads to \(s^\prime\) from \(s\), then \(s^\prime\) is <em>reachable</em> from \(s\). The sequence \(l_1, \dots, l_n\) is a <em>path</em> from \(s\) to \(s^\prime\) with total cost \(\sum_{i=1}^n c(l_i)\). A path from the initial state \(I\) to a member of \(S^G\) is a <strong>solution</strong>. A minimum-cost solution is an <strong>optimal solution</strong>. If no solution exists from \(s\), then \(s\) is a <em>dead end</em>. If a solution exists from \(I\), then \(\Theta\) is <strong>solvable</strong>.
+</p>
+
+
+<h2>STRIPS</h2>
+<p>
+  The transition system defines what the algorithm must solve. Describing an instance also requires rules for states and actions. STRIPS (Stanford Research Institute Problem Solver), introduced by Fikes and Nilsson in 1971, is a formalism for describing a planning problem \(\Pi\). <br>
+</p>
+<h3>Definition</h3>
+<p>
+STRIPS represents a planning problem \(\Pi\) as follows. <br>
+  \[
+    \Pi = (P, A, c, I, G)
+  \]
+</p>
+<ul>
+  <li><strong>\(P\)</strong>: a finite set of facts, also propositions</li>
+  <li><strong>\(A\)</strong>: a finite set of actions</li>
+  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: the cost function</li>
+  <li><strong>\(I \subseteq P \)</strong>: the initial state</li>
+  <li><strong>\(S^G \subseteq S \)</strong>: the goal</li>
+</ul>
+
+<p>
+  Every STRIPS action \(a \in A\) has the following components.
+</p>
+
+<ul>
+  <li>Preconditions \(a_{pre}\): facts required to execute the action</li>
+  <li>Add list \(a_{add}\): facts made true by the action</li>
+  <li>Delete list \(a_{del}\): facts made false by the action</li>
+</ul>
+<p>The lists must satisfy \(a_{add} \cap a_{del} = \emptyset\).</p>
+<p>
+  A STRIPS action specifies a state transition. If its <em>preconditions</em> hold, the successor contains the facts in the <em>add list</em> and excludes those in the <em>delete list</em>.
+</p>
+<h3>STRIPS state space</h3>
+<p>
+  The state space of the STRIPS task \(\Pi = (P, A, c, I, G)\) gives a transition system \(\Theta = (S, L, c, T, I, S^G)\) with the following components.
+</p>
+
+<ol>
+  <li>
+    Set of states \(S\):  <br>
+    \(S = 2^P\) contains all subsets of the propositions \(P\). For example, consider the following propositions describing two babies: \[
+    p_1 = is\_Female(Baby1), \quad p_2 = is\_Female(Baby2)
+    \]. The possible states \(S\) are \[
+    S = \{\emptyset, \{p_1\}, \{p_2\}, \{p_1, p_2\}\}
+    \]. Here \(\emptyset\) means neither proposition for female holds, corresponding to \(p_1 = false, p_2 = false\). A STRIPS state lists only true propositions. Unlisted ones are false.<br>
+  </li>
+
+  <li>
+    Set of actions \(L\):  <br>
+    \(L = A\) is the set of actions defined by the STRIPS task.<br>
+  </li>
+
+  <li>
+    Cost function \(c\):  <br>
+    This assigns a cost to each action, often a unit cost.<br>
+  </li>
+
+  <li>
+    Transition function \(T\):  <br>
+    \(T : S \times A \to S\). Action \(a \in A\) is applicable when its preconditions hold. Its successor adds \(a_{add}\) and removes \(a_{del}\).<br>
+  </li>
+
+  <li>
+    Initial state \(I\):  <br>
+    The starting state is a subset of \(P\).<br>
+  </li>
+
+  <li>
+    Set of goal states \(S^G\):  <br>
+    All states that satisfy the goal \(G\).<br>
+  </li>
+</ol>
+
+<h2>FDR</h2>
+STRIPS represents states by Boolean propositions. For example, a truck's location has a separate proposition for each place: \[
+at(truck, Seoul)=True, at(truck, Busan)=False, ..., at(truck, Sogang)=False
+\]. The number of possible states grows rapidly with the number of trucks and destinations. SAS+ was proposed in 1995 as an alternative representation. Finite-domain representation (FDR) describes states using variables and their domains.
+
+<h3>Definition</h3>
+<p>
+FDR represents the planning task \(\Pi\) as follows. <br>
+  \[
+    \Pi = (V, A, c, I, G)
+  \]
+</p>
+<ul>
+  <li><strong>\(V\)</strong>: a finite set of variables</li>
+  <li><strong>\(A\)</strong>: a finite set of actions</li>
+  <li><strong>\(c: L \to \mathbb{R}^+_0\)</strong>: the cost function</li>
+  <li><strong>\(I \subseteq P \)</strong>: the initial state</li>
+  <li><strong>\(G \subseteq S \)</strong>: the goal</li>
+</ul>
+<p>
+Each variable \(v \in V\) has a domain \(D_v\). In PDDL, a domain describes the common rules of a problem family. In FDR, the domain of a variable is the set of values it can take.<br>
+<br>
+Variable \(v\) takes one value from its domain: \[
+v = d \in D_v
+\].
+<br>
+A variable–value pair \((v,d), v=d\) is a fact. A collection of facts is a fact set.
+</p>
+
+<p>
+  Every FDR action \(a \in A\) has the following components.
+</p>
+
+<ul>
+  <li>Preconditions \(a_{pre}\): facts required to execute the action</li>
+  <li>Effect \(a_{add}\): the facts assigned by the action</li>
+</ul>
+<p>
+  Consider the truck locations in FDR: \[
+  at(truck, Seoul)=True, at(truck, Busan)=False, ..., at(truck, Sogang)=False
+  \]. A location previously expressed with Boolean propositions is now the value of a single variable: \[
+  at\_truck=Seoul, at\_truck=Busan, at\_truck=Sogang
+  \]. The domain of at_truck is \(D_v = \{Seoul, Busan, Sogang\}\). This representation excludes impossible combinations and can simplify the causal graph.
+
+</p>
+
+
+<h3>FDR state space</h3>
+<p>
+The state space \(\Theta = (S, L, c, T, I, S^G)\) of an FDR task is defined as follows.
+</p>
+
+<ol>
+  <li>
+    Set of states \(S\):  <br>
+    \(S\) consists of complete assignments to the variables \(V\). For example, define variables and domains describing two babies: \[
+    Gender(Baby1) = \{Male, Female\}
+    Gender(Baby2) = \{Male, Female, None\}
+    \]. A complete assignment gives exactly one value to every variable: \[
+
+    \]. The assignment \(\emptyset\) corresponds to \(p_1 = false, p_2 = false\). By comparison, STRIPS lists true propositions and treats unlisted ones as false. <br>
+  </li>
+
+  <li>
+    Set of actions \(L\):  <br>
+    \(L = A\) is the set of actions defined by the STRIPS task.<br>
+  </li>
+
+  <li>
+    Cost function \(c\):  <br>
+    This assigns a cost to each action, often a unit cost.<br>
+  </li>
+
+  <li>
+    Transition function \(T\):  <br>
+    \(T : S \times A \to S\). Action \(a \in A\) is applicable when its preconditions hold. Its successor adds \(a_{add}\) and removes \(a_{del}\).<br>
+  </li>
+
+  <li>
+    Initial state \(I\):  <br>
+    The starting state is a subset of \(P\).<br>
+  </li>
+
+  <li>
+    Set of goal states \(S^G\):  <br>
+    All states that satisfy the goal \(G\).<br>
+  </li>
+</ol>
+
+
+
+
+
+
+
+
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/2-classical-ai/2-0-classical-planning-overview.html' | relative_url }}">2-0. Planning Overview</a></span>
+  <span><a href="{{ '/en/study/2-classical-ai/2-2-pddl.html' | relative_url }}">2-2. PDDL</a> →</span>
+</div>

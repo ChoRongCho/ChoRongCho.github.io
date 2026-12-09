@@ -1,0 +1,43 @@
+---
+layout: default
+title: "6-5. Markov Decision Processes (MDP)"
+redirect_from:
+  - /en/study/6-uncertainty/6-3-mdp.html
+  - /en/study/7-uncertainty/7-3-paper.html
+  - /en/study/6-uncertainty/6-3-paper.html
+  - /en/study/6-uncertainty/6-5-mdp.html
+references:
+  - key: mdp
+    text: "N. Sharma. CS 188, Note 17: Markov Decision Processes. UC Berkeley (Spring 2024). PDF pp. 1–6."
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note17.pdf#page=1"
+  - key: dp
+    text: "N. Sharma. CS 188, Note 18: Value Iteration and Policy Iteration. UC Berkeley (Spring 2024). PDF pp. 1–6."
+    url: "https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note18.pdf#page=1"
+---
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/' | relative_url }}">Study</a> › <a href="{{ '/en/study/6-uncertainty/' | relative_url }}">6. Uncertainty</a> › {{ page.title }}
+</div>
+
+<h1>{{ page.title }}</h1>
+<p class="meta">Last updated: 2026-12-09</p>
+
+<h2>State transitions with actions</h2>
+<p>A Markov decision process (MDP) specifies states \(s\), available actions \(a\), transition probabilities \(T(s'\mid s,a)\), rewards and a discount factor \(\gamma\). The agent observes the current state when choosing an action. The current state and action determine the distribution of the next state and reward. Here \(R(s,a,s')\) denotes the expected reward on that transition. {% include study-cite.html key="mdp" %}</p>
+<h2>Policies and returns</h2>
+<p>A policy \(\pi(a\mid s)\) gives the probability of selecting each action in a state. The discounted return from time \(t\) is \(G_t=\sum_{k\ge0}\gamma^k r_{t+k+1}\). For a finite task, the sum ends at termination. For a continuing task, bounded rewards and \(0\le\gamma&lt;1\) ensure convergence.</p>
+<p>The state value \(V^\pi(s)\) is the expected return from following the policy from \(s\). The action value \(Q^\pi(s,a)\) fixes the first action to \(a\) and follows the policy thereafter. Consequently \(V^\pi(s)=\sum_a\pi(a\mid s)Q^\pi(s,a)\).</p>
+<h2>Bellman equations and value iteration</h2>
+<p>Separating the immediate reward from the value of the next state gives the Bellman optimality equations.</p>
+<p>\[Q^*(s,a)=\sum_{s'}T(s'\mid s,a)\bigl[R(s,a,s')+\gamma V^*(s')\bigr],\qquad V^*(s)=\max_a Q^*(s,a).\]</p>
+<p>Value iteration substitutes the current estimate \(V_k\) on the right to compute \(V_{k+1}\) for every state. With finite states and actions, bounded rewards and \(\gamma&lt;1\), the estimates converge to \(V^*\). Choosing an action that maximizes the sum using the resulting values extracts a greedy policy. {% include study-cite.html key="dp" %}</p>
+<h2>Policy iteration</h2>
+<p>Policy iteration alternates evaluation and improvement. Evaluation averages over actions under the current policy to obtain \(V^\pi\). Improvement compares \(Q^\pi(s,a)\) across actions in each state and chooses a better action where one exists. In a finite discounted MDP with exact evaluation and ties resolved by retaining the current action, a policy that no longer changes is optimal.</p>
+<h2>Logistics example · Routing with observable congestion</h2>
+<p>At departure the robot sees the aisle condition exactly. The direct route takes 4 minutes in a clear aisle and 14 in a congested one. The detour always takes 6. One delivery ends the episode, and reward is negative travel time. The terminal value is zero. In a clear aisle the direct and detour action values are \(-4\) and \(-6\), respectively. In congestion they are \(-14\) and \(-6\).</p>
+<p>Start with a policy that always takes the detour. Both state values are \(-6\). Policy improvement switches only the clear state's action to the direct route. If departures encounter congestion with probability 0.2 as in Lesson 6-2, the expected time is \(0.8\times4+0.2\times6=4.4\) minutes. The calculation accounts for the ability to act differently after seeing the state.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-uncertainty/6-4-markov-chains-and-state-transitions.html' | relative_url }}">6-4. Markov Chains and State Transitions</a></span>
+  <span><a href="{{ '/en/study/6-uncertainty/6-6-hidden-markov-models-and-bayes-filtering.html' | relative_url }}">6-6. Hidden Markov Models and Bayes Filtering</a> →</span>
+</div>

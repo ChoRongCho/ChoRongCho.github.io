@@ -1,0 +1,89 @@
+---
+layout: default
+redirect_from:
+  - /en/study/7-uncertainty/7-0-overview.html
+  - /en/study/6-uncertainty/6-0-overview.html
+title: "6-0. Uncertainty Overview"
+references:
+  - key: ghallab
+    text: "M. Ghallab, D. Nau, P. Traverso. Automated Planning and Acting (2016), Chapters 5–6."
+    url: "https://doi.org/10.1017/CBO9781139583923"
+---
+
+
+<div class="breadcrumb">
+  <a href="{{ '/en/study/index.html' | relative_url }}">Study</a> ›
+  <a href="{{ '/en/study/6-uncertainty/index.html' | relative_url }}">6. Uncertainty</a> ›
+  6-0. Uncertainty Overview
+</div>
+
+<h1>6-0. Uncertainty Overview</h1>
+<p class="meta">Last updated: 2026-12-09</p>
+<p>
+  Uncertainty arises when an agent lacks complete knowledge of the world or cannot predict an action's outcome with certainty. The current state may be unknown, or the same action may have different results. Robotics, autonomous driving, dialogue systems and many planning tasks face such uncertainty.
+</p>
+
+<h2>What is uncertainty?</h2>
+<p>
+  In a deterministic, fully observable problem, the current state is known and the result of an action is predictable, as with a legal move in chess. Real sensors are noisy, environments change, observations are partial and actions can have stochastic outcomes. The agent must often consider several states consistent with its observations. {% include study-cite.html key="ghallab" %}</p>
+
+<p>
+  Uncertainty involves quantifying possible states and confidence in each. AI models it using probability, belief, likelihood and posterior distributions. Repeated observations and actions allow an agent to reduce or manage uncertainty as it makes decisions.
+</p>
+
+<h2>Why does uncertainty matter?</h2>
+<p>
+  Ignoring uncertainty makes a robot brittle. A harvesting robot's camera may mislocate a tomato, a leaf may obscure it, or the robot may be unsure whether a grasp succeeded. Assuming certain information can lead to a poor plan or prevent recovery from failure.
+</p>
+
+<p>
+  Modeling uncertainty helps an agent judge how reliable its information is and whether to act now or gather an additional observation. This matters for robust planning, decision making and execution monitoring.
+</p>
+
+<h2>Types of uncertainty</h2>
+<p>
+  <strong>State uncertainty</strong> concerns the actual state of the world, such as whether an object is on a table or a tomato is ripe.
+</p>
+
+<p>
+  <strong>Observation uncertainty</strong> arises from noisy sensing. A camera can report a tomato that is absent or miss one that is present.
+</p>
+
+<p>
+  <strong>Action uncertainty</strong>, also called <strong>outcome uncertainty</strong>, concerns the effects of actions. A grasp may fail, and slipping or avoiding a collision may alter the outcome of a move.
+</p>
+
+<p>
+  <strong>Model uncertainty</strong> concerns the dynamics, sensor model or probability distribution itself. The model used by a robot or learning system may not adequately describe the world.
+</p>
+
+<h2>Representing uncertainty</h2>
+<p>
+  Probability gives numerical values to the likelihood of events or states, allowing agents to reason with incomplete information. A random variable represents an uncertain quantity, and a probability distribution describes the probabilities of its possible values.
+</p>
+
+<p>
+  New observations revise prior beliefs. Bayes' rule describes how an observation updates a prior to a posterior. Uncertainty is an information state that changes through observation and interaction.
+</p>
+
+<p>
+  Planning and decision making often use a belief state: a probability distribution over possible states. An agent might assign probabilities 0.5, 0.3 and 0.2 to three states rather than committing to one.
+</p>
+
+<h2>Connecting uncertainty to decisions</h2>
+<p>
+  Maximizing immediate reward may be insufficient. An observation can have little immediate payoff yet reduce uncertainty and improve future action choices. Information itself can therefore have value.
+</p>
+
+<p>
+  Markov decision processes (MDPs) model stochastic transitions with full observability. Partially observable MDPs (POMDPs) also model incomplete state observations and integrate belief updates with action selection.
+</p>
+
+<h3>Logistics example · Distinguishing a blocked aisle from a faulty sensor alert</h3>
+<p>A delivery robot can take a direct aisle or a detour. Pallets in the direct aisle slow it down. Its sensor reports only an alert or no alert. The level of congestion is the <strong>state</strong>, the alert is an <strong>observation</strong>, and the travel time after choosing the aisle is an <strong>action outcome</strong>.</p>
+<p>Glare can trigger the sensor even when the aisle is clear. A single alert is therefore consistent with both congestion and a false alarm. The robot can combine the usual frequency of congestion with the sensor's detection rates to revise the probability that the aisle is congested. The time lost on a blocked route and the time needed for a second reading then determine whether checking again is worthwhile.</p>
+
+<div class="prevnext">
+  <span>← <a href="{{ '/en/study/6-uncertainty/' | relative_url }}">6. Uncertainty</a></span>
+  <span><a href="{{ '/en/study/6-uncertainty/6-1-probability-and-conditional-probability.html' | relative_url }}">6-1. Probability and Conditional Probability</a> →</span>
+</div>

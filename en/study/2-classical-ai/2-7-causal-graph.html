@@ -19,7 +19,7 @@ references:
 
 <h2>Overview</h2>
 <p>
-  A causal graph is a directed graph of dependencies between variables. In <a href="{{ '/en/study/2-classical-ai/2-1-problem-formulation.html' | relative_url }}">the FDR task in Lesson 2-1</a>, each fact is a variable–value pair. The graph reveals which variables can influence changes to others. {% include study-cite.html key="downward" %}</p>
+  A causal graph is a directed graph of dependencies between variables. In <a href="{{ '/en/study/2-classical-ai/2-1-planning-formalisms.html' | relative_url }}">the FDR task in Lesson 2-1</a>, each fact is a variable–value pair. The graph reveals which variables can influence changes to others. {% include study-cite.html key="downward" %}</p>
 
 <h2>Definition</h2>
 Compare the variables in each action's preconditions and effects. If \(var1\) occurs in a precondition and a different variable \(var2\) occurs in an effect, draw the edge \(var1 \rightarrow var2\). Changing \(var2\) through this action requires \(var1\) to satisfy the precondition. Joint effects also induce dependencies: an action changing \(var1\) may change \(var2\). In that case \(var1\) and \(var2\) depend on this joint effect, so draw edges in both directions between \(var1\) and \(var2\). The task has the following components.
