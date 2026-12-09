@@ -75,7 +75,7 @@
           {% elsif item.url != '/' and page_path contains item.url %}
             {% assign active = true %}
           {% endif %}
-          <a href="{{ prefix | append: item.url | relative_url }}" class="{% if forloop.first %}brand {% endif %}{% if active %}active{% endif %}"{% if page_path == item.url %} aria-current="page"{% endif %}>{{ item[language] }}</a>
+          <a lang="en" href="{{ prefix | append: item.url | relative_url }}" class="{% if forloop.first %}brand {% endif %}{% if active %}active{% endif %}"{% if page_path == item.url %} aria-current="page"{% endif %}>{{ item.en }}</a>
         {% endfor %}
       </nav>
       <nav class="language-switch" aria-label="{{ ui.language }}">

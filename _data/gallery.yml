@@ -61,8 +61,9 @@
   en:
     caption: Harvesting Robot
     alt: A mobile robot and robotic arm facing a tomato harvesting setup
-- video: 2029-web.mp4
-  poster: 2029-poster.jpg
+- video: /assets/images/gallery/2029-web.mp4
+  type: video/mp4
+  poster: /assets/images/gallery/2029-poster.jpg
   ko:
     caption: 한강
   en:
@@ -146,3 +147,10 @@
   en:
     caption: Morning Sky
     alt: A thin white contrail crosses the pale morning sky above silhouetted trees
+- video: /assets/videos/dual_mani-2x.webm
+  type: video/webm
+  poster: /assets/videos/dual_mani-poster.jpg
+  ko:
+    caption: Isaac Sim에서 두 로봇 팔로 물체 조작하기 (2배속)
+  en:
+    caption: Dual-arm manipulation in Isaac Sim (2× speed)

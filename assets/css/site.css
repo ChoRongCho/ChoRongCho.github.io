@@ -329,6 +329,8 @@ ol[start="0"] > li::marker {
   height:220px !important;
   max-height:220px !important;
   aspect-ratio:auto;
+  object-fit:contain;
+  background:#111;
 }
 
 .gallery-item img{

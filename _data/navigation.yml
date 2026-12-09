@@ -1,22 +1,16 @@
 main:
 - url: /
   en: Home
-  ko: 홈
 - url: /about.html
   en: About
-  ko: 소개
 - url: /study/
   en: Study
-  ko: 학습 노트
 - url: /projects/
   en: Projects
-  ko: 프로젝트
 - url: /publication.html
   en: Publications
-  ko: 연구 실적
 - url: /gallery.html
   en: Gallery
-  ko: 갤러리
 projects:
 - url: /projects/00_Personal/
   en: Personal Research

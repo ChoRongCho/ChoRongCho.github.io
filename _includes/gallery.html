@@ -4,8 +4,8 @@
     <figure class="gallery-item{% if item.video %} gallery-video{% endif %}">
       {% if item.video %}
         <video controls playsinline preload="metadata"
-               poster="{{ '/assets/images/gallery/' | append: item.poster | relative_url }}" aria-label="{{ description.caption | escape }}">
-          <source src="{{ '/assets/images/gallery/' | append: item.video | relative_url }}" type="video/mp4">
+               poster="{{ item.poster | relative_url }}" aria-label="{{ description.caption | escape }}">
+          <source src="{{ item.video | relative_url }}" type="{{ item.type }}">
           {% if page.lang == 'en' %}Your browser does not support video playback.{% else %}브라우저에서 동영상 재생을 지원하지 않습니다.{% endif %}
         </video>
       {% else %}
