@@ -1,52 +1,84 @@
-- file: photo1.jpg
+# 최신 항목부터 나열한다. 촬영 날짜가 없는 항목은 등록 날짜를 기준으로 한다.
+- video: /assets/videos/dual_mani-2x.webm
+  id: dual-arm-manipulation
+  type: video/webm
+  poster: /assets/videos/dual_mani-poster.jpg
   ko:
-    caption: 아이스크림
-    alt: 아이스크림
+    caption: Isaac Sim에서 두 로봇 팔로 물체 조작하기 (2배속)
   en:
-    caption: Ice Cream
-    alt: Ice Cream
-- file: photo2.jpg
+    caption: Dual-arm manipulation in Isaac Sim (2× speed)
+- file: 20261204_072841.jpg
+  thumbnail: thumbnails/20261204_072841.webp
   ko:
-    caption: 강아지
-    alt: 강아지
+    caption: 아침 하늘 in Seoul
+    alt: 나무 실루엣 위 옅은 아침 하늘을 가로지르는 가느다란 흰 비행운
   en:
-    caption: Dog
-    alt: Dog
-- file: photo3.jpg
+    caption: Morning Sky in Seoul
+    alt: A thin white contrail crosses the pale morning sky above silhouetted trees
+- file: 20261109_184740.jpg
+  thumbnail: thumbnails/20261109_184740.webp
   ko:
-    caption: 음식
-    alt: 음식
+    caption: 부대찌개
+    alt: 두부와 소시지가 담긴 붉은 국물 냄비와 식탁 위 반찬
   en:
-    caption: Food
-    alt: Food
-- file: photo4.jpg
+    caption: Budae Jjigae
+    alt: A pot of red stew with tofu and sausage, surrounded by side dishes
+- file: 20261107_124553.jpg
+  thumbnail: thumbnails/20261107_124553.webp
   ko:
-    caption: 연구실
-    alt: 연구실
+    caption: 도심의 빌딩 in Seoul
+    alt: 나무 사이로 올려다본 고층 빌딩들과 푸른 하늘
   en:
-    caption: Lab
-    alt: Lab
-- file: photo5.jpg
+    caption: City Towers in Seoul
+    alt: High-rise buildings and blue sky seen through the trees
+- file: 20261107_124121.jpg
+  thumbnail: thumbnails/20261107_124121.webp
   ko:
-    caption: 로봇 실험
-    alt: 연구실에서 이동 로봇과 로봇 팔을 이용해 실험하는 모습
+    caption: 가을 산책길 in Seoul
+    alt: 맑은 하늘 아래 나무와 빌딩을 따라 이어지는 난간 옆 보행로
   en:
-    caption: Robot Experiment
-    alt: An experiment with a mobile robot and a robotic arm in the lab
-- file: 2360.jpg
+    caption: Autumn Walk in Seoul
+    alt: A walkway with a railing running past trees and buildings under a clear sky
+- file: 20261102_231454.jpg
+  thumbnail: thumbnails/20261102_231454.webp
   ko:
-    caption: 점심
-    alt: 테이블 위에 놓인 음식과 음료를 함께 나누는 모습
+    caption: 기사 모양 펜꽂이
+    alt: 책상 위에서 무릎을 꿇은 갑옷 기사 모형이 양손으로 펜을 받친 모습
   en:
-    caption: Lunch
-    alt: A table set with food and drinks to share
-- file: 2361.jpg
+    caption: Knight Pen Holder
+    alt: A kneeling knight figurine holding a pen in both hands on a desk
+- file: 20261025_174609.jpg
+  thumbnail: thumbnails/20261025_174609.webp
   ko:
-    caption: 스테이크
-    alt: 철판에 담긴 스테이크와 구운 채소 요리
+    caption: 노을 진 구름 in Sogang
+    alt: 건물과 나무 위로 주황빛 노을에 물든 구름이 펼쳐진 하늘
   en:
-    caption: Steak
-    alt: Steak and grilled vegetables on a hot plate
+    caption: Sunset Clouds in Sogang
+    alt: Clouds glowing orange at sunset above buildings and trees
+- file: 20260930_102857.jpg
+  thumbnail: thumbnails/20260930_102857.webp
+  ko:
+    caption: BRL 분리수거 환경
+    alt: 검은 카트 위 작은 상자에 각각 옆으로 놓인 노란 머스터드병과 흰 병
+  en:
+    caption: BRL Waste Sorting Environment
+    alt: A yellow mustard bottle and a white bottle lying in small boxes on a black cart
+- file: 20260905_172411.jpg
+  thumbnail: thumbnails/20260905_172411.webp
+  ko:
+    caption: 벚꽃 벽화
+    alt: 분홍색 꽃이 핀 나무 아래로 사람과 자전거가 보이는 벽화
+  en:
+    caption: Cherry Blossom Mural
+    alt: A mural showing people and bicycles beneath a tree in pink bloom
+- file: 20260903_133136.jpg
+  thumbnail: thumbnails/20260903_133136.webp
+  ko:
+    caption: BRL 토마토 환경
+    alt: 실내에 늘어진 토마토 줄기에 초록색 열매와 빨간 열매가 달린 모습
+  en:
+    caption: BRL Tomato Harvesting Environment
+    alt: Green and red tomatoes hanging from vines indoors
 - file: 1968.jpg
   ko:
     caption: 맑은 하늘 in Seoul
@@ -75,83 +107,52 @@
   en:
     caption: Sushi
     alt: A tall stack of empty plates at a conveyor-belt sushi restaurant
-- file: 20260903_133136.jpg
-  thumbnail: thumbnails/20260903_133136.webp
+- file: 2360.jpg
   ko:
-    caption: BRL 토마토 환경
-    alt: 실내에 늘어진 토마토 줄기에 초록색 열매와 빨간 열매가 달린 모습
+    caption: 점심
+    alt: 테이블 위에 놓인 음식과 음료를 함께 나누는 모습
   en:
-    caption: BRL Tomato Harvesting Environment
-    alt: Green and red tomatoes hanging from vines indoors
-- file: 20260905_172411.jpg
-  thumbnail: thumbnails/20260905_172411.webp
+    caption: Lunch
+    alt: A table set with food and drinks to share
+- file: 2361.jpg
   ko:
-    caption: 벚꽃 벽화
-    alt: 분홍색 꽃이 핀 나무 아래로 사람과 자전거가 보이는 벽화
+    caption: 스테이크
+    alt: 철판에 담긴 스테이크와 구운 채소 요리
   en:
-    caption: Cherry Blossom Mural
-    alt: A mural showing people and bicycles beneath a tree in pink bloom
-- file: 20260930_102857.jpg
-  thumbnail: thumbnails/20260930_102857.webp
+    caption: Steak
+    alt: Steak and grilled vegetables on a hot plate
+- file: photo5.jpg
   ko:
-    caption: BRL 분리수거 환경
-    alt: 검은 카트 위 작은 상자에 각각 옆으로 놓인 노란 머스터드병과 흰 병
+    caption: 로봇 실험
+    alt: 연구실에서 이동 로봇과 로봇 팔을 이용해 실험하는 모습
   en:
-    caption: BRL Waste Sorting Environment
-    alt: A yellow mustard bottle and a white bottle lying in small boxes on a black cart
-- file: 20261025_174609.jpg
-  thumbnail: thumbnails/20261025_174609.webp
+    caption: Robot Experiment
+    alt: An experiment with a mobile robot and a robotic arm in the lab
+- file: photo1.jpg
   ko:
-    caption: 노을 진 구름 in Sogang
-    alt: 건물과 나무 위로 주황빛 노을에 물든 구름이 펼쳐진 하늘
+    caption: 아이스크림
+    alt: 아이스크림
   en:
-    caption: Sunset Clouds in Sogang
-    alt: Clouds glowing orange at sunset above buildings and trees
-- file: 20261102_231454.jpg
-  thumbnail: thumbnails/20261102_231454.webp
+    caption: Ice Cream
+    alt: Ice Cream
+- file: photo2.jpg
   ko:
-    caption: 기사 모양 펜꽂이
-    alt: 책상 위에서 무릎을 꿇은 갑옷 기사 모형이 양손으로 펜을 받친 모습
+    caption: 강아지
+    alt: 강아지
   en:
-    caption: Knight Pen Holder
-    alt: A kneeling knight figurine holding a pen in both hands on a desk
-- file: 20261107_124121.jpg
-  thumbnail: thumbnails/20261107_124121.webp
+    caption: Dog
+    alt: Dog
+- file: photo3.jpg
   ko:
-    caption: 가을 산책길 in Seoul
-    alt: 맑은 하늘 아래 나무와 빌딩을 따라 이어지는 난간 옆 보행로
+    caption: 음식
+    alt: 음식
   en:
-    caption: Autumn Walk in Seoul
-    alt: A walkway with a railing running past trees and buildings under a clear sky
-- file: 20261107_124553.jpg
-  thumbnail: thumbnails/20261107_124553.webp
+    caption: Food
+    alt: Food
+- file: photo4.jpg
   ko:
-    caption: 도심의 빌딩 in Seoul
-    alt: 나무 사이로 올려다본 고층 빌딩들과 푸른 하늘
+    caption: 연구실
+    alt: 연구실
   en:
-    caption: City Towers in Seoul
-    alt: High-rise buildings and blue sky seen through the trees
-- file: 20261109_184740.jpg
-  thumbnail: thumbnails/20261109_184740.webp
-  ko:
-    caption: 부대찌개
-    alt: 두부와 소시지가 담긴 붉은 국물 냄비와 식탁 위 반찬
-  en:
-    caption: Budae Jjigae
-    alt: A pot of red stew with tofu and sausage, surrounded by side dishes
-- file: 20261204_072841.jpg
-  thumbnail: thumbnails/20261204_072841.webp
-  ko:
-    caption: 아침 하늘 in Seoul
-    alt: 나무 실루엣 위 옅은 아침 하늘을 가로지르는 가느다란 흰 비행운
-  en:
-    caption: Morning Sky in Seoul
-    alt: A thin white contrail crosses the pale morning sky above silhouetted trees
-- video: /assets/videos/dual_mani-2x.webm
-  id: dual-arm-manipulation
-  type: video/webm
-  poster: /assets/videos/dual_mani-poster.jpg
-  ko:
-    caption: Isaac Sim에서 두 로봇 팔로 물체 조작하기 (2배속)
-  en:
-    caption: Dual-arm manipulation in Isaac Sim (2× speed)
+    caption: Lab
+    alt: Lab
