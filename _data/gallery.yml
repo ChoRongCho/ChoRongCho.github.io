@@ -49,10 +49,10 @@
     alt: Steak and grilled vegetables on a hot plate
 - file: 1968.jpg
   ko:
-    caption: 맑은 하늘
+    caption: 맑은 하늘 in Seoul
     alt: 전깃줄과 건물 사이로 보이는 맑고 파란 하늘
   en:
-    caption: Clear Sky
+    caption: Clear Sky in Seoul
     alt: Clear blue sky between buildings and overhead wires
 - file: 2006.jpg
   ko:
@@ -78,10 +78,10 @@
 - file: 20260903_133136.jpg
   thumbnail: thumbnails/20260903_133136.webp
   ko:
-    caption: 토마토 줄기
+    caption: BRL 토마토 환경
     alt: 실내에 늘어진 토마토 줄기에 초록색 열매와 빨간 열매가 달린 모습
   en:
-    caption: Tomato Vines
+    caption: BRL Tomato Harvesting Environment
     alt: Green and red tomatoes hanging from vines indoors
 - file: 20260905_172411.jpg
   thumbnail: thumbnails/20260905_172411.webp
@@ -94,18 +94,18 @@
 - file: 20260930_102857.jpg
   thumbnail: thumbnails/20260930_102857.webp
   ko:
-    caption: 카트 위 소스병
+    caption: BRL 분리수거 환경
     alt: 검은 카트 위 작은 상자에 각각 옆으로 놓인 노란 머스터드병과 흰 병
   en:
-    caption: Condiments on a Cart
+    caption: BRL Waste Sorting Environment
     alt: A yellow mustard bottle and a white bottle lying in small boxes on a black cart
 - file: 20261025_174609.jpg
   thumbnail: thumbnails/20261025_174609.webp
   ko:
-    caption: 노을 진 구름
+    caption: 노을 진 구름 in Sogang
     alt: 건물과 나무 위로 주황빛 노을에 물든 구름이 펼쳐진 하늘
   en:
-    caption: Sunset Clouds
+    caption: Sunset Clouds in Sogang
     alt: Clouds glowing orange at sunset above buildings and trees
 - file: 20261102_231454.jpg
   thumbnail: thumbnails/20261102_231454.webp
@@ -118,34 +118,34 @@
 - file: 20261107_124121.jpg
   thumbnail: thumbnails/20261107_124121.webp
   ko:
-    caption: 가을 산책길
+    caption: 가을 산책길 in Seoul
     alt: 맑은 하늘 아래 나무와 빌딩을 따라 이어지는 난간 옆 보행로
   en:
-    caption: Autumn Walk
+    caption: Autumn Walk in Seoul
     alt: A walkway with a railing running past trees and buildings under a clear sky
 - file: 20261107_124553.jpg
   thumbnail: thumbnails/20261107_124553.webp
   ko:
-    caption: 도심의 빌딩
+    caption: 도심의 빌딩 in Seoul
     alt: 나무 사이로 올려다본 고층 빌딩들과 푸른 하늘
   en:
-    caption: City Towers
+    caption: City Towers in Seoul
     alt: High-rise buildings and blue sky seen through the trees
 - file: 20261109_184740.jpg
   thumbnail: thumbnails/20261109_184740.webp
   ko:
-    caption: 두부와 소시지를 넣은 찌개
+    caption: 부대찌개
     alt: 두부와 소시지가 담긴 붉은 국물 냄비와 식탁 위 반찬
   en:
-    caption: Tofu and Sausage Stew
+    caption: Budae Jjigae
     alt: A pot of red stew with tofu and sausage, surrounded by side dishes
 - file: 20261204_072841.jpg
   thumbnail: thumbnails/20261204_072841.webp
   ko:
-    caption: 아침 하늘
+    caption: 아침 하늘 in Seoul
     alt: 나무 실루엣 위 옅은 아침 하늘을 가로지르는 가느다란 흰 비행운
   en:
-    caption: Morning Sky
+    caption: Morning Sky in Seoul
     alt: A thin white contrail crosses the pale morning sky above silhouetted trees
 - video: /assets/videos/dual_mani-2x.webm
   id: dual-arm-manipulation
