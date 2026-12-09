@@ -20,6 +20,10 @@ projects:
   en: AVATAR
 - url: /projects/03_BRL/
   en: BRL
+- url: /projects/04_IITP-LLM/
+  en: IITP-LLM
+- url: /projects/05_AGI/
+  en: AGI
 study:
 - url: /study/1-introduction-to-ai/
   en: 1. Introduction to AI
