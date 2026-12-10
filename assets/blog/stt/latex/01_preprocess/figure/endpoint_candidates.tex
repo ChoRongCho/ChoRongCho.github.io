@@ -1,0 +1,42 @@
+% Relative times for 101-2 interaction 0; a break shortens the trailing gap.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize]
+\definecolor{stt}{HTML}{C97B12}
+\definecolor{ctcblue}{HTML}{3875C8}
+\definecolor{vad}{HTML}{9354AD}
+\definecolor{chosen}{HTML}{168779}
+\definecolor{pause}{HTML}{E4E9ED}
+\tikzset{label/.style={anchor=east,align=right}}
+
+\node[label] at (-.2,0) {기존 사람 파일};
+\fill[pause] (0,-.23) rectangle (6.6,.23);
+\node at (3,0) {사람 발화 + 뒤 공백};
+\node[above] at (0,.3) {0초};
+\node[above,align=center] at (6.6,.3) {파일 끝\\13.669초};
+\draw[densely dashed,gray] (6.6,-.35)--(6.6,-4.3);
+\draw[white,line width=4pt] (4.7,-.28)--(4.85,.28);
+\draw[white,line width=4pt] (4.95,-.28)--(5.1,.28);
+\draw (4.7,-.28)--(4.85,.28) (4.95,-.28)--(5.1,.28);
+
+\node[label] at (-.2,-1.05) {음성인식(STT)};
+\fill[stt] (0,-1.27) rectangle (1.9,-.83);
+\fill[stt] (1.9,-1.05) circle (2pt);
+\node[anchor=west] at (2.08,-1.05) {1.520초};
+
+\node[label] at (-.2,-2.1) {강제 정렬};
+\fill[ctcblue] (0,-2.32) rectangle (2.25125,-1.88);
+\fill[ctcblue] (2.25125,-2.1) circle (2pt);
+\node[anchor=west] at (2.43,-2.1) {1.801초};
+
+\node[label] at (-.2,-3.15) {말소리 감지(VAD)};
+\fill[vad] (0,-3.37) rectangle (4.16,-2.93);
+\fill[vad] (4.16,-3.15) circle (2pt);
+\node[anchor=west] at (4.34,-3.15) {3.328초};
+
+\node[label] at (-.2,-4.2) {선택한 대표값};
+\fill[chosen] (0,-4.42) rectangle (2.075625,-3.98);
+\fill[chosen] (2.075625,-4.2) circle (2pt);
+\node[anchor=west] at (2.26,-4.2) {1.6605초};
+
+\node[anchor=west,align=left] at (0,-5.05)
+  {대표값 $=(1.520+1.801)/2=1.6605$초};
+\end{tikzpicture}

@@ -1,0 +1,50 @@
+\section{Practice Problems}
+\label{app:exercises}
+
+The exercises use the diagrams and definitions from the lecture to test
+timing, causal support, and resource feasibility.
+
+\subsection{Problems}
+
+Use the half-open convention for action and borrowing intervals. State
+which constraint rules out a plan if no feasible assignment exists.
+
+\begin{enumerate}
+\item \textbf{Visibility window.} A transmission lasts \(3\) time units.
+Analysis finishes at time \(12\), and the transmission must fit in \([10,18]\).
+Find the possible start times. Can the plan also finish transmission by time \(14\)?
+\item \textbf{Distance graph.} Start with \figref{fig:distance} and add
+\(b-c\leq 1\). Give a negative cycle and identify the bounds it uses.
+\item \textbf{Causal support.} A pick action establishes
+\(\mathrm{at}(o)=\mathrm{grip}\) on \([5,12)\). A place action requires
+the value on \([9,11)\). Does the effect support the condition? Could a
+second action set \(\mathrm{at}(o)=L_1\) on \([10,14)\) in the same plan?
+\item \textbf{Capacity and ordering.} In \figref{fig:resource-profile},
+calibration lasts \(3\) time units and has a deadline of \(10\). Its earliest
+start is \(7\). Which action intervals must change to avoid the overload
+if capacity remains \(4\)?
+\end{enumerate}
+
+\subsection{Solutions}
+
+The solutions identify a feasible interval or the constraints that prevent
+one. A change in action timing still needs to respect the original causal links.
+
+\begin{enumerate}
+\item The start time \(s_T\) must satisfy \(s_T\geq\max(12,10)\) and
+\(s_T\leq18-3=15\), so \(s_T\in[12,15]\). The new deadline requires
+\(s_T\leq 11\), which contradicts readiness at time \(12\).
+\item The added bound gives \(c\to b\) with weight \(1\). The cycle
+\(c\to b\to a\to c\) has weight \(1-5+3=-1\). Its edges represent the new upper
+bound on \(b-c\), the lower bound on \(b-a\), and the upper bound on \(c-a\).
+\item The condition lies inside the grip effect interval, and the values
+match. The second assignment conflicts with the grip effect over
+\([10,12)\). A repair can place the second assignment after time \(12\) or
+before the grip interval if its other constraints permit either order.
+\item Calibration is fixed at \([7,10)\), so at least one of analysis or
+movement must change. For example, shifting analysis to \([3,7)\) removes
+the overload if sampling can finish by time \(3\). If the intervals and
+demands remain fixed, the schedule exceeds capacity on \([7,8)\).
+\end{enumerate}
+
+\input{appendix/extended_exercises}

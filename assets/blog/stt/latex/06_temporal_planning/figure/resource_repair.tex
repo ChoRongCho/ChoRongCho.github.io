@@ -1,0 +1,8 @@
+\begin{tikzpicture}[lecture diagram,x=.07\linewidth,y=1cm]
+  \node[event point] (e7) at (0,0) {\(e_7\)};
+  \node[event point] (e4) at (4.7,0) {\(e_4\)};
+  \node[event point] (s3) at (9.4,0) {\(s_3\)};
+  \draw[->,thick] (e7)--(e4) node[midway,above] {Existing order};
+  \draw[->,thick] (e4)--(s3) node[midway,above] {Proposed repair};
+  \draw[->,window line] (e7) to[bend right=25] node[midway,below] {Implied order} (s3);
+\end{tikzpicture}

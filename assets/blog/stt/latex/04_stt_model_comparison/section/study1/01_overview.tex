@@ -1,0 +1,42 @@
+\subsection{Project Snapshot}
+
+\begin{itemize}
+  \item One-line Goal
+  \begin{itemize}
+    \item 담화 기반 언어 과제에서 집단에 따른 STT 모델의 전사 오류 특성을 분석하여 임상 평가 및 중재 활용에 적합한 자동 전사 모델의 활용 가능성을 탐색한다.
+  \end{itemize}
+  \item Current Phase
+  \begin{itemize}
+    \item Study1: 청년 20 vs. 노년 20 통계 분석 완료
+    \begin{itemize}
+      \item 담화 과제: 그림 설명하기(PD), 이야기 다시 말하기(SR)
+      \item STT 모델: Whisper, Google, Daglo, Naver
+      \item 주요 분석
+      \begin{itemize}
+        \item STT 모델별 전체 오류율 비교
+        \item 과제 유형에 따른 오류율 차이 분석
+        \item 오류 유형(삽입, 치환, 삭제) 패턴 분석
+      \end{itemize}
+      \item 결과
+      \begin{itemize}
+        \item 모델 간 오류율 차이 존재 (Whisper \textgreater{} Google \textgreater{} Daglo = Naver)
+        \item 담화 과제 유형에 따른 오류율 차이 존재 (PD \textless{} SR)
+        \item 노년층 내, 오류 유형 간 차이 존재 (Deletion \textgreater{} Substituion \textgreater{} Insertion)
+      \end{itemize}
+    \end{itemize}
+  \end{itemize}
+  \item Key Question
+  \begin{itemize}
+    \item 담화 과제에서 STT 모델 별 전사 정확도는 과제 유형과 화자 특성(연령, 실어증)에 따라 어떻게 달라지는가?
+    \item 특정 집단 내에서, STT 모델은 어떤 오류 유형(삽입, 치환, 삭제)을 주로 생성하는가?
+    \item 임상적으로 담화 기반 평가에서 어떤 STT 모델이 특정 과제와 집단에서 더 적절한 정확도를 제공하는가?
+  \end{itemize}
+\end{itemize}
+
+\subsection{Big Goal}
+
+\begin{itemize}
+  \item 이 연구는 궁극적으로 자연스러운 대화와 담화 기반 언어 수행을 자동으로 분석할 수 있는 임상 평가 환경을 구축하는 것을 목표로 한다. 현재 많은 언어 및 인지 평가는 검사자에 의해 수동으로 기록되고 채점되기 때문에 시간과 전문 인력에 크게 의존한다. 이러한 구조는 임상 적용과 대규모 데이터 축적을 어렵게 만든다.
+  \item 본 연구는 자연스러운 담화 과제에서 생성되는 언어 데이터를 기반으로 자동 전사와 분석을 활용한 새로운 평가 접근을 탐색하고자 한다. 이를 통해 향후 임상 현장에서 보다 효율적이고 지속적인 언어 평가가 가능하도록 하는 기반을 마련하는 것을 목표로 한다.
+  \item 기존 연구들이 주로 단문 수준의 음성 인식 정확도나 제한된 음성 명령 환경을 중심으로 기술 성능을 평가해 온 것과 달리, 본 연구는 자연스러운 담화 상황과 다양한 화자 집단을 고려한 임상 적용 가능성에 초점을 둔다는 점에서 차별성을 가진다.
+\end{itemize}

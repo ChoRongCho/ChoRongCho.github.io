@@ -1,0 +1,76 @@
+% !TeX program = pdflatex
+% !TeX options = main.tex
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\usepackage{float,needspace,subcaption}
+\usepackage{booktabs,tabularx,array}
+\usepackage[section]{placeins}
+\usepackage[nocompress]{cite}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={Temporal Planning},
+  pdfsubject={Lecture notes on temporal reasoning, search, and resource constraints},
+  linktoc=all,
+  bookmarksnumbered=true
+}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=period}
+\renewcommand{\citepunct}{], [}
+\renewcommand{\figurename}{Fig.}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\atstamp}{\mathbin{@}}
+\newcommand{\duration}{\operatorname{dur}}
+\input{figure/planning_diagrams}
+\input{figure/timeline_diagrams}
+
+\title{Temporal Planning\\[.35em]\large Time, Actions, and Resources}
+\author{}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A temporal plan must specify what to do and when to do it. An action can have the right effect and still make the plan infeasible if it misses a deadline, interferes with another action, or exceeds a shared resource limit. We follow a rover that collects, analyzes, and transmits a sample. We compute feasible event times, develop action-search and chronicle algorithms, and work through a resource-conflict search. We then connect these methods to flexible execution, scheduling, and models with uncontrollable durations.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{Learning objectives}
+\begin{itemize}
+\item Model intervals, deadlines, and precedence as constraints on event times.
+\item Read earliest and latest times from a Simple Temporal Network.
+\item Explain how progression and partial-plan refinement construct temporal plans.
+\item Detect and repair a resource overload while preserving useful concurrency.
+\end{itemize}
+
+\clearpage
+{\fontsize{9.5}{10.0}\selectfont\tableofcontents}
+\clearpage
+
+\input{section/01_problem}
+\input{section/02_temporal_reasoning}
+\input{section/03_progression}
+\input{section/04_chronicles}
+\input{section/05_resources}
+\input{section/06_synthesis}
+
+\clearpage
+\appendix
+\input{appendix/exercises}
+\clearpage
+\input{appendix/pddl21}
+{\small\input{references}}
+
+\end{document}

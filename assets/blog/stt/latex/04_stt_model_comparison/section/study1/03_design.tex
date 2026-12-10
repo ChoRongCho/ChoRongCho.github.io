@@ -1,0 +1,34 @@
+\subsection{Design / Approach}
+
+\begin{itemize}
+  \item 연구 구조 디자인
+  \begin{itemize}
+    \item task 선택 이유: 그림 설명하기 과제에 비해 이야기 다시 말하기 과제의 경우, 즉각 회상 (혹은 장기 기억의 인출) 에 해당하기 때문에 구나 단어를 인출하기 위해 사용되는 전략이 대상자의 집단 특성 별로 다르게 나타날 것으로 예상되며, 간투사, 반복 등의 비유창성이 많아질수록 STT 전사 정확도에 차이가 발생할 것으로 예상하여 이 두 과제를 사용하였음. 또한, 이야기 다시 말하기 과제에서 사용한 이야기의 경우 상대적으로 고유 명사 혹은 저빈도 단어들의 등장이 많기 때문에 이러한 과제의 특성 역시 글로벌 범용 모델과 한국 STT 모델 비교를 하기에 적절하다고 생각하였음.
+    \begin{itemize}
+      \item 그림 설명하기 (Picture Description, PD) : 파라다이스 한국판 웨스턴 실어증 검사 개정판 (Paradise Korean Version-Western Aphasia Battery-R, Kim \& Na, 2012)의 ‘해변가’ 그림~\citep{kim2012pkwabr}
+      \item 이야기 다시 말하기 (Story Retelling, SR) : ‘흥부놀부’ 이야기 (Choi et al., 2022)를 듣고 8장의 연속 그림을 보며 이야기를 즉각 회상~\citep{choi2022storytelling}
+    \end{itemize}
+    \item STT models 선택 이유: 다국어를 지원하는 글로벌 범용 모델 2개와, 한국어를 기반으로 만들어진 STT 모델 2개를 비교하고자 하였음.
+    \begin{itemize}
+      \item Google STT (Google, \url{https://cloud.google.com/speech-to-text}, Google Cloud Speech-to-Text API 사용, latest\_long model)
+      \item Whisper (\url{https://openai.com/ko-KR/index/whisper/}, OpenAI 라이브러리, large version model)
+      \item Naver Clova Note (Naver, \url{https://clovanote.naver.com/}, 음성 인식 언어 설정)
+      \item Daglo (\url{https://daglo.ai/}, 음성 인식 언어 설정)
+    \end{itemize}
+    \item Error Rate Analysis
+    \begin{itemize}
+      \item 대상자의 발화 전사: 대상자의 특성을 반영하거나, 대상자의 인지 및 언어 수준의 근거 자료가 될 수 있는 발화라면 최대한 반영하여 전사하고자 하여, Verbatim 원칙을 적용하였음
+      \begin{itemize}
+        \item Verbatim 원칙에 따라 지역 방언, 구어적 변형, 자가 수정, 단어 파편, 간투사 (‘음’, ‘어’) 등을 모두 포함하였다 (Jefferson, G., 2004)~\citep{jefferson2004glossary}.
+      \end{itemize}
+      \item 오류 유형 구분
+      \begin{itemize}
+        \item STT 전사 오류 유형은 총 3개로, 민동욱 외. (2024)에 따라 연구자의 전사 결과와 비교하였을 때 STT 전사 결과에서 나타나는 누락 (Deletion, D), 삽입 (Insertion, I), 치환 (Substitution, S)으로 정의~\citep{min2024kcbert}
+      \end{itemize}
+      \item 오류율 계산: 대상자의 발화량에 따라 오류율이 달라질 수 있기 때문에, 전사 결과에 나타난 오류의 개수를 대상자의 발화량에 따라 계산하였음
+      \begin{itemize}
+        \item STT 전사 오류율은 음절 단위의 문자 오류율 (Min et al., 2024)로 계산하였으며, 연구자의 전사 결과에 나타난 총 음절 수 중 오류가 나타난 음절의 수로 정의~\citep{min2024kcbert}
+      \end{itemize}
+    \end{itemize}
+  \end{itemize}
+\end{itemize}

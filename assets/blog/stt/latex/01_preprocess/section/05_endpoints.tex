@@ -1,0 +1,178 @@
+\section{사람 발화 종료 시각 추정}
+\label{sec:5}
+
+응답 뒤에 녹음된 공백과 소음이 음성인식 결과에 어떤 영향을 주는지 살펴보기 위해, 사람이 말을 마친 시각을 추정하였다. 같은 응답을 그 시각에서 잘랐을 때와 뒤 공백까지 포함했을 때의 전사를 비교하였다.
+
+\subsection{처리 범위}
+\label{sec:5-1}
+
+종료 시각은 분리된 사람 파일 안에서 먼저 구한 뒤 원본 녹음의 시각으로 환산하였다. \texttt{101-2}의 첫 응답을 예로 들었다.
+
+\begin{figure}[H]
+\centering
+\input{figure/endpoint_candidates}
+\caption{\texttt{101-2.m4a}의 첫 사람 파일 $H_1$에서 추정한 발화 종료 시각(사람 파일 시작 기준)}
+\label{fig:4}
+\end{figure}
+
+사람 파일의 시작 시각 $c_1=118.172$초에 대표값 1.6605초를 더하여 원본 기준 종료 시각 $\widehat e_1=119.8325$초를 구하였다.
+
+
+\subsection{세 가지 추정 방법}
+\label{sec:5-2}
+
+수정 전사의 마지막 단어가 녹음에서 들린 시각과 파일에서 마지막 말소리가 감지된 시각은 서로 다를 수 있다. 각 방법이 어느 소리를 응답의 끝으로 잡는지 비교하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{방법} & \textbf{종료 시각을 찾은 방법} & \textbf{한계} \\
+\midrule
+음성인식(STT) & Whisper 전사에서 수정 전사의 마지막 단어를 찾아 그 끝 시각을 사용하였다. & 응답 뒤 공백이나 소음에서 실제로 하지 않은 말을 전사하거나, 마지막 단어를 놓치는 경우가 있었다. \\
+\addlinespace
+강제 정렬 & Wav2Vec2와 WhisperX로 수정 전사를 음성에 맞추어 마지막 글자의 끝 시각을 구하였다. & 응답이 이미 끝났는데도 마지막 글자의 끝을 파일 끝으로 잡는 경우가 있었다. \\
+\addlinespace
+말소리 감지(VAD) & Silero가 말소리를 감지한 마지막 구간의 끝 시각을 사용하였다. & 다음 로봇 발화가 파일에 섞이면 그 발화가 끝나는 시각을 사람의 종료 시각으로 잡기도 하였다. 뒤의 소음을 말소리로 감지하는 경우도 있었다. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{대표 종료 시각 선정}
+\label{sec:5-3}
+
+사람 파일은 다음 로봇 발화 경계까지 잘랐으므로, 사람이 말을 마친 뒤의 공백도 담고 있다. 따라서 파일 끝(EOF)과 사람의 마지막 말소리가 끝난 시각을 구분하였다. 먼저 후보들이 같은 시각을 가리키는지 살펴보고, 서로 어긋난 경우에는 어느 방법이 뒤의 소리까지 응답에 포함할 수 있는지 검토하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xlr@{}}
+\toprule
+\textbf{기준} & \textbf{선정 조건} & \textbf{대표 종료 시각} & \textbf{응답 수} \\
+\midrule
+1 & 세 후보의 최댓값과 최솟값 차이가 1초 이내 & 세 값의 평균 & 2,967 \\
+2 & 가장 가까운 두 후보의 차이가 1초 이내이거나 아래의 예외 조건에 해당 & 두 값의 평균 & 5,357 \\
+3 & 강제 정렬과 VAD만 있고, 아래 두 조건 중 하나에 해당 & 강제 정렬 & 551 \\
+4 & 강제 정렬과 VAD만 있고, VAD가 더 앞서며 강제 정렬은 파일 끝에서 0.5초 이내 & VAD & 423 \\
+\midrule
+\multicolumn{3}{l}{\textbf{대표값 결정}} & \textbf{9,298} \\
+\multicolumn{3}{l}{\textbf{미결정}} & \textbf{1,008} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{기준 1과 2. 후보들이 가까우면 평균을 사용하였다.}
+서로 다른 방법으로 찾은 시각이 1초 안에 모이면 같은 발화 끝을 가리킨다고 보았다. 세 값이 모두 모인 경우에는 한 방법에 치우치지 않도록 세 값의 산술평균을 사용하였다. 기준 1을 충족하지 못해도 두 값이 가까우면 그 두 값만 평균하여 멀리 떨어진 후보가 절단 시각을 옮기지 않도록 하였다.
+
+\noindent\textbf{기준 2의 예외. VAD만 늦게 찍힌 경우를 따로 살펴보았다.}
+어느 두 후보도 1초 이내로 모이지 않았더라도, 세 후보가 모두 있고 Whisper와 강제 정렬의 차이가 1초 초과 2초 이하이며 VAD가 둘보다 늦으면 앞의 두 값을 평균하였다. 앞의 두 방법은 수정 전사의 마지막 말을 찾지만, VAD는 뒤에 섞인 로봇 음성이나 소음에도 반응할 수 있기 때문이다. 실제로 \texttt{104-4}의 한 응답에서 Whisper와 강제 정렬은 원본 기준 1,284.894초와 1,285.916초를 가리켰고, VAD는 그보다 늦은 1,298.307초를 가리켰다. 이 응답의 대표값은 앞의 두 값의 평균인 1,285.405초로 정하였다.
+
+\noindent\textbf{기준 2에서 제외한 경우.}
+세 후보가 모두 있는데 두 값의 평균이 파일 끝에서 0.5초 이내였던 363개는 미결정으로 돌렸다. 두 방법이 모두 파일 끝까지 따라가면 실제 발화가 먼저 끝났어도 두 값은 비슷해진다. 이때는 두 값의 일치만으로 사람이 끝까지 말하였는지 판단하기 어려웠다.
+
+\noindent\textbf{기준 3. 다음 두 경우에는 강제 정렬을 선택하였다.}
+\begin{itemize}
+\item \textbf{파일 길이가 10초 초과 20초 이하이고 강제 정렬이 VAD보다 앞선 경우(335개).}
+실험 당시 로봇은 사람이 말을 마치고 약 6초가 지나면 음성인식을 종료하였다. 이 정도의 대기 시간은 10\textasciitilde{}20초 파일에서 상당한 비중을 차지하므로, 마지막 단어가 끝난 뒤에도 파일이 수 초간 이어질 수 있다. 이 길이 구간에서 VAD가 파일 끝 또는 그 근처를 가리킨 표본 15개를 들어 보니 13개는 강제 정렬이 실제 말끝에 맞았고, 2개는 두 후보 모두 어긋났다. 이 결과를 근거로 강제 정렬이 앞선 경우에 적용하되, 두 후보 모두 어긋난 2개는 제외하였다.
+\item \textbf{나머지 파일 중 VAD가 파일 끝과 일치한 경우(216개).}
+VAD가 마지막 순간까지 말소리를 감지하면, 사람의 응답이 끝난 뒤 다른 소리까지 감지하였는지 VAD 값만으로 구분하기 어렵다. 이 경우에는 파일 길이와 관계없이 수정 전사의 마지막 글자에 맞춘 강제 정렬 값을 선택하였다.
+\end{itemize}
+
+\noindent\textbf{기준 4. 강제 정렬이 파일 끝까지 이어지고 VAD가 더 앞선 경우에는 VAD를 선택하였다.}
+강제 정렬은 마지막 글자를 뒤 공백까지 늘여 맞출 수 있다. 정렬 값이 파일 끝과 같은 응답에서 15개, 끝과 같지는 않지만 0.5초 이내인 응답에서 5개를 들어 보니, 20개 모두 앞선 VAD 시각이 실제 말끝에 맞았다. 이에 두 경우를 같은 기준으로 묶어 423개에 적용하였다.
+
+수정 전사의 음절 수로 종료 시각을 고르는 방법도 검토하였다. 같은 음절 수라도 말하는 속도와 문장 안에서 쉬는 시간에 따라 길이가 달라져, 두 후보 중 하나를 고르는 근거로 쓰기 어려웠다.
+
+\subsection{종료 시각별 음성인식 비교}
+\label{sec:5-4}
+
+절단 위치에 따라 같은 응답의 인식 결과가 얼마나 달라지는지 알아보기 위해, 시작점과 수정 전사는 그대로 두고 끝나는 위치를 바꾸어 비교하였다.
+
+\subsubsection{대표값을 정한 9,298개}
+\label{sec:5-4-1}
+
+공백을 포함한 기존 파일과 대표 종료 시각까지만 남긴 파일을 각각 새로 인식하였다. 수정 전사와의 유사도를 같은 방법으로 비교하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X@{}}
+\toprule
+\textbf{선정 기준} & \textbf{비교 완료} & \textbf{공백 포함} & \textbf{종료 시각까지 절단} & \textbf{변화} \\
+\midrule
+1 & 2,967 & 90.85\% & 95.13\% & +4.27\%p \\
+2 & 5,356 & 80.04\% & 88.60\% & +8.56\%p \\
+3 & 547 & 50.90\% & 54.56\% & +3.66\%p \\
+4 & 423 & 73.53\% & 78.86\% & +5.34\%p \\
+\textbf{전체} & \textbf{9,293} & \textbf{81.48\%} & \textbf{88.24\%} & \textbf{+6.75\%p} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[H]
+\renewcommand{\figurename}{Figure}
+\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{261123_endpoint_validation/01_selected_similarity.png}
+\caption{Transcript similarity before and after trimming at the selected endpoint. Similarity increased for 3,532 utterances, stayed the same for 4,381, and decreased for 1,380. Five clips were too short to transcribe.}
+\label{fig:5}
+\end{figure}
+
+비교를 완료한 9,293개 중 유사도가 낮아진 1,380개(14.85\%)를 따로 집계하였다. 이 응답들의 평균 유사도는 절단 전 87.56\%에서 절단 후 69.58\%로 낮아졌다. 하락폭의 평균은 17.99\%p, 중앙값은 7.39\%p였다. 50\%p 이상 하락한 응답은 159개였으며, 이 중 54개는 100\%에서 0\%로 낮아졌다.
+
+\subsubsection{대표값을 정하지 못한 1,008개}
+\label{sec:5-4-2}
+
+종료 시각을 하나로 정하기 어려운 발화는 확보한 후보마다 음성을 잘라 재인식하고, 어느 구간에서 수정 전사와 더 가깝게 인식되는지 비교하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X@{}}
+\toprule
+\textbf{종료 시각 후보} & \textbf{비교 완료} & \textbf{오류} & \textbf{평균 유사도} \\
+\midrule
+음성인식 & 647 & 0 & 89.58\% \\
+강제 정렬 & 982 & 14 & 73.59\% \\
+VAD & 956 & 0 & 77.12\% \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+세 방법 모두 인식에 성공한 \textbf{638개}에서 평균 유사도는 음성인식 \textbf{90.22\%}, 강제 정렬 \textbf{82.63\%}, VAD \textbf{81.65\%}였다.
+
+\begin{figure}[H]
+\renewcommand{\figurename}{Figure}
+\centering
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{261123_endpoint_validation/03_candidate_similarity.png}
+\caption{Transcript similarity by endpoint method across all available clips (left) and the 638 clips evaluated with all three methods (right).}
+\label{fig:6}
+\end{figure}
+
+\subsection{현재 결과}
+\label{sec:5-5}
+
+학습용으로 자를 구간을 준비하기 위해 종료 시각을 정한 발화의 길이를 계산하고, 종료 시각을 더 검토해야 할 발화를 구분하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{항목} & \textbf{결과} \\
+\midrule
+기존 사람 파일 & 10,306개, 공백 포함 97.52시간 \\
+대표 종료 시각 결정 & 9,298개, 절단 길이 합계 약 46.28시간 \\
+절단 후 비교 완료 & 9,293개 \\
+종료 시각 미결정 & 1,008개 \\
+앱에 수록한 확정 사람 음성 & 유사도 상승 또는 동일 7,913개, 절단 후 37.82시간(\ref{sec:confirmed}절) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[H]
+\renewcommand{\figurename}{Figure}
+\centering
+\durationdistribution{(0,4058) (5,1196) (10,856) (15,618) (20,534) (25,514) (30,330) (35,196) (40,173) (45,105) (50,98) (55,74) (60,60) (65,73) (70,74) (75,39) (80,29) (85,25) (90,29) (95,24) (100,21) (105,18) (110,15) (115,5) (120,0)}{1,522 (16.4\%)}{134}
+\caption{Clip duration from the start of each human clip to the selected speech endpoint for 9,298 utterances.}
+\label{fig:selected-duration}
+\end{figure}
+
+종료 시각은 CSV에 저장하고 검증용 음성은 임시로 잘랐다. 대표 종료 시각으로 자른 5건과 미결정 응답을 강제 정렬 후보로 자른 14건에서는 사람 파일 시작부터 해당 종료점까지 0.020\textasciitilde{}0.022초만 남아 재전사를 수행할 수 없었다. 19건 모두 수정 전사가 한 음절이었다(‘네’ 17건, ‘예’와 ‘배’ 각 1건). 예를 들어 \texttt{107-3}의 \texttt{turn15\_human.wav}는 12.133초였으나, 원본 기준 시작 779.763초와 대표 종료점 779.783초 사이를 자르자 0.020초만 남았다.
+
+이후 공백을 최대 6초 남긴 버전과 공백을 제거한 버전을 만들기로 하였다. 긴 발화를 나눌 때는 두 버전의 분할 위치를 같게 하기로 하였다.

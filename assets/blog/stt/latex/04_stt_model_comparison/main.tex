@@ -1,0 +1,79 @@
+% !TeX program = xelatex
+% !TeX options = main.tex
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{kotex}
+\setmainhangulfont{NanumMyeongjo}[AutoFakeSlant=.2]
+\setsanshangulfont{NanumGothic}
+\usepackage{graphicx}
+\usepackage{float,needspace}
+\usepackage{booktabs,tabularx,array}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={STT model 비교 + fine tuning},
+  linktoc=all,
+  bookmarksnumbered=true
+}
+\graphicspath{{figure/}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{목차}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{표}
+\renewcommand{\refname}{참고문헌}
+\urlstyle{same}
+\newcommand{\doi}[1]{\mbox{DOI~\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{J}[1]{>{\hsize=#1\hsize\linewidth=\hsize\raggedright\arraybackslash}X}
+
+\title{STT model 비교 + fine tuning}
+\author{}
+\date{2026년 12월 7일}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}lY@{}}
+영역 · 자원 & Language Rehab, Experiment \\
+프로젝트 담당자 & 유예린(사범대학 언어병리학과) \quad Changmin Park \\
+상태 & 진행 중 \\
+기간 & 2026년 1월 1일 → 2026년 12월 31일 \\
+\end{tabularx}
+\end{center}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{section/overview/01_motivation}
+\input{section/overview/02_related_work}
+\input{section/overview/03_research_questions}
+
+\clearpage
+\input{section/01_study1}
+\input{section/02_study2}
+\input{section/03_study_comparison}
+\input{section/04_study3}
+
+\appendix
+\Needspace{.34\textheight}
+\input{appendix/prior_studies}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\bibliographystyle{unsrtnat}
+\begingroup
+\raggedright
+\bibliography{ref}
+\endgroup
+
+\end{document}

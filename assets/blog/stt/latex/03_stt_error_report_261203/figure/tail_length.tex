@@ -1,0 +1,42 @@
+% Uses the colors and boundary notation of preprocess/figure/audio_structure.tex.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\definecolor{human}{HTML}{168779}
+\definecolor{pause}{HTML}{E4E9ED}
+\definecolor{margin}{HTML}{E4A530}
+\tikzset{rowname/.style={anchor=east,align=right}, stampguide/.style={densely dashed,gray}}
+
+\def\speechEnd{3.75}
+\def\inputEnd{6.2}
+\def\fileEnd{8.2}
+\def\humanStart{.22}
+
+\draw[stampguide] (0,.67)--(0,-2.13);
+\draw[stampguide] (\humanStart,-.23)--(\humanStart,-2.13);
+\draw[stampguide] (\speechEnd,.67)--(\speechEnd,-2.13);
+\draw[stampguide] (\inputEnd,.67)--(\inputEnd,-2.13);
+\draw[stampguide] (\fileEnd,.67)--(\fileEnd,-2.13);
+
+\node[above] at (0,.67) {$c_n$};
+\node[above,align=center] at (\speechEnd,.67) {$\widehat e_n$\\대표 종료점};
+\node[above,align=center] at (\inputEnd,.67) {$\min(\widehat e_n+\tau,E_n)$\\STT 입력 끝};
+\node[above,align=center] at (\fileEnd,.67) {$E_n$\\WAV 끝};
+
+\node[rowname] at (-.2,0) {기존 사람 WAV $H_n$};
+\fill[margin] (0,-.19) rectangle (\humanStart,.19);
+\fill[human] (\humanStart,-.19) rectangle (\speechEnd,.19);
+\fill[pause] (\speechEnd,-.19) rectangle (\fileEnd,.19);
+\node[text=white] at (2,0) {사람 발화시간 $D_n$};
+\node at (5.95,0) {뒤 공백·소음};
+
+\node[rowname] at (-.2,-.88) {0초 기준 $X_n(0)$};
+\fill[margin] (0,-1.07) rectangle (\humanStart,-.69);
+\fill[human] (\humanStart,-1.07) rectangle (\speechEnd,-.69);
+
+\node[rowname] at (-.2,-1.76) {STT 입력 $X_n(\tau)$};
+\fill[margin] (0,-1.95) rectangle (\humanStart,-1.57);
+\fill[human] (\humanStart,-1.95) rectangle (\speechEnd,-1.57);
+\fill[pause] (\speechEnd,-1.95) rectangle (\inputEnd,-1.57);
+\node[below left,inner sep=1pt] at (\humanStart,-2.2) {$h_n$};
+\draw[<->,semithick] (\humanStart,-2.18)--node[below] {$D_n=\widehat e_n-h_n$} (\speechEnd,-2.18);
+\draw[<->,semithick] (\speechEnd,-2.18)--node[below] {실제로 남긴 뒤 녹음} (\inputEnd,-2.18);
+\end{tikzpicture}

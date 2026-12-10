@@ -1,0 +1,66 @@
+% !TeX program = xelatex
+% !TeX options = main.tex
+% Build from this directory, or run latexmk with -cd from the project root.
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{kotex}
+\setmainhangulfont{NanumMyeongjo}
+\setsanshangulfont{NanumGothic}
+\usepackage{graphicx}
+\usepackage{amsmath,tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\input{figure/duration_distribution}
+\usetikzlibrary{arrows.meta}
+\usepackage{float,needspace,subcaption}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[section]{placeins}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={노인 화자 fine-tuning을 위한 전처리},
+  linktoc=all,
+  bookmarksnumbered=true
+}
+\graphicspath{{../../asset/docs/05_note/figures/}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{목차}
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+
+\title{노인 화자 fine-tuning을 위한 전처리}
+\author{}
+\date{2026년 11월 24일}
+
+\begin{document}
+\maketitle
+
+선릉에서 진행한 노인–로봇 상호작용 실험의 녹음 파일 407개 중 348개를 전처리하였다.
+녹음을 대화 묶음 14,714개로 나눈 뒤, 로봇 음성 파일 15,016개와 노인 화자 음성 파일 10,306개를 생성하였다.
+이 중 9,293개에서는 발화 뒤 공백을 제거하기 전후의 전사 유사도를 비교하였다.
+최종 산출물은 전사와 절단 시각을 담은 CSV 한 개와, 이 CSV를 내장하여 원본 녹음에서 화자별 음성을 추출하는 Ubuntu 및 macOS 응용프로그램으로 정하였다(\ref{sec:deliverables}절).
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{section/01_raw_data}
+\input{section/02_transcripts}
+\input{section/03_audio_structure}
+\input{section/04_speaker_split}
+\input{section/05_endpoints}
+\input{section/06_todo}
+\input{section/07_deliverables}
+
+\clearpage
+\appendix
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\setcounter{table}{0}
+\input{appendix/recordings}
+\clearpage
+\input{appendix/endpoint_validation}
+
+\end{document}

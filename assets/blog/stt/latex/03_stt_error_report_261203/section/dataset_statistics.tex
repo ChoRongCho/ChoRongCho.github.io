@@ -1,0 +1,25 @@
+\Needspace{.34\textheight}
+\section{Dataset Statistics}
+\label{sec:dataset-statistics}
+
+참가자 71명의 녹음 347회차에서 확정 응답 7,905개를 추출하였다. 모든 조건에서 같은 응답과 수정 전사를 사용하였다. 뒤 녹음을 더 남기면 입력 음성의 총 길이만 늘고, 오류율 계산에 쓰는 수정 전사의 문자 수와 어절 수는 같았다.
+
+\begin{table}[H]
+\centering
+\caption{분석에 사용한 응답과 수정 전사}
+\label{tab:dataset-statistics}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+항목 & 수량 \\
+\midrule
+참가자 & 71명 \\
+응답 데이터 & 7,905개 \\
+수정 전사 어절 수 & 149,943어절 \\
+수정 전사 문자 수 & 433,024자 \\
+0초 조건 음성 총 길이 & 37.81시간 \\
+6초 조건 음성 총 길이 & 50.55시간 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+음성 총 길이는 각 조건에서 실제로 모델에 넣은 길이를 합산하였다. 참가자별 음성 길이와 Whisper의 0초 조건 CER은 부록~\ref{app:speaker-statistics}에 정리하였다.

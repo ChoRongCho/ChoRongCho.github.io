@@ -1,0 +1,8 @@
+\begin{tikzpicture}[lecture diagram,x=.063\linewidth,y=1.05cm]
+  \node[action box] (a) at (0,0) {Analyze (\(2\))};
+  \node[action box] (m) at (4.5,.85) {Move (\(2\))};
+  \node[action box] (c) at (9,0) {Calibrate (\(2\))};
+  \draw[thick] (a)--(m)--(c)--(a);
+  \node[anchor=north,align=center] at (4.5,-.12)
+    {Possible joint demand \(=6\)\\Available capacity \(=4\)};
+\end{tikzpicture}

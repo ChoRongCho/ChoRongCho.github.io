@@ -1,0 +1,162 @@
+\section{PDDL 2.1 Syntax for Temporal Planning}
+\label{app:pddl21}
+
+A temporal PDDL model uses a \emph{domain} to define reusable action schemas and a \emph{problem} to instantiate the objects, initial state, and goals. This appendix explains the syntax used by the warehouse model in \secref{sec:language-models}, then follows a plan through its start and end events. It covers the durative and numeric constructs in the PDDL 2.1 specification~\cite[Appendix A]{pddl}.
+
+\subsection{Domain and Problem Files}
+
+PDDL uses prefix notation. For example, \verb|(>= (energy r1) 2)| tests whether the energy of robot \texttt{r1} is at least \(2\). Typed lists place names before a hyphen and their type after it. Thus \verb|?from ?to - dock| declares two dock parameters. Names starting with \texttt{?} are variables inside a schema. Object names such as \texttt{d1} fill those parameters in a problem or a plan. A semicolon in PDDL starts a comment that extends to the end of the line.
+
+\begin{table}[H]
+\centering
+\caption{PDDL fields for a temporal domain and a problem instance.}
+\label{tab:pddl-fields}
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}Y@{}}
+\toprule
+Field & Meaning \\
+\midrule
+\texttt{(domain NAME)} & Names the domain inside the top-level \texttt{define} expression. \\
+\texttt{:requirements} & Declares the language features used by the domain. \\
+\texttt{:types}, \texttt{:constants} & Declare types and, when needed, named objects shared by all problems in the domain. \\
+\texttt{:predicates} & Declares Boolean relations such as \texttt{(occupied ?d - dock)}. \\
+\texttt{:functions} & Declares numeric fluents such as \texttt{(energy ?r - robot)}. \\
+\texttt{:action}, \texttt{:durative-action} & Declare instantaneous actions and actions with duration. \\
+\midrule
+\texttt{(problem NAME)}, \texttt{:domain} & Name the problem and select the domain it instantiates. \\
+\texttt{:objects} & Declares the typed objects that belong to this problem. \\
+\texttt{:init} & Sets facts and numeric values at time zero. Omitted Boolean facts default to false. Initialize each numeric fluent that the model will access. \\
+\texttt{:goal} & Specifies a condition on the final state, for example \texttt{(at-dock r1 d2)}. \\
+\texttt{:metric} & Optionally specifies what to optimize. \texttt{(:metric minimize total-time)} requests a small makespan. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Declare \texttt{:typing} for typed lists, \texttt{:negative-preconditions} for a condition such as \texttt{(not (occupied d2))}, and \texttt{:fluents} for numeric fluents in the original PDDL 2.1 specification. Use \texttt{:durative-actions} for durative operators and add \texttt{:duration-inequalities} if a duration is given by inequalities. \texttt{:continuous-effects} enables continuous numeric updates. A planner must support the features declared in its input~\cite[Appendix A.5]{pddl}.
+
+\clearpage
+\subsection{Action Syntax and the Three Condition Times}
+
+An instantaneous action uses \texttt{:parameters}, \texttt{:precondition}, and \texttt{:effect}. A durative action uses \texttt{:parameters}, \texttt{:duration}, \texttt{:condition}, and \texttt{:effect}. The following patterns show where the temporal qualifiers go.
+
+\begin{quote}\small
+\begin{verbatim}
+(:action close-route
+  :parameters (?from ?to - dock)
+  :precondition (route-open ?from ?to)
+  :effect (not (route-open ?from ?to)))
+
+:duration (= ?duration 5)
+:duration (and (>= ?duration 5) (<= ?duration 10))
+
+:condition (and (at start (at-dock ?r ?from))
+                (over all (route-open ?from ?to))
+                (at end (occupied ?to)))
+
+:effect (and (at start (occupied ?to))
+             (at end (at-dock ?r ?to)))
+\end{verbatim}
+\end{quote}
+
+The duration alternatives illustrate two separate choices for the same field. An equality fixes the duration. A lower and upper bound let the planner choose a duration inside the interval. If a duration bound depends on a fluent, an unqualified expression uses the start state. An explicit annotation can select the start or end state. For example, \verb|(at end (<= ?duration (deadline ?r)))| tests the upper bound using the end state. An \texttt{at start} condition is checked before the start effects. An \texttt{at end} condition is checked before the end effects. An \texttt{over all} condition must hold throughout the open interval \((s,e)\). To require a value at both endpoints as well, include all three qualifiers. Discrete effects use \texttt{at start} or \texttt{at end}~\cite[Sec. 5, Appendix A.3]{pddl}.
+
+The role of \texttt{not} depends on where it appears. In a condition it tests for absence. In an effect such as \verb|(at end (not (occupied ?from)))| it deletes the corresponding fact. Conditions describe what must hold and effects describe what changes.
+
+\subsection{Discrete and Continuous Numeric Effects}
+
+The warehouse model below uses a discrete update, \verb|(at start (decrease (energy ?r) 2))|, so the entire cost is charged at departure. Other discrete assignment operators include \texttt{assign}, \texttt{increase}, \texttt{scale-up}, and \texttt{scale-down}. An action that drains energy at a constant rate during execution can use a continuous effect instead. With \texttt{:fluents} and \texttt{:continuous-effects}, the relevant entries inside that action are
+
+\begin{quote}\small
+\begin{verbatim}
+:condition (and (at start (> (energy ?r) 0))
+                (over all (>= (energy ?r) 0))
+                (at end (>= (energy ?r) 0)))
+:effect (decrease (energy ?r) (* 0.5 #t))
+\end{verbatim}
+\end{quote}
+
+The symbol \texttt{\#t} is local elapsed time since the action started. During a five-unit move, the energy decreases gradually by a total of \(0.5\times 5=2.5\). With initial energy \(4\), it ends at \(1.5\). With initial energy \(2\), it reaches zero at elapsed time \(4\) and violates the invariant before completion~\cite[Sec. 9, Appendix A.3]{pddl}.
+
+For an external event at an absolute time, such as a satellite becoming visible at time \(10\) regardless of planner actions, use the timed initial literal extension of PDDL 2.2. The \texttt{at start} and \texttt{at end} qualifiers in PDDL 2.1 are relative to action instances~\cite{pddl22}.
+
+\clearpage
+\subsection{Complete Example With Route and Energy Constraints}
+\label{app:pddl-example}
+
+The following domain extends the warehouse move with a route condition and a numeric energy cost. A move reserves its destination at the start and keeps the origin reserved until arrival. It consumes \(2\) energy units at departure.
+
+\begin{quote}\small
+\begin{verbatim}
+(define (domain warehouse-temporal)
+  (:requirements :strips :typing :negative-preconditions
+                 :fluents :durative-actions :duration-inequalities)
+  (:types robot dock)
+  (:predicates
+    (at-dock ?r - robot ?d - dock)
+    (occupied ?d - dock)
+    (route-open ?from ?to - dock))
+  (:functions (energy ?r - robot) - number)
+
+  (:durative-action move
+    :parameters (?r - robot ?from ?to - dock)
+    :duration (and (>= ?duration 5) (<= ?duration 10))
+    :condition (and
+      (at start (at-dock ?r ?from))
+      (at start (not (occupied ?to)))
+      (at start (>= (energy ?r) 2))
+      (over all (route-open ?from ?to))
+      (at end (occupied ?to)))
+    :effect (and
+      (at start (not (at-dock ?r ?from)))
+      (at start (occupied ?to))
+      (at start (decrease (energy ?r) 2))
+      (at end (not (occupied ?from)))
+      (at end (at-dock ?r ?to)))))
+\end{verbatim}
+\end{quote}
+
+\begin{quote}\small
+\begin{verbatim}
+(define (problem free-dock-d2)
+  (:domain warehouse-temporal)
+  (:objects r1 r2 - robot d1 d2 d3 - dock)
+  (:init
+    (at-dock r1 d1) (occupied d1)
+    (at-dock r2 d2) (occupied d2)
+    (route-open d2 d3) (route-open d1 d2)
+    (= (energy r1) 4) (= (energy r2) 4))
+  (:goal (at-dock r1 d2))
+  (:metric minimize total-time))
+\end{verbatim}
+\end{quote}
+
+Dock \texttt{d3} starts free because \texttt{(occupied d3)} is absent from the initial state. The two listed routes remain open under this domain because the move never changes them. The route invariant would also restrict any later extension with a route-closing action. The end condition \texttt{(occupied ?to)} checks that the reservation survives until arrival.
+
+\clearpage
+\subsection{Reading and Checking a Timed Plan}
+
+A temporal plan line gives a start time, a ground action, and its duration in brackets. The following plan starts activities after the initial state at time \(0\), as in the original semantics~\cite[Secs. 7.1 and 8]{pddl}.
+
+\begin{quote}\small
+\begin{verbatim}
+1.000: (move r2 d2 d3) [5.000]
+7.000: (move r1 d1 d2) [5.000]
+\end{verbatim}
+\end{quote}
+
+\begin{table}[H]
+\centering
+\caption{State changes in the warehouse plan. At each happening, check endpoint conditions before applying the corresponding effects.}
+\label{tab:pddl-plan-trace}
+\begin{tabularx}{\linewidth}{@{}lL{.22\linewidth}Y@{}}
+\toprule
+Time & Event & Conditions and changes \\
+\midrule
+\(1\) & Start \texttt{r2} move & \texttt{r2} is at \texttt{d2} and \texttt{d3} is free. Reserve \texttt{d3}, remove the origin location fact, and reduce \texttt{r2} energy from \(4\) to \(2\). \\
+\(6\) & End \texttt{r2} move & The route held during the move and the reservation still holds. Release \texttt{d2} and place \texttt{r2} at \texttt{d3}. \\
+\(7\) & Start \texttt{r1} move & \texttt{r1} is at \texttt{d1} and \texttt{d2} is free. Reserve \texttt{d2}, remove the origin location fact, and reduce \texttt{r1} energy from \(4\) to \(2\). \\
+\(12\) & End \texttt{r1} move & Release \texttt{d1} and establish \texttt{(at-dock r1 d2)}, satisfying the goal. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The gap between times \(6\) and \(7\) matters. Starting the second move at \(6\) would make the same happening delete \texttt{(occupied d2)} and test whether it is false. The \emph{no-moving-targets} rule requires separation between those events. Plan checking covers the goal, duration bounds, endpoint conditions, invariants, and simultaneous reads and writes~\cite[Secs. 5.2 and 8]{pddl}.

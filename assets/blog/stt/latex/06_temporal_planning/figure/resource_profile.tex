@@ -1,0 +1,21 @@
+\begin{tikzpicture}[lecture diagram,x=.028\linewidth,y=.32cm]
+\foreach \offset/\heading in {0/{Before ordering},17/{After ordering}} {
+  \begin{scope}[shift={(\offset,0)}]
+    \draw[->] (0,0) -- (13.3,0) node[right,inner sep=1pt] {\(t\)};
+    \draw[->] (0,0) -- (0,7.1);
+    \foreach \val/\pos in {0/below,4/below,7/below left,8/below right,11/below} {
+      \draw (\val,.13)--(\val,-.13) node[\pos,inner sep=1pt] {\(\val\)};
+    }
+    \draw[window line] (0,4)--(12.8,4);
+    \node[anchor=east,inner sep=2pt] at (0,4) {\(4\)};
+    \node[anchor=east,inner sep=2pt] at (0,6) {\(6\)};
+    \node[anchor=west] at (0,7.8) {\heading};
+  \end{scope}
+}
+\fill[pattern=north east lines] (7,4) rectangle (8,6);
+\draw[very thick] (0,0)--(4,0)--(4,2)--(5,2)--(5,4)--(7,4)--(7,6)--(8,6)--(8,4)
+  --(10,4)--(10,2)--(11,2)--(11,0)--(12.8,0);
+\begin{scope}[shift={(17,0)}]
+  \draw[very thick] (0,0)--(4,0)--(4,2)--(5,2)--(5,4)--(11,4)--(11,0)--(12.8,0);
+\end{scope}
+\end{tikzpicture}

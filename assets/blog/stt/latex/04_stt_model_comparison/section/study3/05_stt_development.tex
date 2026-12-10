@@ -1,0 +1,30 @@
+\Needspace{.36\textheight}
+\subsection{Study 3: 비발화를 \textquotedbl{}발화 없음\textquotedbl{}으로 판단하는 STT 개발}
+
+\begin{itemize}
+  \item 비교 조건
+  \begin{itemize}
+    \item (a) baseline Whisper
+    \item (b) VAD + 디코딩 설정 조정
+    \item (c) 비발화 구간에 빈 라벨을 붙여 포함한 fine-tuning
+    \begin{itemize}
+      \item 이때는 대화 데이터 + PD/SR 데이터도 같이 학습. ? 삭제 오류 감소 겨냥
+      \item VAD는 삽입만 줄이지만 fine-tuning은 둘 다 줄인다는 목표..
+    \end{itemize}
+    \item (d) (b)와 (c)의 결합
+  \end{itemize}
+  \item 평가 1: train 과정에 포함되어 있지 않은 노년층 사람의 대화 데이터 + PD/SR 데이터
+  \item 평가 2: PWA 과제 상황 독백 데이터를 out-of-domain 일반화 검증용으로
+  \begin{itemize}
+    \item 우리가 가지고 있는 데이터 해도 되고, bank data를 사용해도 될듯
+  \end{itemize}
+  \item \textbf{오류 유형별 결과 보여주기}: 삽입이 줄었는지와 함께 \textbf{삭제가 늘지 않았는지}를 제시해야함. 이 트레이드오프가 “VAD만 쓰면 되지 않나?”에 대한 답. fine-tuning 포함된 모델이 좋아야함. 왜냐면 기존 whisper 에서 대화 상황이 아닐 때 삭제 오류가 가장 컸기 때문.
+  \item 예상하는 결과: 가설: (b)는 삽입만 줄이지만, (c)·(d)는 삭제를 늘리지 않으면서 삽입과 삭제를 모두 줄일 것
+\end{itemize}
+
+\Needspace{5\baselineskip}
+근력
+
+권력
+
+전처리 과정

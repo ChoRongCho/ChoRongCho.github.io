@@ -1,0 +1,66 @@
+\subsection{How Action Models and Timeline Models State Rules}
+\label{sec:timeline-models}
+
+Action-based and timeline-based descriptions can express the same dependencies with different primitives. An action rule says which values an operator requires and which values it can establish. For example, one action can establish location \(L_3\) from \(L_1\), and another can establish it from \(L_2\). A timeline synchronization rule starts with the token at \(L_3\). It can require that a token at \(L_1\) or \(L_2\) meets that token. The chosen predecessor provides the temporal explanation. State-variable planning systems such as EUROPA, ASPEN, and CHIMP specify token and synchronization rules. IxTeT, FAPE, CPT, and LCP are examples discussed with action-based modeling or constraint planning. Timeline-based models can encode action-based temporal planning~\cite{timeline-expressive}.
+
+An effect token may represent an initial fact, an action effect, or a timed initial literal, such as visibility during \([120,420]\). A condition token may represent an action condition, a goal, or a temporally extended goal. If the effect token occupies \([s_2,e_2]\) and the condition occupies \([s_1,e_1]\), coverage requires \(s_2\leq s_1\leq e_1\leq e_2\), with identical variables and values. In this token representation, two distinct effect tokens on the same timeline must be ordered. For the closed-interval diagram the allowed separation is \(e_1<s_2\) or \(e_2<s_1\), unless the tokens belong to different state variables. Compatible same-value persistence assertions in a chronicle obey the separate rule in \tabref{tab:separations}. The difference comes from the representation of tokens and the endpoint convention.
+
+The pick example in \figref{fig:pick} illustrates how temporal conditions and effects can have different offsets. The action runs from \(s\) to \(e\) with duration \(4\). The robot must stay at \(l\) during \([s,e]\), and the object must be at \(l\) during \([s-1,e-1]\) under the diagram convention. The new grip value begins at \(e-1\) and persists until a flexible end time \(u\). The busy token spans \([s,e]\) and can impose exclusive use. A planner may define adjacent transitions to meet by using half-open intervals or separating conflicting endpoint events according to the language semantics.
+
+\subsection{Refinement From an Empty Plan}
+\label{sec:refine-trace}
+
+Independent actions can often be ordered in more than one way. If Alice moves from \(A\) to \(B\) and Bob moves from \(C\) to \(D\), one can start before, during, or after the other if no causal or resource constraint links them. These schedules have different intermediate joint states even though the per-robot timelines use the same values in the same local order. A partial-order plan preserves those choices until a constraint makes an order necessary.
+
+The search starts with an empty action set. Initial facts say both robot \(r\) and object \(o\) are at location \(L_1\). The goal requires \(o\) at \(L_2\). \tabref{tab:refinement-steps} traces one complete search branch and the alternative repairs available at each step.
+
+\begin{table}[H]
+\centering
+\caption{Open conditions, alternative resolvers, and selected steps in the pick, move, and place search.}
+\label{tab:refinement-steps}
+\begin{tabularx}{\linewidth}{@{}L{.25\linewidth}YY@{}}
+\toprule
+Selected flaw & Resolver candidates & Refinement along the shown branch \\
+\midrule
+Goal \(o\) at \(L_2\) &
+Insert an action with that effect. &
+Insert \(\mathrm{place}(r,o,L_2)\). It creates grip and robot-location requirements. \\
+Object in grip &
+Insert \(\mathrm{pick}(r,o,L_1)\) or \(\mathrm{pick}(r,o,L_2)\). &
+Pick at \(L_1\), which introduces requirements for the object and robot at \(L_1\). \\
+Object at \(L_1\) before the pick &
+Unify with the initial token or insert a place action at \(L_1\). &
+Extend or link the initial object token. \\
+Robot at \(L_1\) before and during the pick &
+Unify with the initial robot-location token or insert a move from \(L_2\) to \(L_1\). &
+Link the initial robot token. \\
+Robot at \(L_2\) for placing &
+Insert \(\mathrm{move}(r,L_1,L_2)\) and link its arrival effect. &
+The move adds a condition requiring the robot at \(L_1\). \\
+Robot at \(L_1\) to start moving &
+Reuse the current \(L_1\) token or insert a move that produces it. &
+Extend the current \(L_1\) token through the start of the move. \\
+Exclusive busy intervals &
+Order the activities that use the same robot. &
+Put Pick before Move and Move before Place to respect the support links. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\CompletedTimelinesDiagram
+\caption{Timelines of the completed pick, move, and place plan. The object enters the grip during Pick, remains in the grip during Move, and reaches \(L_2\) during Place. The busy intervals order exclusive use of the robot.}
+\label{fig:full-refined-trace}
+\end{figure}
+
+The completed branch in \figref{fig:full-refined-trace} keeps the object in grip after picking, preserves that value during movement, and places it at \(L_2\). A forward planner commits to an action and its event order as it extends a state. The partial-plan search can select Place first because the open goal reveals exactly which effect is needed. Moving the object at \(L_1\) or \(L_2\) is a binding choice, and the event timings can remain symbolic.
+
+\subsection{The Refinement Procedure and Search Control}
+\label{sec:psp-procedure}
+
+Partial-plan search maintains a set of action instances, timelines with condition and effect tokens, and an STN. It can also maintain parameter bindings. Given a partial plan, select a flaw. If the plan has no flaws, return it. Otherwise enumerate legal resolvers, branch over the candidates, and recurse after applying each resolver and propagating. An empty resolver set makes that branch fail. The same procedure provides the search structure for the resource-enabled algorithm in \secref{sec:resource-search}.
+
+The algorithm can prioritize a flaw with the fewest available resolvers. Depth-first search is common in timeline-based systems. Best-first search ranks partial plans, and variants such as \(A^*\), weighted \(A^*\), and \(A_\varepsilon\) use a cost and a heuristic to guide that ranking. These methods need appropriate cost, heuristic, and model assumptions for their usual search guarantees. A least-commitment rule prefers a resolver that leaves other choices open. Distance-to-consistency estimates try to measure how much repair a partial plan still needs. If the domain provides informative actions, domain-specific resolver ordering can reduce the search further.
+
+Lifted planning keeps the actor, object, and location as variables until a constraint fixes them. For the grip goal, let the pick template be \(\mathrm{pick}(r',o',l')\). Unifying the effect \(\mathrm{at}(o')=\mathrm{grip}\) with the condition binds \(o'=o\), while \(r'\) and \(l'\) retain their allowed domains. A ground search branches immediately over the possible picks. The lifted plan records equalities, inequalities, and domains in a binding network beside the STN. FAPE, IxTeT, EUROPA, and LCP illustrate different uses of delayed binding. The constraint-network pattern also supports spatial constraints and resource reasoning~\cite{lcp,fape}.

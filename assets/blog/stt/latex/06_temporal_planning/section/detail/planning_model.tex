@@ -1,0 +1,25 @@
+\subsection{Models, Plans, and Applications}
+\label{sec:model}
+
+Automated planning uses a model of a system, an initial configuration, and a goal. The model describes the actions and their conditions and effects. A planner searches for a sequence, a partial order, a timed plan, or a strategy, depending on what the model requires. In the deterministic examples here, a solution follows from the supplied model. A planner cannot infer missing physical limits from a specification that never mentions them.
+
+Factories and warehouses motivate efficient use of machines, robots, and storage. Mission planning for rovers, aerial vehicles, and underwater vehicles adds communication windows, travel, and limited supplies. Satellite recovery and other safety-critical tasks add validity constraints, deadlines, and contingency handling. In those applications, the choice and the time of an action can both matter.
+
+\begin{figure}[H]
+\centering
+\WarehouseTransferDiagram
+\caption{A warehouse container transfer. The robot picks up the container from pile \(P_1\), carries it to dock \(d_2\), and unloads it into pile \(P_2\).}
+\label{fig:warehouse-transfer}
+\end{figure}
+
+In \figref{fig:warehouse-transfer}, a goal such as a container in a target pile requires a sequence of operations with intermediate conditions. A temporal specification can say that a destination is free just before arrival, that the origin becomes free after departure, and that a docking site is unavailable during a maintenance interval. It can also express a goal about the order of two services. The door example requires pressing the handle while pushing or pulling the door. The actions cooperate through an overlapping condition.
+
+A planning approach can organize these requirements around temporal action operators, around partly specified chronicles, or around a temporal planning graph. A temporal planning graph alternates fact layers and the starts, running intervals, and ends of actions. Unlike a single state sequence, a graph can represent several candidate events and the time when each first becomes available. The later heuristic discussion shows how relaxations use that information.
+
+\subsection{What the Time Domain Allows}
+
+An interval can be specified by its start \(s\) and duration \(d\), or by its endpoints \(s,e\) with \(e-s=d\). A timepoint represents one event such as an arrival. An interval represents a persisting condition or an activity such as communication. Choosing discrete time or dense time changes which event placements are available.
+
+Consider how many nonoverlapping actions with strictly positive duration fit inside ten time units. On a unit grid, each action occupies at least one unit and at most ten fit. Over dense time, if no minimum duration is imposed, for any chosen finite count \(n\) we can fit \(n\) actions of duration \(10/n\). A positive fixed lower bound on duration gives a finite limit in either domain. Dense time is also compatible with problems where action durations are fixed. The answer depends on the permitted durations as well as the time domain.
+
+A dense domain does not always make constraint solving harder. Linear programming over rationals admits polynomial-time algorithms, whereas general integer linear programming is hard. In temporal planning, complexity likewise depends on the constraints and the allowed semantics. \secref{sec:complexity-models} gives the complexity bounds for each model.

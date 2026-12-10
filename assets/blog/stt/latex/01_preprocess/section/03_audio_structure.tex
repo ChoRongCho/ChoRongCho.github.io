@@ -1,0 +1,77 @@
+\Needspace{.60\textheight}
+\section{음성 데이터의 단계별 구조}
+\label{sec:3}
+
+분리한 파일을 원본 녹음에서 같은 위치로 다시 자를 수 있도록, 모든 단계의 절단 시각을 원본 기준으로 기록하였다.
+첫 로봇 발화 앞의 설명을 제거하고 녹음을 대화 묶음으로 나눈 뒤, 각 묶음에서 로봇 질문과 사람 응답을 분리하였다.
+
+
+\subsection{전체 구조와 단계별 음성}
+\label{sec:3-1}
+
+대화 묶음 $I_n$은 한 로봇 질문부터 다음 질문 직전까지의 구간이다. 사람이 응답한 묶음에서는 응답 시작 시각을 기준으로 로봇 파일 $R_n$과 사람 파일 $H_n$을 잘랐다.
+
+\begin{figure}[H]
+\centering
+\input{figure/audio_structure}
+\caption{앞부분을 제거한 녹음 $B$와 그 안의 대화 묶음 $I_n$, 로봇 파일 $R_n$, 사람 파일 $H_n$}
+\label{fig:1}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+\textbf{단계} & \textbf{남긴 음성 또는 시각} & \textbf{시작 앞 여유} \\
+\midrule
+원본 $A$ & 연구자 설명과 전체 대화 & — \\
+앞부분 제거 $B$ & 첫 로봇 발화 $\delta_R$ 전부터 녹음 끝까지 & $\delta_R=0.3$초 \\
+대화 묶음 $I_n$ & 로봇 질문 $\delta_R$ 전부터 다음 질문 직전까지 & $\delta_R=0.3$초 \\
+로봇 파일 $R_n$ & 묶음 시작부터 사람 발화 직전까지 & $\delta_R$ (묶음에 포함) \\
+사람 파일 $H_n$ & 사람 발화 $\delta_H$ 전부터 묶음 끝까지 & $\delta_H=0.2$초 \\
+종료 시각 추정 & 사람이 말을 마친 시각 $\widehat e_n$ & — \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{절단 시각과 앞 여유}
+\label{sec:3-2}
+
+첫 음절이 잘리는 것을 줄이기 위해 발화 시작보다 조금 앞에서 잘랐다. 로봇 발화 앞에는 $\delta_R=0.3$초, 사람 발화 앞에는 $\delta_H=0.2$초의 여유를 두었다. 모든 절단 시각은 원본 녹음의 시작을 0초로 하여 기록하였다.
+
+
+\Needspace{.55\textheight}
+\subsection{구간을 나타낸 수식}
+\label{sec:3-3}
+
+원본 음성을 $A$, 전체 길이를 $T$로 나타내었다. $A[a:b]$는 원본의 $a$초부터 $b$초 직전까지 자른 음성으로 정의하였다. 각 녹음에서 시간순으로 $n=1,\ldots,N$을 부여하였다. 예를 들어 \texttt{101-2.m4a}에는 $I_1$부터 $I_{61}$까지 있다. 기존 파일명 \texttt{turn00}은 보고서의 첫 묶음 $I_1$에 해당한다.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}X@{}}
+\toprule
+\textbf{기호} & \textbf{의미} \\
+\midrule
+$r_n$ & 대화 묶음 $n$의 로봇 시작 기준 시각 \\
+$h_n$ & 사람이 말하기 시작한 시각 \\
+$c_n$ & 앞 여유를 포함한 사람 파일의 실제 시작 시각 \\
+$\widehat e_n$ & 세 후보를 비교하여 선택한 대표 종료 시각 \\
+$r_{n+1}$ & 다음 로봇 시작 경계. 마지막 묶음에서는 $r_{N+1}=T$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+앞부분을 제거한 녹음, 대화 묶음, 사람 음성의 절단 시작 시각을 각각 $b$, $s_n$, $c_n$으로 두었다.
+\begin{align*}
+ b &= \max(0, r_1-\delta_R), \\
+ s_n &= \max(b, r_n-\delta_R), \\
+ c_n &= \max(s_n, h_n-\delta_H).
+\end{align*}
+
+\begin{align*}
+ B &= A[b:T] && \text{앞부분을 제거한 전체 녹음}, \\
+ I_n &= A[s_n:r_{n+1}] && \text{로봇 질문·사람 응답 묶음}, \\
+ R_n &= A[s_n:h_n] && \text{로봇 파일}, \\
+ H_n &= A[c_n:r_{n+1}] && \text{뒤 공백을 포함한 사람 파일}.
+\end{align*}
+
+대표 종료 시각까지만 남긴 사람 음성은 $A[c_n:\widehat e_n]$로 나타내었다. 이때, 로봇만 말한 묶음은 $R_n=I_n$이며 사람 파일은 존재하지 않는다.

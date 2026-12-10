@@ -1,0 +1,66 @@
+% !TeX program = xelatex
+% !TeX options = main.tex
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{kotex}
+\setmainhangulfont{NanumMyeongjo}
+\setsanshangulfont{NanumGothic}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{float}
+\usepackage{booktabs,tabularx,array}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks]{hyperref}
+\usepackage{bookmark}
+\definecolor{reportlink}{HTML}{245C89}
+\hypersetup{
+  pdftitle={고령자 음성인식을 위한 파인튜닝 선행연구},
+  linktoc=all,
+  bookmarksnumbered=true,
+  linkcolor=reportlink,
+  citecolor=reportlink,
+  urlcolor=reportlink
+}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{목차}
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+\renewcommand{\refname}{References}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi: \nolinkurl{#1}}}
+
+\title{고령자 음성인식을 위한 파인튜닝 선행연구}
+\author{}
+\date{2026년 11월 30일}
+
+\begin{document}
+\maketitle
+
+한국어 고령자–로봇 대화의 녹음과 수정 전사를 활용한 음성인식 연구를 설계하기 위해, 선행연구가 어떤 인식 문제를 다루고 어떤 실험으로 개선을 확인했는지 검토하였다.
+음성인식 기술 연구에서는 적은 자료로 모델을 적응시킬 때 정확도와 학습 비용을 어떻게 비교했는지 살펴보았다.
+언어병리·고령자 음성 연구에서는 개인에게 맞춘 모델과 여러 화자에게 쓰는 모델의 목적을 살피고, 읽기에서 얻은 개선이 실제 대화로 이어지는지 평가한 방법을 정리하였다.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{section/01_background}
+\input{section/02_related_works}
+\input{section/03_paper_reviews}
+\input{section/04_research_direction}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrtnat}
+\begingroup
+\interlinepenalty=10000
+\bibliography{ref}
+\endgroup
+
+\end{document}

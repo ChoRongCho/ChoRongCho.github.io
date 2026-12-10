@@ -1,0 +1,49 @@
+\Needspace{.36\textheight}
+\section{사람 발화시간별 점수}
+\label{sec:speech-duration}
+
+사람의 말이 짧거나 길 때 전사 점수가 어떻게 달라지는지 확인하였다. 전처리에서 저장한 발화 시작점 \(h_n\)부터 대표 종료점 \(\widehat e_n\)까지를 사람 발화시간으로 계산하였다.
+\begin{equation}
+  D_n = \widehat e_n-h_n.
+  \label{eq:speech-duration}
+\end{equation}
+응답 도중 쉼은 \(D_n\)에 포함하였다. 발화 앞 여유와 종료점 뒤 공백은 \(D_n\)에서 제외하였다. 따라서 동일 응답은 0–6초의 모든 조건에서 같은 시간 구간에 속한다. 대표 종료점이 시작점과 같거나 앞선 30개는 이 절의 집계에서 제외하였다.
+
+\subsection{일곱 조건을 합친 추세}
+
+Figure~\ref{fig:duration-pooled}는 나머지 7,875개 응답의 일곱 조건, 총 55,125건의 전사 점수를 발화시간별로 집계하였다. CER·WER은 각 길이 구간의 편집 오류 수와 기준 문자·어절 수를 합산하여 계산하였다. 평균 유사도는 같은 길이 구간에 속한 전사의 유사도를 평균하였다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{error_rates_by_speech_duration.pdf}
+\caption{Scores by human speech duration, pooling the 0–6 s conditions.}
+\label{fig:duration-pooled}
+\end{figure}
+
+WER은 10초 이하에서 29.11\%로 가장 높았다. CER은 10–20초에서 10.58\%로 가장 낮았고, 평균 유사도는 20–30초에서 92.31\%로 가장 높았다.
+
+\begin{table}[H]
+\centering
+\caption{사람 발화시간 구간별 응답 수}
+\label{tab:speech-counts}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{6}{r}@{}}
+\toprule
+사람 발화시간(초) & $\leq 10$ & $10$–$20$ & $20$–$30$ & $30$–$60$ & $60$–$120$ & $>120$ \\
+\midrule
+응답 수 & 4,590 & 1,307 & 875 & 680 & 309 & 114 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{뒤 공백 길이별 추세}
+
+Figure~\ref{fig:duration-per-tail}는 같은 발화시간 구간에서 0–6초 조건의 결과를 각각 나타낸다. 일곱 그래프의 세로축 범위를 동일하게 두었다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{error_rates_by_speech_duration_and_tail.pdf}
+\caption{Scores by human speech duration for each post-speech condition, from 0 s to 6 s.}
+\label{fig:duration-per-tail}
+\end{figure}

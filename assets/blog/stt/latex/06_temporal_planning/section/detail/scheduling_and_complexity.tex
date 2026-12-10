@@ -1,0 +1,55 @@
+\subsection{Planning as Constraint-Based Scheduling}
+\label{sec:scheduling}
+
+Scheduling can provide the search machinery for temporal planning. An interval variable represents one activity with a start, end, duration, and possibly a presence decision. A precedence constraint links two activities, and a cumulative constraint enforces the sum of simultaneous demands. Optional intervals can represent alternative ways to perform work. Synchronization constraints connect an interval to the conditions it requires. CP Optimizer is one implementation of this scheduling view~\cite{cpoptimizer}.
+
+A resource-constrained project scheduling model normally starts with a known activity set. A temporal planning model must also decide which action types to instantiate and how to bind their parameters. If the candidate activities can be bounded, the same interval model can select them through presence variables. Support constraints ensure that chosen producers establish each required value. For example, an optional calibration can be present only when the chosen diagnostic branch requires it.
+
+The following small model uses the MiniZinc cumulative constraint to express the rover power example. It fixes the two required jobs and chooses the earliest feasible calibration through a makespan objective. The variable ordering and release constraints are explicit~\cite{minizinc}.
+
+\begin{quote}\small
+\begin{verbatim}
+include "cumulative.mzn";
+array[1..3] of var 0..20: s;
+array[1..3] of int: duration = [4, 6, 3];
+array[1..3] of int: demand = [2, 2, 2];
+constraint s[1] = 4 /\ s[2] = 5 /\ 7 <= s[3] /\ s[3] <= 10;
+constraint cumulative(s, duration, demand, 4);
+var 0..20: finish = max(i in 1..3)(s[i] + duration[i]);
+solve minimize finish;
+\end{verbatim}
+\end{quote}
+
+At \(s_3=7\) the cumulative constraint detects the three-way overload. At \(s_3=8\) the maximum demand is \(4\), and the makespan is \(11\). Since Move already ends at \(11\), no schedule with this activity set can finish earlier. The calculation also illustrates how constraint propagation can reject a start value before the solver has to enumerate every complete schedule.
+
+\subsection{Complexity Depends on the Model}
+\label{sec:complexity-models}
+
+Checking one STN is a polynomial graph problem. Finding a temporal plan can require unbounded search over action occurrences, object bindings, and time. Complexity results therefore specify the representation and assumptions, as shown in \tabref{tab:complexity}. Here PSPACE, EXPSPACE, and NEXPTIME denote polynomial space, exponential space, and nondeterministic exponential time, respectively. The class 2EXPTIME denotes doubly exponential deterministic time.
+
+\begin{table}[H]
+\centering
+\caption{Complexity of temporal planning. Bounds apply to the stated formulations.}
+\label{tab:complexity}
+\begin{tabularx}{\linewidth}{@{}L{.44\linewidth}Y@{}}
+\toprule
+Model or restriction & Plan-existence or strategy result \\
+\midrule
+Expressive discrete-time concurrent action model & EXPSPACE-complete~\cite{rintanen}. \\
+Dense-time action model without action self-overlap & PSPACE-complete for the studied action-based fragment~\cite{gigante}. \\
+Dense-time action model allowing self-overlap & In the studied formulation, EXPSPACE-complete with a fixed positive separation parameter, undecidable with strict nonzero separation and no fixed positive gap~\cite{gigante}. \\
+Discrete-time timeline planning with bounded token durations & EXPSPACE-complete. With the horizon supplied as part of the input, the bounded-horizon problem studied in the paper is NEXPTIME-complete~\cite{timeline-complexity}. \\
+Qualitative discrete-time timeline planning & PSPACE-complete for the qualitative model studied by Della Monica \emph{et al.}~\cite{qualitative-tp}. \\
+Dense-time timeline planning & Undecidable in general. Restrictions on synchronization and interval forms recover decidable cases, including EXPSPACE-, PSPACE-, and NP-complete fragments~\cite{bozzelli}. \\
+Timeline-based games with an adversarial environment & Deciding whether a winning strategy exists is 2EXPTIME-complete in the studied game model~\cite{timeline-games}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The discrete timeline result presumes the duration restriction in the original proof. A bound supplied as part of the input is different from a fixed constant horizon shared by every instance. A qualitative ordering problem is also a different model from one in which every temporal bound can carry arbitrary encoded integers. These assumptions determine which complexity bound applies.
+
+\subsection{Tradeoffs and Extensions}
+
+State-oriented methods can exploit classical heuristics because they maintain explicit fluent assignments. They can make timing or binding decisions earlier than necessary, and richer constraints complicate progression and duplicate detection. Time-oriented methods preserve useful scheduling flexibility and can express complex temporal relations directly. Their partial plans may have fewer concrete facts with which to guide heuristic search. A hybrid can retain both state information and a flexible STN.
+
+Continuous resources, temporal uncertainty, optimality, and trajectory preferences extend the same problem in different directions. A battery can decline at a rate during a move rather than at one event. A weather-dependent traverse can have an uncontrollable duration. An optimal plan can minimize makespan or total cost. A trajectory preference can favor visiting a charge station before a long drive, even if reaching the target remains the hard goal. The research questions arise when these extensions interact, for example when an energy-optimal schedule must remain dynamically controllable. The MIT lectures on flexible time and temporal logic illustrate how execution and trajectory requirements enter a larger robotic system~\cite{mit-flex,mit-logic}.

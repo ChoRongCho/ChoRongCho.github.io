@@ -1,0 +1,19 @@
+\subsection{배경}
+
+\begin{itemize}
+  \item 소셜 로봇이 노년층과 대화하려면 STT가 필수. 그런데 나이가 들수록, 그리고 실어증 같은 신경언어장애가 있을수록 발화 사이의 휴지와 묵음이 길어짐. 턴 대기 구간이 긴 대화형 HRI에서는 이 비발화 구간이 STT에 그대로 들어감. Whisper는 비발화 구간에서 hallucination을 일으킨다고 알려져 있고, 실어증 화자에게서 더 많이 나타남 (Koenecke et al., 2024)~\citep{koenecke2024careless}. 이러한 전사 오류는 로봇의 응답을 엉뚱하게 만들어 대화 흐름을 해칠 수 있으며, 임상 담화 지표 등의 오염 가능성이 있음
+  \begin{itemize}
+    \item 선행 연구: Koenecke, A., Choi, A. S. G., Mei, K. X., Schellmann, H., \& Sloane, M. (2024, June). Careless whisper: Speech-to-text hallucination harms. In \emph{Proceedings of the 2024 ACM conference on fairness, accountability, and transparency} (pp. 1672-1681)~\citep{koenecke2024careless}.
+    \begin{itemize}
+      \item 모델을 만들거나 고치지 않음. 그냥 whisper 기본 설정 api 를 사용해서 어떤 오류가 생기는지, 누구에게 더 많이 생기는지, 어떤 해를 끼칠 수 있는지 정도로 정리. 해결책 제시 x
+      \item Whisper는 비발화 구간에서 hallucination을 일으키고, 실어증 화자에게서 더 많다
+      \begin{itemize}
+        \item VAD(PyAnnote, Silero)로 비발화 비율을 쟀더니 실어증 화자가 41\%, 통제군이 15\%. hallucination이 생긴 구간은 비발화 비율이 더 높았음.
+      \end{itemize}
+      \item AphasiaBank 데이터도 whisper의 hallucination 분석함 (\textbf{영어} 음성 약 40시간을 썼어요. 실어증 화자 분량이 23시간이고, 나머지는 통제군)
+      \item 긴 휴지 같은 비음성 구간이 hallucination을 특히 잘 예측한다는 것을 로지스틱 회귀로 확인했고, 휴지가 길면 배경 소음 구간도 길어지고, 그 소음이 Whisper 출력의 씨앗이 된다는 가설을 제시
+      \item 저자들도 말에 휴지가 긴 사람들, 즉 언어장애가 있는 사람이나 노년층에게 하류 단계의 편향이 생길 수 있다고 우려
+      \item Google 등 경쟁 STT에서는 비슷한 hallucination이 발견되지 않았음 → whisper 고유의 특성
+    \end{itemize}
+  \end{itemize}
+\end{itemize}

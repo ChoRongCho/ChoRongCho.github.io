@@ -1,0 +1,23 @@
+\subsection{Extended Problems}
+
+These problems transfer the methods to different bounds, enablers, and resource demands. Record the assumptions behind each result, especially if the model leaves a time or object choice open.
+
+\begin{enumerate}
+\item \textbf{Composition and intersection.} Suppose \(I\) starts \(J\), \(J\) meets \(K\), and a direct constraint permits \(I\) to meet or overlap \(K\). Apply composition and intersection. Can the three constraints hold together?
+\item \textbf{Incremental propagation.} In \tabref{tab:stn-closure}, add \(c-b\geq-4\). Compute the tightened bound on \(b-c\). Then add \(c-b\geq0\) instead. Which cycle makes the second alternative infeasible?
+\item \textbf{Uncertainty.} A move finishes between time \(4\) and time \(7\), with its end observed. A sample must start one time unit after the move ends, and a mission deadline requires sampling to finish by time \(9\). The sample takes two time units. Is there a policy valid for every outcome? What is the smallest feasible deadline?
+\item \textbf{Enabler.} An effect sets the rover to the dock at time \(3\). A later action requires it to remain docked on \([6,8)\). Give a persistence assertion connecting the provider to the later requirement. A move wants to change the rover location at \(7\). Identify a repair.
+\item \textbf{Critical-set minimality.} Reuse \tabref{tab:mcs-pending} but raise capacity from \(100\) to \(110\). Check which former minimal sets still exceed capacity and whether any new minimal sets appear.
+\end{enumerate}
+
+\subsection{Extended Solutions}
+
+Use the strongest conclusion supported by the constraints. Distinguish a valid schedule from the guarantee that every remaining execution outcome satisfies the deadline.
+
+\begin{enumerate}
+\item Starting \(J\) gives \(e_I<e_J\). Meeting \(K\) gives \(e_J=s_K\). Thus \(I\) is before \(K\). The intersection of \(\{\mathrm{before}\}\) with \(\{\mathrm{meets},\mathrm{overlaps}\}\) is empty.
+\item The added bound gives \(b-c\leq4\), so the tight interval becomes \([2,4]\). Bounds at the endpoints are achievable with suitable choices of \(b-a\) and \(c-a\). Adding \(c-b\geq0\) instead gives \(c\to b\) of weight \(0\). The cycle \(c\to b\to a\to c\) has weight \(0-5+3=-2\).
+\item The policy starts the sample one unit after observing the move end. The latest sample end is \(7+1+2=10\). The deadline at \(9\) fails for the latest realization. Deadline \(10\) is feasible for every realization and is therefore the smallest feasible deadline.
+\item Protect the dock value over \([3,6)\) and keep the required interval \([6,8)\) in the chronicle. A change at \(7\) would occur inside the second interval. One repair moves the change to time \(8\) or later, if the next action allows it. Under the half-open convention, an event exactly at \(8\) needs the dock as its incoming value.
+\item The sets \(\{2,6\}\), \(\{4,6\}\), and \(\{3,4,5\}\) from the original list exceed \(110\). Set \(\{3,4,7\}\) now uses exactly \(110\), as do \(\{2,5\}\) and \(\{6,7\}\). The new set \(\{3,6,7\}\) uses \(130\) and every pair is within \(110\), so it becomes minimal. A clique search with the updated limit finds these four sets.
+\end{enumerate}

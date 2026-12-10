@@ -1,0 +1,63 @@
+% Conceptual layout: text size is fixed; horizontal distances are not to scale.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\normalsize]
+\definecolor{robot}{HTML}{3875C8}
+\definecolor{human}{HTML}{168779}
+\definecolor{pause}{HTML}{E4E9ED}
+\definecolor{margin}{HTML}{E4A530}
+\tikzset{label/.style={anchor=east,align=right}, stampguide/.style={densely dashed,gray}}
+
+\node[label] at (-.2,0) {원본 $A$};
+\fill[pause] (0,-.25) rectangle (1.5,.25);
+\fill[robot!75] (1.5,-.25) rectangle (9.2,.25);
+\node at (.75,0) {설명};
+\node[text=white] at (5.35,0) {로봇·사람 대화 전체};
+\node[above] at (0,.3) {$0$};
+\node[above] at (1.5,.3) {$r_1$};
+\node[above] at (9.2,.3) {$T$};
+
+\node[label] at (-.2,-1.15) {앞부분 제거 $B$};
+\coordinate (source-start) at (4.05,-1.4);
+\coordinate (source-end) at (5.95,-1.4);
+\coordinate (zoom-start) at (1.35,-2.05);
+\coordinate (zoom-end) at (8,-2.05);
+\fill[robot!12] (1.35,-1.4) rectangle (9.2,-.9);
+\fill[margin] (1.35,-1.4) rectangle (1.5,-.9);
+\fill[robot] (source-start) rectangle (5,-.9);
+\fill[human] (5,-1.4) rectangle (5.95,-.9);
+\fill[margin] (source-start) rectangle (4.12,-.9);
+\node at (2.775,-1.15) {$I_1,\ \ldots$};
+\node[text=white] at (5,-1.15) {$I_n$};
+\node at (7.575,-1.15) {$\ldots,\ I_N$};
+\draw[semithick] (source-start) rectangle (5.95,-.9);
+\draw[semithick] (source-start)--(zoom-start) (source-end)--(zoom-end);
+
+\node[label] at (-.2,-2.3) {대화 묶음 $I_n$};
+\fill[robot] (1.35,-2.55) rectangle (5,-2.05);
+\fill[human] (5,-2.55) rectangle (8,-2.05);
+\fill[margin] (1.35,-2.55) rectangle (1.5,-2.05);
+\node[text=white] at (3.2,-2.3) {로봇 질문};
+\node[text=white] at (6.5,-2.3) {사람 응답·공백};
+\draw[stampguide] (8,-2.7)--(8,-5.5);
+\node[anchor=west] at (8,-2.05) {$r_{n+1}$};
+
+\node[label] at (-.2,-3.45) {로봇 파일 $R_n$};
+\fill[robot] (1.35,-3.7) rectangle (5,-3.2);
+\node[text=white] at (3.2,-3.45) {로봇};
+\draw[stampguide] (5,-2.65)--(5,-4.15);
+\node[above] at (5,-3.18) {$h_n$};
+
+\node[label] at (-.2,-4.6) {사람 파일 $H_n$};
+\fill[human] (4.8,-4.85) rectangle (6.4,-4.35);
+\fill[pause] (6.4,-4.85) rectangle (8,-4.35);
+\fill[margin] (4.8,-4.85) rectangle (5,-4.35);
+\node[text=white] at (5.7,-4.6) {사람};
+\node at (7.2,-4.6) {뒤 공백};
+\node[above] at (4.8,-4.3) {$c_n$};
+
+\node[label] at (-.2,-5.75) {종료 시각 선택};
+\fill[human] (4.8,-6) rectangle (6.4,-5.5);
+\fill[human] (6.4,-5.75) circle (2pt);
+\node[anchor=west] at (6.6,-5.75) {$\widehat e_n$};
+\node[anchor=west,font=\small] at (0,-6.65)
+  {노랑: 시작 앞 여유\quad 회색: 설명 또는 뒤 공백};
+\end{tikzpicture}

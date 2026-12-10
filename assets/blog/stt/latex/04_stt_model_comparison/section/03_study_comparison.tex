@@ -1,0 +1,28 @@
+\section{Study 1 + Study 2 종합 ⇒ 노년층 whisper model 만 비교 (다른 건 context 뿐)}
+
+\begin{itemize}
+  \item PD, SR과 같은 과제일 때 (N=20)
+  \begin{itemize}
+    \item 총 오류율: (M=13.6\%, SD=7.0)
+    \item 오류 유형 별 오류율: 삽입 (M=0.927, SD=0.938) , 대체 (M=3.66, SD=2.72) , 삭제 (M=8.99, SD=4.93)
+  \end{itemize}
+  \Needspace{5\baselineskip}
+  \item 대화 과제일 때 (N=71)
+  \begin{itemize}
+    \item 총 오류율: (M=7.48\%, SD=3.78)
+    \item 오류 유형 별 오류율: 삽입 (M=4.99, SD=2.13) , 대체 (M=1.17, SD=0.92), 삭제 (M=1.31, SD=1.97)
+  \end{itemize}
+\end{itemize}
+
+\subsection{결론}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{whisper_error_profile_context.png}
+\caption{Whisper error profile in older adults: monologic tasks vs. robot conversation.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{총 오류율은 13.6 → 7.5로 오히려 낮아짐.} 대체·삭제는 크게 줄었지만, 삽입은 0.9 → 5.0으로 약 5배 늘어나 대화 맥락에서 가장 주된 오류로 보임
+  \item 대화 상황에서의 STT 활용은 전반적으로 더 정확함 (context가 주어지기 때문) → 하지만 남아 있는 오류의 2/3 이 hallucination 삽입 오류로 보임
+\end{itemize}

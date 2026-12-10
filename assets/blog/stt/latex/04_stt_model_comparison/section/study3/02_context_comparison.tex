@@ -1,0 +1,122 @@
+\subsection{Study 1: 맥락에 따른 STT 오류 프로파일}
+
+\subsubsection{previous 정리}
+
+\begin{itemize}
+  \item 1a. 로봇 대화: 노년층 71명, Whisper. 총 오류율은 낮지만 삽입 오류가 우세.
+  \item 1b. PD/SR 데이터 분석: 동일 화자 비교???
+  \begin{itemize}
+    \item 품은 좀 들지만.. 확실한 검증 방법이라고 생각함. 굳이 study1 을 가져갈 필요가 없음
+    \item 71명이 pre-post 에서 PD, SR을 진행한 녹음본이 남아있음. 이거 stt 돌리고 검증할 수 있음. (사람이 전사한 것도 있음! - 채점을 위해 해 놓음)
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{연구 질문 - 연구 방법 - 결과}
+
+\paragraph{연구 질문}
+
+\textbf{RQ1. [총 오류율]} 같은 화자의 Whisper-STT 총 오류율은 로봇 대화 상황과 그림 설명하기 과제 상황에서 차이가 있는가?
+
+\textbf{RQ2. [오류 유형별 오류율]} 같은 화자의 Whisper-STT 삽입·치환·삭제 오류율은 로봇 대화 상황과 그림 설명하기 과제 상황에 따라 다르게 나타나는가?
+
+\Needspace{.23\textheight}
+\paragraph{Outcome variable}
+
+\begin{itemize}
+  \item 대화 = 세션 5회 오류율의 단순 평균, PD = 과제 3개(Cat, Umbrella, HanRiver) 오류율의 단순 평균
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{} l Y @{}}
+\toprule
+지표 & 정의 \\
+\midrule
+총 오류율 & (삽입 + 치환 + 삭제 오류 음절 수) / 사람 수정본 총 음절 수 × 100 \\
+삽입 오류율 & 삽입 오류 음절 수 / 사람 수정본 총 음절 수 × 100 \\
+치환 오류율 & 치환 오류 음절 수 / 사람 수정본 총 음절 수 × 100 \\
+삭제 오류율 & 삭제 오류 음절 수 / 사람 수정본 총 음절 수 × 100 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{statistical methods}
+
+\begin{itemize}
+  \item Wilcoxon 부호순위 검정 (Z 값 보고)
+  \begin{itemize}
+    \item 대상자마자 (대화 - PD 의) 차이를 구함 → 이 차이의 크기마다 순위를 매김 → 대화가 높은 사람들의 순위 합과 PD가 높은 사람들의 순위 합을 비교 → 한쪽으로 크게 쏠리면 유의함
+    \item 값 자체 대신 순위로 비교 검정을 선택한 이유: STT 오류율은 개인차에 영향을 많이 받을 것으로 예상. 따라서 한 사람의 오류율이 크게 나오면 집단 평균에 영향을 받게 됨.
+  \end{itemize}
+  \item Holm p 보정: 같은 통계를 4번 돌리기 때문에 보정된 P 값을 사용함
+  \item 중앙값과 가운데 50\% 범위 (IQR)로 요약함
+  \item 효과 크기 \textbf{r} = |Z| / √N: 0.1 작음, 0.3 중간, 0.5 큼.
+\end{itemize}
+
+\paragraph{Results (t-대응표본으로 돌려도 결론 같음)}
+
+\begin{itemize}
+  \item 총 오류율의 경우 대화 \textless{} 그림 설명임. 하지만 오류 유형 별 오류율 비교 시 방향이 반대임. 삽입 오류만 대화 \textgreater{} 그림 설명이고, 나머지 치환 및 삭제 오류는 대화 \textless{} 그림 설명임. 오류 유형 별 비교의 경우 세 경우 모두 p\textless{}.001이고 효과 크기도 큼.
+  \item 총 오류율: \textbf{대화} (M = 7.54, SD = 3.78, Mdn = 7.16, IQR = [4.75, 8.38]) \textless{} \textbf{그림 설명} (M = 11.23, SD = 8.40, Mdn = 9.22, IQR = [5.90, 13.22])
+  \begin{itemize}
+    \item (Z = −3.15, p = .002, r = .37)
+  \end{itemize}
+  \item 삽입 오류율: 대화 (M = 5.06, SD = 2.18, Mdn = 4.71, IQR = [3.61, 6.75]) \textgreater{} 그림 설명 (M = 2.37, SD = 3.05, Mdn = 1.25, IQR = [0.48, 2.51])
+  \begin{itemize}
+    \item (Z = 5.25, p \textless{} .001, r = .62)
+  \end{itemize}
+  \item 치환 오류율: 대화 (M = 1.19, SD = 0.94, Mdn = 0.91, IQR = [0.52, 1.50]) \textless{} 그림 설명 (M = 3.76, SD = 3.71, Mdn = 3.09, IQR = [1.64, 4.40])
+  \begin{itemize}
+    \item (Z = −6.52, p \textless{} .001, r = .77)
+  \end{itemize}
+  \item 삭제 오류율: 대화 (M = 1.29, SD = 1.92, Mdn = 0.42, IQR = [0.06, 1.58]) \textless{} 그림 설명 (M = 5.11, SD = 4.44, Mdn = 4.10, IQR = [2.30, 6.28])
+  \begin{itemize}
+    \item (Z = −6.22, p \textless{} .001, r = .74)
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.93\linewidth]{fig1_error_profile.png}
+\caption{Whisper-STT error profile by context.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.93\linewidth]{fig2_paired.png}
+\caption{Within-speaker comparison: robot conversation vs. picture description.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{통계 검정 표}
+\small
+\begin{tabularx}{\linewidth}{@{} l Y Y r r r l @{}}
+\toprule
+지표 & 대화 Mdn [IQR] & PD Mdn [IQR] & Z & \emph{p} (Holm) & \emph{r} & 방향 \\
+\midrule
+총 오류율 & 7.16 [4.75, 8.38] & 9.22 [5.90, 13.22] & −3.15 & .002** & .37 & PD \textgreater{} 대화 \\
+삽입 & 4.71 [3.61, 6.75] & 1.25 [0.48, 2.51] & 5.25 & \textless{} .001*** & .62 & 대화 \textgreater{} PD \\
+치환 & 0.91 [0.52, 1.50] & 3.09 [1.64, 4.40] & −6.52 & \textless{} .001*** & .77 & PD \textgreater{} 대화 \\
+삭제 & 0.42 [0.06, 1.58] & 4.10 [2.30, 6.28] & −6.22 & \textless{} .001*** & .74 & PD \textgreater{} 대화 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{기술 통계}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} l J{.99} J{1.17} J{1.00} J{.79} J{1.18} J{.87} @{}}
+\toprule
+metric & Conversation M (SD) & Conversation Mdn [Q1, Q3] & Conversation Range & PD M (SD) & PD Mdn [Q1, Q3] & PD Range \\
+\midrule
+Total & 7.54 (3.78) & 7.16 [4.75, 8.38] & 0.93 - 22.87 & 11.23 (8.40) & 9.22 [5.90, 13.22] & 0.00 - 42.02 \\
+Insertion & 5.06 (2.18) & 4.71 [3.61, 6.75] & 0.78 - 10.58 & 2.37 (3.05) & 1.25 [0.48, 2.51] & 0.00 - 15.57 \\
+Substitution & 1.19 (0.94) & 0.91 [0.52, 1.50] & 0.10 - 5.48 & 3.76 (3.71) & 3.09 [1.64, 4.40] & 0.00 - 23.79 \\
+Deletion & 1.29 (1.92) & 0.42 [0.06, 1.58] & 0.00 - 9.88 & 5.11 (4.44) & 4.10 [2.30, 6.28] & 0.00 - 24.19 \\
+\bottomrule
+\end{tabularx}
+\end{table}

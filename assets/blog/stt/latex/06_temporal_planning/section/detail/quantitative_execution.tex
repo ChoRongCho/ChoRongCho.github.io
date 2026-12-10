@@ -1,0 +1,60 @@
+\subsection{Working With Delay Bounds}
+\label{sec:delay-propagation}
+
+Delay bounds can be propagated directly before graph conversion. Compose \([\ell,u]\) and \([\ell',u']\) along a path by adding their lower bounds and their upper bounds. Intersect parallel constraints by using the larger lower bound and the smaller upper bound. An interval is empty if its lower bound exceeds its upper bound~\cite{dechter}.
+
+For example, “within \(10\) seconds” gives \(-10\leq t_b-t_a\leq10\), while “\(b\) occurs \(5\) to \(7\) seconds after \(a\)” gives \(5\leq t_b-t_a\leq7\). If \(c\) must occur \(2\) to \(4\) seconds after \(b\), the path gives \(c-a\in[7,11]\) seconds. A direct bound of \([8,12]\) tightens it to \([8,11]\). Two alternative graph paths both constrain the difference, so the smaller path weight is the stronger upper bound.
+
+The earliest and latest times in \figref{fig:distance} appear in the origin row and column of \tabref{tab:stn-closure}. For example, \(d(O,b)=12\) bounds the latest time of \(b\), and \(d(b,O)=-6\) bounds its earliest time to \(6\). The same table gives the tight delay between any pair.
+
+\begin{table}[H]
+\centering
+\caption{All-pairs upper bounds for \figref{fig:distance}. An entry in row \(i\), column \(j\) gives \(d(i,j)\).}
+\label{tab:stn-closure}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+From / to & \(O\) & \(a\) & \(b\) & \(c\) \\
+\midrule
+\(O\) & \(0\) & \(2\) & \(12\) & \(5\) \\
+\(a\) & \(-1\) & \(0\) & \(10\) & \(3\) \\
+\(b\) & \(-6\) & \(-5\) & \(0\) & \(-2\) \\
+\(c\) & \(-3\) & \(-2\) & \(8\) & \(0\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bellman--Ford starts with distance zero at the origin and infinity elsewhere. It relaxes each edge \(i\to j\) of weight \(w\) by replacing the estimate for \(j\) with the smaller of its current value and the estimate for \(i\) plus \(w\). After \(|V|-1\) full passes, any further decrease identifies a reachable negative cycle. The extra origin described above lets the test reach every vertex.
+
+Floyd--Warshall starts with direct edges and then admits one new intermediate vertex \(k\) at a time. For each pair \(i,j\), it replaces \(d(i,j)\) with the smaller of its current value and \(d(i,k)+d(k,j)\). A negative diagonal identifies inconsistency. To tighten one edge \(i\to j\) to weight \(w\) in a consistent closed network, first check \(w+d(j,i)<0\). Otherwise the new distance from \(u\) to \(v\) is the smaller of \(d(u,v)\) and \(d(u,i)+w+d(j,v)\), using the old distances. A shortest path needs the newly tightened edge at most once because repeated use would include a nonnegative cycle. Cesta and Oddi studied incremental propagation of source bounds, and Planken studied incremental closure and related graph operations~\cite{cesta-oddi,planken}.
+
+A negative cycle identifies a subset of incompatible bounds. Removing a contradiction requires changing at least one bound on the cycle. A planner can use the cycle to explain failure, backtrack, or identify a relaxation. For example, raising the \(10\)-unit deadline in \figref{fig:cycles} to \(15\) removes the displayed contradiction. Other cycles still require checks.
+
+\subsection{Dispatch, Choice, and Uncontrollable Time}
+\label{sec:dispatch}
+
+A consistent network can run on a complete schedule chosen in advance or retain flexible execution windows. A \emph{dispatcher} commits events during execution and updates the remaining windows. The MIT Cognitive Robotics lecture compares offline scheduling and online dispatch. The temporal-network tutorial connects this distinction to propagation algorithms~\cite{mit-flex,icaps-networks,dispatch}.
+
+If event \(i\) runs at time \(t_i\), an edge \(i\to j\) of weight \(w\) tightens the latest time of \(j\) to \(t_i+w\). An edge \(j\to i\) of weight \(w'\) tightens the earliest time of \(j\) to \(t_i-w'\). Propagation to immediate neighbors alone can overlook implications in the original sparse graph. A dispatchable graph preserves the possible schedules while making local updates sufficient under its dispatch rule. All-pairs closure supplies the pairwise bounds. Dispatch algorithms can remove redundant edges while retaining local executability~\cite{dispatch}.
+
+The initial rover transmission start window is \([10,15]\). Suppose a check runs at time \(11\) and transmission must start \(2\) to \(4\) time units later. The start window tightens to \([13,15]\) and the chosen start with the duration fixes the end.
+
+A \emph{simple temporal network with uncertainty} (STNU) distinguishes executable events from contingent ones. If calibration begins at \(0\) and completes between times \(2\) and \(5\), nature selects the completion time and the dispatcher observes it. A measurement that must start one unit later has a valid online policy. Execute it one unit after observing completion. A single start time chosen before the observation cannot satisfy all outcomes. The example illustrates dynamic controllability, which asks whether a policy can respect all constraints using only observations available so far~\cite{icaps-networks}.
+
+\begin{table}[H]
+\centering
+\caption{Extensions of the STN and the modeling decision each extension adds.}
+\label{tab:stn-extensions}
+\begin{tabularx}{\linewidth}{@{}L{.30\linewidth}Y@{}}
+\toprule
+Network & Additional structure \\
+\midrule
+STN with uncertainty & Nature selects durations from known bounds. The executor acts using the observations available so far. \\
+Disjunctive temporal network & Constraints offer alternatives such as ordering one workshop operation before another or choosing the reverse. \\
+Conditional STN & Constraint labels specify which observed scenarios they apply in. A failed diagnostic can activate a recalibration constraint. \\
+Multi-agent STN & Agents maintain their own timepoints and share the constraints that coordinate their actions. \\
+Time-dependent STN & Permitted lags can depend on an event time, for example if travel time depends on departure. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Temporal networks can also combine conditional scenarios and uncontrollable durations, or impose probabilistic bounds. Consistency asks for a feasible assignment. Dispatchability concerns efficient execution of a flexible plan. Dynamic controllability asks for an online strategy under uncontrollable durations~\cite{icaps-networks}.

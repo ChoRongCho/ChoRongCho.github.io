@@ -1,0 +1,11 @@
+\section{Related Work}
+
+\begin{itemize}
+  \item 관련 STT 연구는 크게 세 갈래로 볼 수 있다.
+  \begin{itemize}
+    \item \textbf{화자·과제·모델에 따른 전사 성능 비교.} 고령자의 챗봇 대화에서 여러 STT 모델을 비교하고, 실어증 발화에서 Whisper의 전사 성능을 평가한 연구가 있다~\citep{vandijk2025clinic,sanguedolce2024aphasia}.
+    \item \textbf{비발화 구간과 Whisper 환각.} 발화 사이의 휴지나 입력에 붙인 비발화 소리가 실제로 없던 전사와 어떻게 관련되는지 분석한다~\citep{koenecke2024careless,baranski2025nonspeech}.
+    \item \textbf{입력 전처리와 파인튜닝.} VAD(음성 활동 검출)로 입력 구간을 나누거나, 비발화 녹음과 빈 전사를 짝지어 Whisper를 학습시키는 접근이 있다~\citep{bain2023whisperx,wang2025calmwhisper}.
+  \end{itemize}
+  \item 본 연구에서는 같은 한국어 고령자–로봇 대화 응답을 기준으로 말끝 뒤 녹음 길이, STT 입력 절단, 파인튜닝의 효과를 비교한다. 말끝에 새로 붙은 말과 전사에서 빠진 실제 답변을 각각 확인한다.
+\end{itemize}

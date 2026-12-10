@@ -1,0 +1,52 @@
+\section{Methods}
+\label{sec:experiment}
+
+말끝 뒤 녹음의 영향을 비교하기 위해 각 응답의 시작점과 수정 전사를 고정하고, 끝 시각만 바꾸었다. 확정 응답 7,905개마다 일곱 조건을 구성하여 RTX~5090에서 Whisper large-v3로 총 55,335건을 전사하였다. 음성은 처음부터 최대 30초씩 연속으로 읽었으며, 구간별 전사는 순서대로 이었다.
+
+\subsection{Post-Speech Audio Conditions}
+
+모든 시각은 원본 녹음 \(A\)의 시작부터 계산하였다. \(c_n\)은 사람 발화 앞 여유 0.2초를 반영한 절단 시작점, \(\widehat e_n\)은 전처리에서 선택한 대표 발화 종료점, \(E_n\)은 기존 사람 WAV의 끝이다. \(\tau\)는 \(\widehat e_n\) 뒤에 남길 최대 시간이다. 전처리 단계 전체와 기호는 부록~\ref{app:audio-structure}에 정리하였다.
+
+\begin{align}
+  H_n &= A[c_n:E_n], \label{eq:wav-length}\\
+  X_n(\tau) &= A[c_n:\min(\widehat e_n+\tau,E_n)]. \label{eq:stt-length}
+\end{align}
+
+\begin{center}
+\input{figure/tail_length}
+\end{center}
+
+\textbf{0초 조건}은 \(X_n(0)=A[c_n:\widehat e_n]\)이다. \(\tau>0\)에서는 그 입력 뒤에 원래 녹음의 묵음이나 소음이 이어진다. 6초 조건의 실제 추가 시간은 평균 5.80초였다. 409개는 WAV 끝에서 먼저 멈췄고, 그중 41개는 추가 시간이 0초였다.
+
+\subsection{Transcription Scoring}
+
+\(r_n\)과 \(\widehat r_n\)은 각각 \(n\)번째 발화의 수정 전사와 평가할 STT 전사이다.
+\(S\), \(D\), \(I\)는 두 전사를 맞추는 데 필요한 대치, 삭제, 삽입 횟수이다.
+아래첨자 \(\mathrm{c}\)와 \(\mathrm{w}\)는 각각 문자와 어절을, \(L_{\mathrm{c}}\)와 \(L_{\mathrm{w}}\)는 해당 발화의 수정 전사 문자 수와 어절 수를 뜻한다.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}lc>{\raggedright\arraybackslash}X@{}}
+\toprule
+지표 & 발화별 수식 (\%) & 계산 단위 \\
+\midrule
+CER & \(\displaystyle 100\frac{S_{\mathrm{c}}+D_{\mathrm{c}}+I_{\mathrm{c}}}{L_{\mathrm{c}}}\)
+    & 문자. 공백은 제외하고 문장부호는 유지하였다. \\
+WER & \(\displaystyle 100\frac{S_{\mathrm{w}}+D_{\mathrm{w}}+I_{\mathrm{w}}}{L_{\mathrm{w}}}\)
+    & 어절. 공백으로 나누고 문장부호는 유지하였다. \\
+유사도 & \(\displaystyle 100\left(1-\frac{d(r'_n,\widehat r'_n)}{\max(\lvert r'_n\rvert,\lvert\widehat r'_n\rvert)}\right)\)
+    & 문자. 영문을 소문자로 바꾸고 한글·영문·숫자만 남겼다. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\(r'_n\)과 \(\widehat r'_n\)은 유사도 계산용으로 정리한 전사이며, \(d\)는 두 전사 사이의 문자 편집 거리(레벤슈타인 거리)이다.
+
+\subsection{Response and Participant Averages}
+
+참가자마다 전사 분량이 다르므로, 모든 응답을 합한 결과와 참가자에게 같은 비중을 준 결과를 함께 보았다.
+\begin{enumerate}
+  \item[(1)] \textbf{전체 평균.} CER과 WER은 전체 오류 수를 각각 수정 전사의 전체 문자 수와 어절 수로 나누었다. 유사도는 응답별 점수를 평균하였다.
+  \item[(2)] \textbf{평균의 평균.} 참가자별로 같은 방법을 적용해 CER·WER·유사도를 구한 뒤, 참가자 71명의 점수를 같은 비중으로 평균하였다.
+\end{enumerate}

@@ -1,0 +1,69 @@
+\subsection{Lee 외(2026) · 고령자 음성의 합성 증강}
+\label{sec:lee}
+
+고령자 음성인식에서 합성 학습 자료를 더할 때의 효과를 조사하였다.
+합성할 문장을 만드는 방식과 합성 음성의 수, 음성 합성에 참조할 화자의 구성을 비교하였다~\citep[3--5장 및 표 II--IV]{lee2026augmentation}.
+
+\subsubsection{데이터}
+
+영어와 한국어 자료에서 고령 화자의 음성을 골랐고, 고령자 대화에 맞게 바꾼 문장에 대응하는 음성을 합성하였다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+항목 & 내용 \\
+\midrule
+영어 원본 & Common Voice 18.0, 70세 이상 화자, 7,480개 발화(12시간 57분) \\
+한국어 원본 & VOTE400, 75세 이상 화자 104명. 원문 보고 기준 100,000개 발화(10시간) \\
+자료 분할 & 한국어 자료의 학습·시험 화자 분리 여부는 원문에 미기재 \\
+합성 자료 & GPT-5로 원본 전사를 고령자의 일상 대화에 맞게 바꾼 뒤 OpenVoice2로 음성을 합성. 참조 화자별 합성 음성 수를 비슷하게 배정 \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsubsection{학습 조건}
+
+같은 원본 자료에서 합성 자료 추가와 신호 변형을 각각 적용하고, 두 방법을 함께 쓴 조건도 비교하였다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+항목 & 설정 \\
+\midrule
+기본 모델 & Whisper small·medium·large-v2·large-v3 \\
+비교 방법 & 원본만 학습, 음성 속도 변경, SpecAugment, 합성 음성·전사 쌍 추가 및 다른 증강과 병용 \\
+학습률과 일정 & 16\,kHz 음성, AdamW, 학습률 \(10^{-5}\), 배치 16, 가중치 감쇠 0.01, 5 epoch \\
+\bottomrule
+\end{tabularx}\par}
+
+\href{https://arxiv.org/html/2604.24770v1}{원문 3장 및 4장}
+
+\subsubsection{실험 결과}
+
+영어에서는 WER, 한국어에서는 CER을 중심으로 증강 효과를 평가하였다.
+
+\begin{table}[H]
+\centering
+\caption{고령자 음성의 학습 자료 증강 조건별 오류율}
+\label{tab:lee}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+비교 조건 & 영어 WER & 한국어 WER & 한국어 CER \\
+\midrule
+원본만 학습 & 4.1\% & 11.6\% & 5.5\% \\
+음성 속도 변경 & 3.9\% & 10.7\% & 5.1\% \\
+SpecAugment & 3.6\% & 10.1\% & 4.8\% \\
+고령자 문맥 문장 + 음성 합성 & 2.2\% & 6.1\% & 2.9\% \\
+고령자 문맥 문장 + 음성 합성 + 속도 변경 & 2.1\% & 5.9\% & 2.9\% \\
+고령자 문맥 문장 + 음성 합성 + SpecAugment & \textbf{2.1\%} & \textbf{4.8\%} & \textbf{2.7\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\href{https://arxiv.org/html/2604.24770v1}{원문 표 IV-(1)}
+
+\begin{itemize}
+  \item \textbf{문장 구성.} 표 II의 한국어 CER은 원본 문장 합성 4.5\%, 일반 LLM 문장 합성 3.5\%, 고령자 문맥 문장 합성 2.9\%였다. 고령자 문맥 합성의 한국어 WER은 표 II에서 5.2\%, 표 IV-(1)에서 6.1\%로 각각 보고되어, WER은 각 표의 비교 안에서 해석하였다.
+  \item \textbf{합성 자료량.} 원문 표 III에서는 원본 대비 10--100\%를 더하였다. 10\%와 30\% 조건의 참조 화자는 각각 2명과 4명이고, 50\% 이상은 8명이다. 낮은 비율을 포함한 비교에서는 자료량과 참조 화자 수가 함께 바뀌었다.
+  \item \textbf{참조 화자 구성.} 참조 화자 8명을 사용한 별도 비교의 한국어 CER은 여성 4명·남성 4명에서 3.3\%, 여성만 사용했을 때 3.9\%, 남성만 사용했을 때 3.7\%였다.
+\end{itemize}

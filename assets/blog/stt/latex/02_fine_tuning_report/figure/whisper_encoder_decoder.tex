@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+  node distance=6mm,
+  box/.style={
+    draw=black!35,
+    fill=black!4,
+    rounded corners=1mm,
+    text width=23mm,
+    minimum height=12mm,
+    inner xsep=1.5mm,
+    align=center,
+    font=\small
+  },
+  model/.style={box, draw=teal!65!black, fill=teal!10, font=\small\bfseries},
+  flow/.style={-{Latex[length=2mm]}, semithick, draw=black!65}
+]
+\node[box] (audio) {\textbf{음성 입력}\\{\footnotesize 시간·주파수}};
+\node[model, right=of audio] (encoder) {인코더};
+\node[box, right=of encoder] (representation) {음성의\\내부 표현};
+\node[model, right=of representation] (decoder) {디코더};
+\node[box, right=of decoder] (transcript) {\textbf{전사}\\{\footnotesize “안녕하세요”}};
+
+\draw[flow] (audio) -- (encoder);
+\draw[flow] (encoder) -- (representation);
+\draw[flow] (representation) -- (decoder);
+\draw[flow] (decoder) -- (transcript);
+\end{tikzpicture}

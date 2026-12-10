@@ -1,0 +1,81 @@
+\subsection{Park·Lee(2025) · 파인튜닝 방법 비교}
+\label{sec:park-lee}
+\begingroup
+\setlength{\intextsep}{8pt}
+
+Park·Lee는 학습 자료가 적은 한국어 자폐 스펙트럼 화자 음성에서 어느 파인튜닝 방법이 인식 정확도와 학습 효율을 함께 높이는지 조사하였다~\citep{park2025finetuning}.
+
+\subsubsection{데이터}
+
+네 화자 모두의 발화를 학습과 시험에 나누어, 같은 화자의 새 발화에서 학습 방법을 비교하였다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+항목 & 내용 \\
+\midrule
+화자와 발화 & 자폐 스펙트럼 화자 4명이 읽은 한국어 생활 명령문 \\
+자료량 & 6,699개 발화, 7.74시간 \\
+자료 분할 & 화자마다 학습·검증·시험을 8:1:1로 분할 \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsubsection{학습 조건}
+
+두 LoRA 조건은 rank와 alpha를 같게 두고 적용할 층을 달리하였다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+항목 & 설정 \\
+\midrule
+기본 모델 & Whisper-small 중심. 모델 크기 비교에는 base와 large-v2를 추가 \\
+비교 방법 & 전체 학습, 인코더·디코더 단독 학습, LoRA 등 \\
+학습률과 일정 & 전체 학습 \(3\times 10^{-6}\), 인코더·디코더 단독과 LoRA \(10^{-4}\). 배치 32, warm-up 500 step, 최대 50 epoch \\
+LoRA 설정 & rank 32, alpha 64, dropout 0.1. Q·V 조건과 Q·K·V·O 및 완전연결층 조건을 비교 \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsubsection{실험 결과}
+
+small에서는 학습 방법별로, base와 large-v2에서는 전체 학습과 선택한 LoRA로 비교하였다.
+
+\begin{table}[H]
+\centering
+\caption{학습 방법과 모델 크기에 따른 문자 오류율}
+\label{tab:park-small}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{Whisper-small의 학습 방법 비교}} \\
+\midrule
+비교 조건 & 갱신 범위 & 학습 비율 & CER \\
+\midrule
+학습 전 & 기본 Whisper-small & — & 26.38\% \\
+전체 파인튜닝 & 기존 가중치 전체 & 100\% & 7.89\% \\
+선택적 파인튜닝 & 인코더만 & 48.19\% & 9.91\% \\
+선택적 파인튜닝 & 디코더만 & 63.53\% & 12.22\% \\
+LoRA & 어텐션의 Q·V & 1.46\% & 8.98\% \\
+LoRA & 어텐션의 Q·K·V·O 및 완전연결층 & 5.36\% & \textbf{7.09\%} \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{모델 크기별 비교}} \\
+\midrule
+모델 & 학습 전 CER & 전체 학습 CER & LoRA CER \\
+\midrule
+Whisper-base & 36.62\% & 12.46\% & \textbf{11.17\%} \\
+Whisper-small & 26.38\% & 7.89\% & \textbf{7.09\%} \\
+Whisper-large-v2 & 19.31\% & 5.02\% & \textbf{4.51\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+전체 학습 대비 CER은 Q·V LoRA에서 1.09\%p 높았고, 적용 범위를 넓힌 LoRA에서 \textbf{0.80\%p} 낮았다.
+범위를 넓힌 설정은 base와 large-v2에서도 전체 학습보다 CER이 낮았다.
+전체 학습과 LoRA의 학습률은 달랐으며, 시험은 같은 네 화자의 읽기 발화로 진행하였다.
+\href{https://www.isca-archive.org/interspeech_2025/park25g_interspeech.pdf}{원문 표 2·3}
+\endgroup

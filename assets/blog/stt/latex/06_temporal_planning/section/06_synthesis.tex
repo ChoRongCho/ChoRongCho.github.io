@@ -1,0 +1,55 @@
+\Needspace{10\baselineskip}
+\section{Choosing a Planning Approach}
+\label{sec:synthesis}
+
+The appropriate search depends on which decisions the model leaves open.
+If the activities and most dependencies are known, a scheduling model can
+assign times and resources directly. If the planner must discover actions
+that achieve a goal, the search also needs a way to introduce those
+actions. \tabref{tab:approaches} summarizes the options covered in this
+lecture.
+
+\begin{table}[H]
+\caption{Planning approaches and the decisions they make.}
+\label{tab:approaches}
+\centering
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}XX@{}}
+\toprule
+Approach & Main decisions & Suitable starting point \\
+\midrule
+Resource scheduling &
+Assign times and enforce precedence and capacity. &
+The model already specifies jobs and most dependencies. \\
+Symbolic-time progression &
+Choose the next event and constrain its time in an STN. &
+The initial state and action model support forward heuristics. \\
+Chronicle refinement &
+Select a provider or conflict repair and propagate timing and bindings. &
+Goals, timed facts, and conflicts can guide action insertion. \\
+Bounded SMT &
+Choose action occurrences, fluent values, and times up to an event bound. &
+A bounded formula can represent both action and timing choices. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{One Mission, Two Search Directions}
+
+Progression in \secref{sec:progression} and chronicle refinement in
+\secref{sec:chronicles} can construct the same rover mission in different
+orders. Progression can start with Sample, use its effects to
+start Analyze, and then select Transmit. Chronicle refinement can start
+with the transmission goal and insert Analyze and Sample as providers.
+Both approaches must enforce the transmission window and avoid overloading
+the shared power supply.
+
+\subsection{Checks Before Execution}
+
+A candidate plan is ready for execution if its conditions, timing, and
+resource use are jointly feasible. Check that every selected action has
+valid parameters and duration, that every condition has support for the
+full interval it requires, and that the execution satisfies all deadlines
+and capacities. If the environment controls some durations, check that
+the execution policy can handle the allowed outcomes.
+
+\input{section/detail/scheduling_and_complexity}

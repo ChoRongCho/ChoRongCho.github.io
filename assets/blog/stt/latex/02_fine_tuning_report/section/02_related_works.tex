@@ -1,0 +1,50 @@
+\section{Related Works}
+
+\ref{sec:related-asr}절은 음성인식의 \textbf{모델 적응 방법을 제안하거나 정확도와 학습 비용을 비교한 연구}를 다룬다.
+\ref{sec:related-clinical}절은 말·언어장애 화자나 고령자의 \textbf{어떤 발화를 개선하고 어디에서 효과를 확인할지}를 다룬다.
+LoRA는 첫 번째 절에서는 비교 대상이고, 두 번째 절에서는 개인화에 사용하는 학습법이 될 수 있다.
+
+\subsection{ASR Adaptation Methods and Efficiency}
+\label{sec:related-asr}
+
+기술 연구는 사전학습 모델을 새 언어나 화자 집단에 적응시킬 때, \textbf{전사 정확도를 유지하거나 높이면서 학습 비용을 줄이는 방법}을 찾는다.
+자연어처리에서 제안된 어댑터와 LoRA는 갱신할 가중치를 줄이는 방법이다~\citep{houlsby2019adapters,hu2022lora}.
+음성인식 연구에서는 Whisper를 공통 출발점으로 두고, 같은 자료에서 각 학습 방법의 오류율과 갱신 파라미터 수 등을 비교하였다~\citep{radford2023whisper,liu2024whisper,imam2026adaptation}.
+
+학습 범위를 줄인 조건의 정확도는 \textbf{어느 층을 갱신하는지}에 따라 달랐다.
+\citep{liu2024whisper}의 7개 저자원 언어 실험에서는 인코더 하단을 일부 고정한 조건의 평균 WER이 전체 학습보다 낮았다.
+Q·V에만 적용한 LoRA의 오류율은 이 다국어 실험과 한국어 읽기 실험 모두에서 전체 학습보다 높았다.
+한국어 읽기 실험에서 LoRA를 Q·K·V·O와 완전연결층까지 적용했을 때에는 전체 학습보다 오류율이 낮았다~\citep{liu2024whisper,park2025finetuning}.
+
+\citep{imam2026adaptation}에서는 DoRA가 약 400만 개의 파라미터를 갱신해 전체 학습(약 2억 4천만 개)에 가까운 WER을 얻었다. 22.0\%와 22.1\%의 차이는 반복 학습의 변동 범위 안에 있었다.
+\citep{xiao2026dama}는 같은 rank를 모든 층에 적용하는 조건과 층마다 rank를 달리하는 조건을 여러 언어와 학습량에서 비교하였다.
+새 언어를 추가하는 과제에서는 기존 언어의 인식 성능도 유지할 필요가 있다. LoRA-Whisper는 새 언어와 기존 언어를 구분해 평가하였다~\citep{song2024lorawhisper}.
+
+\subsection{Clinical and Older Adult Speech}
+\label{sec:related-clinical}
+
+한 사람에게 맞춤 모델을 제공할지, 여러 화자에게 공통 모델을 쓸지에 따라 학습 자료와 시험 대상이 달라진다.
+초기 개인화 연구는 주로 \textbf{같은 화자의 짧은 읽기 음성}에서 개선을 평가하였다.
+\citep{shor2019personalization}은 개인별 녹음량과 갱신할 층을 바꾸었고, \citep{green2021disordered}은 말장애 화자 432명의 짧은 구절에서 공통 모델과 개인 모델을 비교하였다.
+실제 대화로 평가 범위를 넓힌 \citep{tobin2024conversation}에서는 학습에 대화를 포함할 때 대화 전사가 개선되었다.
+말더듬 화자를 다룬 \citep{mujtaba2025stuttered}에서도 학습에 포함한 발화가 중요하였다. 읽기만으로 개인화하면 공통 모델보다 자발화 WER이 높아졌고, 읽기와 자발화를 함께 쓰면 낮아졌다.
+\citep{huber2026dysarthric}은 한 화자의 읽기 학습량을 바꾸고 실제 앱 음성을 따로 시험하여, 동일 화자에서도 읽기와 일상 음성을 구분해 효과를 평가하였다.
+
+여러 화자에게 공통으로 적용할 모델이라면 \textbf{학습에 없던 화자}와 별도로 수집한 자료에서의 성능이 중요하다.
+\citep{sanguedolce2024aphasia}는 뇌졸중 후 실어증 음성에 적응한 Whisper를 내부 시험 화자와 별도 AphasiaBank 자료에서 평가하였다.
+전사를 임상이나 의사소통 연구에 사용할 때에는 오류율 외에 무엇을 기록하는지도 평가 대상이다. 치매 화자 연구에서는 머뭇거림 표현의 검출을, 실어증 인터뷰 연구에서는 실제로 하지 않은 문장의 생성을 따로 측정하였다~\citep{akinrintoyo2025whisperd,koenecke2024careless}.
+
+VOTE400은 고령 화자의 한국어 읽기와 대화를 수집하였고, 장기요양시설 연구에서는 기존 인터뷰에 사람 전사를 연결하여 학습 자료를 확보하였다~\citep{jang2021vote400,hacking2023longterm}.
+고령자 맥락으로 재작성한 문장을 합성해 학습에 추가하는 방법은 자료 부족에 대응하는 한 사례이다~\citep{lee2026augmentation}.
+고령자와 챗봇의 실제 대화에서 공개 모델을 평가한 \citep{vandijk2025clinic}은 사용 환경에 맞춘 시험 자료의 사례를 제시하였다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+비교 항목 & 음성인식 기술 연구 & 언어병리·고령자 음성 연구 \\
+\midrule
+주된 질문 & 어느 부분을 갱신하면 정확도와 학습 비용이 어떻게 달라지는가? & 어떤 사람의 어떤 발화에서 적응 효과가 나타나는가? \\
+바꾸는 조건 & 갱신 범위, LoRA 적용 위치와 rank, 학습 자료량 & 개인 또는 집단의 음성, 읽기·자발화, 실제·합성 자료 \\
+평가 설계 & 같은 시험 자료에서 학습 방법별 CER·WER과 학습 비용 비교 & 같은 사람의 새 발화, 학습에 없던 화자, 다른 과제·자료를 질문에 맞춰 평가 \\
+\bottomrule
+\end{tabularx}\par}

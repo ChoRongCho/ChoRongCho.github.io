@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1430" viewBox="0 0 1600 1430"><style>text{font-family:"Noto Sans CJK KR","Noto Sans CJK JP",sans-serif}</style><rect width="100%" height="100%" fill="#f5f7fb"/>
+<text x="65" y="37" fill="#17243b" font-size="36" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">음성 전처리와 stamp의 관계</text>
+<text x="67" y="91" fill="#617189" font-size="21" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">101-2 실제 결과 · 모든 시각은 원본 녹음 시작을 0초로 표시</text>
+<rect x="43" y="143" width="1514" height="365" rx="20" fill="white"/>
+<text x="67" y="163" fill="#17243b" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">전체 녹음에서 첫 interaction까지</text>
+<text x="350" y="202" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">0초</text>
+<text x="1510" y="202" fill="#617189" font-size="16" font-weight="400" text-anchor="end" dominant-baseline="text-before-edge">T = 2115.942초</text>
+<rect x="67" y="232" width="29" height="29" rx="8" fill="#e8edf6"/>
+<text x="81.5" y="233" fill="#17243b" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">0</text>
+<text x="111" y="232" fill="#17243b" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">원본 음성</text>
+<text x="111" y="265" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">A · 101-2.m4a</text>
+<rect x="350" y="232" width="1160" height="45" rx="7" fill="#d4ddec"/>
+<rect x="405.1185149070452" y="232" width="1104.8814850929548" height="45" rx="0" fill="#8caee9"/>
+<text x="900" y="241" fill="#173a74" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">초기 설명 + 로봇·사람 대화 전체</text>
+<line x1="405.1185149070452" y1="222" x2="405.1185149070452" y2="379" stroke="#6f819b" stroke-width="1" stroke-dasharray="5 5"/>
+<rect x="67" y="315" width="29" height="29" rx="8" fill="#e8edf6"/>
+<text x="81.5" y="316" fill="#17243b" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">1</text>
+<text x="111" y="315" fill="#17243b" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">기준점 절단 음성</text>
+<text x="111" y="348" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">B · trimmed.wav</text>
+<rect x="405.1185149070452" y="315" width="1104.8814850929548" height="45" rx="7" fill="#cce9e5"/>
+<text x="900" y="324" fill="#195b55" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">첫 로봇 0.3초 전부터 원본 끝까지</text>
+<text x="413.1185149070452" y="370" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">b = 100.541초</text>
+<rect x="67" y="410" width="29" height="29" rx="8" fill="#e8edf6"/>
+<text x="81.5" y="411" fill="#17243b" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">2</text>
+<text x="111" y="410" fill="#17243b" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">interaction 음성</text>
+<text x="111" y="443" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">I_0, I_1, …</text>
+<rect x="405.1185149070452" y="410" width="17.159263550099126" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="422.1133126723191" y="410" width="19.352140681102185" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="441.3009875685961" y="410" width="16.06282498459757" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="457.1993467683684" y="410" width="19.90035996385302" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="476.9352409473962" y="410" width="16.06282498459757" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="492.83360014716857" y="410" width="6.194877895083664" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="498.864012257427" y="410" width="17.707482832849905" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="516.4070293054517" y="410" width="33.05762274987137" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="549.3001862704979" y="410" width="12.22529000534223" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="561.3610104910149" y="410" width="54.986394059902295" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="616.1829387660919" y="410" width="35.2504998808746" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="651.2689728621413" y="410" width="29.76830705336681" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="680.8728141306829" y="410" width="9.484193591588337" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="690.1925419374459" y="410" width="71.98119182517621" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="762.0092679777968" y="410" width="5.09843932958222" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="766.9432415225538" y="410" width="13.321728570843788" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="780.1005043085722" y="410" width="10.580632157089894" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="790.516670680837" y="410" width="10.580632157089667" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="800.9328370531016" y="410" width="11.677070722591452" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="812.4454419908677" y="410" width="9.484193591588337" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="821.765169797631" y="410" width="10.032412874339002" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="831.6331168871448" y="410" width="11.677070722591338" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="843.1457218249109" y="410" width="8.38775502608678" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="851.3690110661724" y="410" width="17.159263550099126" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="868.3638088314464" y="410" width="5.098439329582106" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="873.2977823762033" y="410" width="22.093237094856022" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="895.2265536862341" y="410" width="14.418167136345346" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="909.4802550377542" y="410" width="4.002000764080549" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="913.3177900170095" y="410" width="12.225290005342117" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="925.3786142375264" y="410" width="5.646658612332999" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="930.8608070650341" y="410" width="16.06282498459757" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="946.7591662648066" y="410" width="17.159263550099013" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="963.7539640300805" y="410" width="6.743097177834329" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="970.3325954230897" y="410" width="19.900359963852907" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="990.0684896021174" y="410" width="15.51460570184679" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1005.418629519139" y="410" width="12.77350928809301" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1018.0276730224067" y="410" width="13.321728570843675" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1031.1849358084253" y="410" width="12.773509288092782" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1043.793979311693" y="410" width="13.869947853594567" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1057.4994613804624" y="410" width="13.86994785359434" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1071.2049434492315" y="410" width="11.677070722591452" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1082.7175483869978" y="410" width="54.43817477715129" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1136.991257379324" y="410" width="7.8395357433360005" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1144.6663273378347" y="410" width="17.70748283284979" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1162.2093443858594" y="410" width="19.900359963852907" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1181.9452385648872" y="410" width="18.25570211560057" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1200.0364748956626" y="410" width="8.38775502608678" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1208.2597641369243" y="410" width="17.707482832849564" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1225.8027811849488" y="410" width="29.22008777061592" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1254.8584031707396" y="410" width="29.768307053366925" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1284.4622444392812" y="410" width="31.961184184369813" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1316.258962838826" y="410" width="7.8395357433360005" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1323.9340327973368" y="410" width="24.28611422585891" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1348.0556812383707" y="410" width="20.996798529354464" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1368.8880139828998" y="410" width="17.70748283285002" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1386.4310310309245" y="410" width="10.580632157089894" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1396.8471974031893" y="410" width="23.189675660357352" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1419.8724072787215" y="410" width="4.002000764080549" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1423.709942257977" y="410" width="27.02721063961303" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="1450.5726871127647" y="410" width="7.8395357433360005" height="43" rx="0" fill="#bbd0ef" stroke="white"/>
+<rect x="1458.2477570712756" y="410" width="51.7522429287244" height="43" rx="0" fill="#e4edfb" stroke="white"/>
+<rect x="405.1185149070452" y="408" width="17.159263550099126" height="47" rx="0" fill="#3974dc" stroke="#173a74"/>
+<line x1="425.27777845714434" y1="432" x2="482.27777845714434" y2="475" stroke="#3974dc" stroke-width="2"/>
+<text x="492.27777845714434" y="466" fill="#3974dc" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">첫 interaction I_0를 아래에서 확대</text>
+<rect x="43" y="528" width="1514" height="659" rx="20" fill="white"/>
+<text x="67" y="548" fill="#17243b" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">확대: 첫 interaction I_0</text>
+<text x="67" y="587" fill="#617189" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">원본 100.541–131.841초 · 31.300초 길이</text>
+<line x1="350" y1="645" x2="1510" y2="645" stroke="#92a1b6" stroke-width="2"/>
+<line x1="350.0" y1="640" x2="350.0" y2="652" stroke="#92a1b6" stroke-width="1"/>
+<text x="350.0" y="616" fill="#617189" font-size="15" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">100.541</text>
+<line x1="515.2536741214058" y1="640" x2="515.2536741214058" y2="652" stroke="#92a1b6" stroke-width="1"/>
+<text x="515.2536741214058" y="616" fill="#617189" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">105</text>
+<line x1="700.5571884984026" y1="640" x2="700.5571884984026" y2="652" stroke="#92a1b6" stroke-width="1"/>
+<text x="700.5571884984026" y="616" fill="#617189" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">110</text>
+<line x1="885.8607028753993" y1="640" x2="885.8607028753993" y2="652" stroke="#92a1b6" stroke-width="1"/>
+<text x="885.8607028753993" y="616" fill="#617189" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">115</text>
+<line x1="1071.1642172523962" y1="640" x2="1071.1642172523962" y2="652" stroke="#92a1b6" stroke-width="1"/>
+<text x="1071.1642172523962" y="616" fill="#617189" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">120</text>
+<line x1="1256.4677316293928" y1="640" x2="1256.4677316293928" y2="652" stroke="#92a1b6" stroke-width="1"/>
+<text x="1256.4677316293928" y="616" fill="#617189" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">125</text>
+<line x1="1510.0" y1="640" x2="1510.0" y2="652" stroke="#92a1b6" stroke-width="1"/>
+<text x="1510.0" y="616" fill="#617189" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="text-before-edge">131.841</text>
+<line x1="361.1182108626197" y1="653" x2="361.1182108626197" y2="1145" stroke="#d5deeb" stroke-width="1" stroke-dasharray="5 5"/>
+<line x1="1010.8293929712459" y1="653" x2="1010.8293929712459" y2="1145" stroke="#d5deeb" stroke-width="1" stroke-dasharray="5 5"/>
+<line x1="1510.0" y1="653" x2="1510.0" y2="1145" stroke="#d5deeb" stroke-width="1" stroke-dasharray="5 5"/>
+<rect x="67" y="690" width="29" height="29" rx="8" fill="#e8edf6"/>
+<text x="81.5" y="691" fill="#17243b" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">2</text>
+<text x="111" y="690" fill="#17243b" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">interaction</text>
+<text x="111" y="723" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">I_0 = A[s_0 : r_1]</text>
+<rect x="350" y="690" width="1160" height="51" rx="7" fill="#e7eef8"/>
+<rect x="350" y="690" width="11.11821086261972" height="51" rx="0" fill="#e6ad45"/>
+<rect x="361.1182108626197" y="690" width="649.7111821086262" height="51" rx="0" fill="#3974dc"/>
+<rect x="1010.8293929712459" y="690" width="499.17060702875415" height="51" rx="0" fill="#158478"/>
+<text x="685.9738019169328" y="701" fill="white" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">로봇 구간</text>
+<text x="1260.414696485623" y="701" fill="white" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">사람 발화 + 뒤의 공백·소음</text>
+<rect x="67" y="789" width="29" height="29" rx="8" fill="#e8edf6"/>
+<text x="81.5" y="790" fill="#17243b" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">3</text>
+<text x="111" y="789" fill="#17243b" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">로봇 음성</text>
+<text x="111" y="822" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">R_0 · turn00_robot.wav</text>
+<rect x="350" y="789" width="660.8293929712459" height="45" rx="6" fill="#3974dc"/>
+<text x="680.4146964856229" y="799" fill="white" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">100.541 → 118.372초</text>
+<rect x="67" y="882" width="29" height="29" rx="8" fill="#e8edf6"/>
+<text x="81.5" y="883" fill="#17243b" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">3</text>
+<text x="111" y="882" fill="#17243b" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">사람 음성</text>
+<text x="111" y="915" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">H_0 · turn00_human.wav</text>
+<rect x="1003.4172523961658" y="882" width="506.58274760383415" height="48" rx="6" fill="#158478"/>
+<rect x="1003.4172523961658" y="882" width="7.412140575080002" height="48" rx="0" fill="#e6ad45"/>
+<text x="1260.414696485623" y="893" fill="white" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="text-before-edge">118.172 → 131.841초</text>
+<line x1="1003.4172523961658" y1="881" x2="965.4172523961658" y2="854" stroke="#cc7800" stroke-width="2"/>
+<text x="956.4172523961658" y="840" fill="#cc7800" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="text-before-edge">c_0 = h_0 − 0.2초</text>
+<line x1="361.1182108626197" y1="741" x2="397.1182108626197" y2="766" stroke="#cc7800" stroke-width="2"/>
+<text x="405.1182108626197" y="750" fill="#cc7800" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">r_0 = 100.841초 · 시작 앞 0.3초 포함</text>
+<line x1="1010.8293929712459" y1="680" x2="1010.8293929712459" y2="940" stroke="#114f49" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="1021.8293929712459" y="944" fill="#158478" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">h_0 = 118.372초 · 사람 시작</text>
+<rect x="67" y="1006" width="29" height="29" rx="8" fill="#e8edf6"/>
+<text x="81.5" y="1007" fill="#17243b" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="text-before-edge">4</text>
+<text x="111" y="1006" fill="#17243b" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">발화 종료 stamp</text>
+<text x="111" y="1039" fill="#617189" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">e_0 후보를 같은 축에 표시</text>
+<rect x="1003.4172523961658" y="1021" width="506.58274760383415" height="18" rx="5" fill="#dbeeea"/>
+<line x1="1059.7495207667728" y1="988" x2="1059.7495207667728" y2="1062" stroke="#cc7800" stroke-width="3"/>
+<rect x="1055.7495207667728" y="1026" width="8" height="8" rx="4" fill="#cc7800"/>
+<line x1="1126.7552715654951" y1="988" x2="1126.7552715654951" y2="1062" stroke="#8653be" stroke-width="3"/>
+<rect x="1122.7552715654951" y="1026" width="8" height="8" rx="4" fill="#8653be"/>
+<line x1="1059.7495207667728" y1="1062" x2="1037.7495207667728" y2="1091" stroke="#cc7800" stroke-width="2"/>
+<text x="1029.7495207667728" y="1084" fill="#cc7800" font-size="17" font-weight="700" text-anchor="end" dominant-baseline="text-before-edge">e_0(Whisper) = 119.692초</text>
+<line x1="1126.7552715654951" y1="988" x2="1164.7552715654951" y2="981" stroke="#8653be" stroke-width="2"/>
+<text x="1174.7552715654951" y="968" fill="#8653be" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">e_0(VAD) = 121.500초</text>
+<text x="1510" y="1137" fill="#17243b" font-size="17" font-weight="700" text-anchor="end" dominant-baseline="text-before-edge">r_1 = 131.841초 · 다음 로봇 시작</text>
+<rect x="43" y="1208" width="1514" height="169" rx="18" fill="#eaf0f9"/>
+<text x="67" y="1226" fill="#17243b" font-size="21" font-weight="700" text-anchor="start" dominant-baseline="text-before-edge">그림을 읽는 기준</text>
+<text x="67" y="1264" fill="#17243b" font-size="19" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">가로 위치가 같으면 원본의 같은 시각이다. 0.3초·0.2초 여유도 실제 비율로 표시했다.</text>
+<text x="67" y="1297" fill="#617189" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">주황: Whisper 종료점 / 보라: VAD 종료점. 강제 정렬은 추가 예정이며, 두 표시는 확정값이 아닌 후보이다.</text>
+<text x="67" y="1331" fill="#617189" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">사람 파일 H_0는 공백·소음을 포함한다. stamp를 기록한 뒤 그 구간대로 원본에서 자른다.</text>
+<text x="67" y="1390" fill="#617189" font-size="14" font-weight="400" text-anchor="start" dominant-baseline="text-before-edge">자료: 101-2/results.json · 05_human_vad 중간 결과 / 위쪽은 전체 시간축, 아래쪽은 첫 interaction 확대</text>
+</svg>

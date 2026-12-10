@@ -1,0 +1,56 @@
+\subsection{Composition Tables and Propagation}
+\label{sec:composition}
+
+Composition derives a relation along a chain. Intersection combines requirements on the same pair. For example, the direct statements \(a\leq b\) and \(a\geq b\) identify \(a=b\), while the chain \(a<b=c\) implies \(a<c\). A temporal network represents points or intervals as vertices and relations as edge labels.
+
+For points, \(\{<,>\}\) means different times, \(\{<,=,>\}\) places no restriction, and the empty label denotes contradiction. To compose sets of relations, take the union of the results for all pairs of basic relations. \tabref{tab:point-composition} gives those cases.
+
+\begin{table}[H]
+\centering
+\caption{Point-algebra composition. A row constrains \(a\) relative to \(b\), a column constrains \(b\) relative to \(c\), and the cell gives the possibilities for \(a\) relative to \(c\).}
+\label{tab:point-composition}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \(<\) & \(=\) & \(>\) \\
+\midrule
+\(<\) & \(\{<\}\) & \(\{<\}\) & \(\{<,=,>\}\) \\
+\(=\) & \(\{<\}\) & \(\{=\}\) & \(\{>\}\) \\
+\(>\) & \(\{<,=,>\}\) & \(\{>\}\) & \(\{>\}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Path consistency applies \eqref{eq:path} to every triple until the labels stop changing. A worklist implementation revisits triples that use a changed label. After tightening \(R_{ij}\), update \(R_{ji}\) using the converse. If \(R_{ij}=\{<\}\), \(R_{jk}=\{=\}\), and \(R_{ik}=\{<,=\}\), the last label shrinks to \(\{<\}\). If the original \(R_{ik}\) were \(\{=\}\), it would shrink to the empty set. Labels can only shrink, so propagation terminates. Over a dense order, path consistency decides satisfiability for point algebra. With disequalities, some surviving pairwise possibilities may still be impossible in every solution, so a satisfiability test and the computation of a minimal label on every edge are different tasks~\cite{vilain}.
+
+For intervals, \tabref{tab:allen-full} gives all thirteen relations. If \(I\) is before \(J\) and \(J\) meets \(K\), then \(e_I<s_J<e_J=s_K\), so \(I\) is before \(K\). If \(I\) is before \(J\) and \(J\) is after \(K\), both intervals lie before \(J\), but their relation to one another remains unrestricted. Interval propagation uses intersection and composition in the same pattern as point propagation.
+
+\begin{table}[H]
+\centering
+\caption{All thirteen basic relations of Allen interval algebra. The table assumes \(s_I<e_I\) and \(s_J<e_J\).}
+\label{tab:allen-full}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Relation of \(I\) to \(J\) & Additional endpoint conditions & Converse \\
+\midrule
+Before       & \(e_I<s_J\)                 & After \\
+Meets        & \(e_I=s_J\)                 & Met by \\
+Overlaps     & \(s_I<s_J<e_I<e_J\)         & Overlapped by \\
+Starts       & \(s_I=s_J\) and \(e_I<e_J\) & Started by \\
+During       & \(s_J<s_I\) and \(e_I<e_J\) & Contains \\
+Finishes     & \(s_J<s_I\) and \(e_I=e_J\) & Finished by \\
+Equals       & \(s_I=s_J\) and \(e_I=e_J\) & Equals \\
+After        & \(e_J<s_I\)                 & Before \\
+Met by       & \(e_J=s_I\)                 & Meets \\
+Overlapped by & \(s_J<s_I<e_J<e_I\)        & Overlaps \\
+Started by   & \(s_I=s_J\) and \(e_J<e_I\) & Starts \\
+Contains     & \(s_I<s_J\) and \(e_J<e_I\) & During \\
+Finished by  & \(s_I<s_J\) and \(e_I=e_J\) & Finishes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We can construct the interval composition table by enumerating weak orders of the six endpoints of \(I,J,K\). Give each endpoint an integer rank from \(0\) through \(5\), allowing ties. Retain orders in which each start precedes its own end. Classify all three interval pairs by \tabref{tab:allen-full}. Add the \(I,K\) relation to the cell indexed by the \(I,J\) and \(J,K\) relations. This also explains the translation to point comparisons. A disjunction of basic relations remains a disjunction after the translation.
+
+The interval algebra has \(2^{13}=8{,}192\) relation sets. A nonempty path-consistent closure can still have no global solution. The University of California, Irvine notes give the complete composition matrix and worked relation-set examples. Nebel and Bürckert identified the ORD-Horn subclass, on which path consistency decides satisfiability~\cite{uci-allen,nebel}.
+
+The difference between a satisfiability test and exact closure can be seen with four points. Impose \(a\leq b\leq d\), \(a\leq c\leq d\), and \(b\ne c\). If \(a=d\), both \(b\) and \(c\) would also equal that time, so every model has \(a<d\). A single three-point path through \(b\) or \(c\) leaves \(a=d\) possible, because neither path alone includes the disequality. The revised point-algebra report uses this example to distinguish path consistency from exact computation of all constraints~\cite{vilain}.

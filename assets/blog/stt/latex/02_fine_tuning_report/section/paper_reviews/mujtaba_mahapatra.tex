@@ -1,0 +1,71 @@
+\subsection{Mujtaba·Mahapatra(2025) · 말더듬 음성의 개인화}
+\label{sec:mujtaba}
+
+말더듬 화자 여러 명의 음성으로 학습한 공통 모델에 사용자 본인의 음성을 추가하였을 때,
+읽기와 자발화의 오류율이 어떻게 달라지는지 비교하였다~\citep[2--3장 및 표 1]{mujtaba2025stuttered}.
+
+\subsubsection{데이터}
+
+공통 모델은 FluencyBank로 학습하고, 읽기와 면접 응답이 함께 있는 HeardAI에서 개인화를 시험하였다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+항목 & 내용 \\
+\midrule
+공통 모델 자료 & FluencyBank의 읽기·인터뷰, 화자 12명, 1,373개 발화(2.21시간) \\
+개인화·시험 자료 & HeardAI의 화자 18명, 읽기 1,071개(2.51시간), 자발화 405개(1.05시간). 자발화는 채용 면접 질문에 즉석에서 답한 음성 \\
+자료 분할 & 읽기를 학습에 포함한 두 조건은 질문 범주가 학습·시험에 겹치지 않도록 3분할 교차검증. 자발화만 학습한 조건은 같은 화자의 읽기 음성으로 시험 \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsubsection{학습 조건}
+
+같은 공통 모델에서 출발해 개인화에 넣는 발화 유형의 조합을 바꾸었다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+항목 & 설정 \\
+\midrule
+기본 모델 & Whisper-small \\
+비교 방법 & 공통 모델에서 출발해 참가자별로 읽기만, 자발화만, 읽기와 자발화를 모두 사용한 개인 모델을 학습 \\
+LoRA 설정 & 선형층에 적용. rank 128, alpha 256, dropout 0.05 \\
+학습률과 일정 & 학습률 \(10^{-5}\), 배치 8, 최대 20 epoch. 별도 학습량 비교에는 7 epoch를 사용 \\
+\bottomrule
+\end{tabularx}\par}
+
+\href{https://www.isca-archive.org/interspeech_2025/mujtaba25_interspeech.pdf}{원문 2.2--2.5절}
+
+\subsubsection{실험 결과}
+
+공통 모델 대비 개인화 효과가 읽기와 자발화에서 같은 방향으로 나타나는지 비교하였다.
+
+\begin{table}[H]
+\centering
+\caption{공통·개인 모델의 읽기와 자발화 오류율}
+\label{tab:mujtaba}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+비교 조건 & \multicolumn{2}{c}{읽기} & \multicolumn{2}{c}{자발화} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & WER & CER & WER & CER \\
+\midrule
+학습 전 & 33.88\% & 21.51\% & 22.17\% & 15.40\% \\
+공통 모델, FluencyBank & 16.12\% & 9.09\% & 18.39\% & 8.77\% \\
+개인 모델, 읽기만 & 13.55\% & 8.26\% & 31.86\% & 21.64\% \\
+개인 모델, 자발화만 & 15.50\% & 8.81\% & — & — \\
+개인 모델, 읽기와 자발화 & \textbf{9.39\%} & \textbf{4.78\%} & \textbf{9.81\%} & \textbf{5.73\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+개인 모델의 값은 참가자별 결과의 평균이다.
+\href{https://www.isca-archive.org/interspeech_2025/mujtaba25_interspeech.pdf}{원문 표 1}
+
+\begin{itemize}
+  \item \textbf{읽기만으로 개인화.} 공통 모델 대비 읽기 WER은 2.57\%p 낮아졌고, 자발화 WER은 13.47\%p 높아졌다.
+  \item \textbf{읽기와 자발화로 개인화.} 공통 모델 대비 읽기 WER은 6.73\%p, 자발화 WER은 8.58\%p 낮아졌다.
+  \item \textbf{자료량.} 참가자의 읽기 문장 60개 중 12개를 시험에 두고 학습량을 0·12·24·36·48개로 바꿨다. 12개를 추가했을 때 읽기 WER이 크게 낮아졌고, 24개를 넘긴 뒤에는 개선 폭이 작아졌다.
+\end{itemize}

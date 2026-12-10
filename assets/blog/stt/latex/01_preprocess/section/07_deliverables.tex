@@ -1,0 +1,93 @@
+\section{최종 산출물과 사용법}
+\label{sec:deliverables}
+
+\subsection{확정 목록}
+\label{sec:confirmed}
+
+대표 종료점에서 자른 뒤 다시 전사하여, 수정 전사와의 유사도가 절단 전과 같거나 높아진 사람 응답을 확정하였다. 두 조건의 재전사를 모두 마친 9,293개 중 7,913개가 해당하였다. 유사도가 같은 경우에는 점수의 높낮이와 관계없이 포함하였다.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+확정 사유 & 파일 수 & 절단 전 평균 & 절단 후 평균 & 평균 변화 & 절단 후 총 길이 \\
+\midrule
+상승 & 3,532 & 66.99\% & 91.79\% & +24.80\%p & 28.84시간 \\
+동일 & 4,381 & 91.25\% & 91.25\% & 0.00\%p & 8.99시간 \\
+\midrule
+전체 & 7,913 & 80.42\% & 91.49\% & +11.07\%p & 37.82시간 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+파일 길이는 사람 WAV의 시작부터 재전사에 실제 사용한 종료점까지로 집계하였다. 확정 파일의 길이 중앙값은 6.47초였다.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+절단 후 파일 길이 & 상승 & 동일 & 합계 \\
+\midrule
+10초 이하 & 1,147 & 3,451 & 4,598 \\
+10초 초과 20초 이하 & 821 & 492 & 1,313 \\
+20초 초과 30초 이하 & 587 & 299 & 886 \\
+30초 초과 60초 이하 & 577 & 116 & 693 \\
+60초 초과 120초 이하 & 290 & 18 & 308 \\
+120초 초과 300초 이하 & 89 & 5 & 94 \\
+300초 초과 & 21 & 0 & 21 \\
+\midrule
+전체 & 3,532 & 4,381 & 7,913 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{배포 파일과 사용법}
+\label{sec:app-guide}
+
+앱은 내장된 CSV의 절단 시각을 읽어 원본 M4A에서 사람 응답을 WAV로 저장한다.
+앞 절의 확정 응답 7,913개 중 녹음과 전사가 잘못 연결된 \texttt{203-3 (1)}의 8개를 제외하여,
+배포용 확정 목록에는 7,905개를 담았다. 같은 음성에 올바른 전사를 연결한 \texttt{113-4}의 응답은 포함하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+운영체제 & 배포 파일 \\
+\midrule
+Apple Silicon Mac & \texttt{KIST-Speaker-Export-macOS-arm64.zip} \\
+Ubuntu 24.04 Desktop (x86-64) & \texttt{KIST-Speaker-Export-Ubuntu-x86\_64.zip} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{enumerate}
+\item \textbf{앱 실행.} 운영체제에 맞는 ZIP을 풀고 Mac에서는 \texttt{KIST Speaker Export.app}을,
+Ubuntu에서는 \texttt{KIST-Speaker-Export}를 연다.
+\item \textbf{폴더 선택.} \textbf{원본 폴더}에서 \texttt{101-2.m4a}처럼 원본 녹음이 들어 있는 폴더를 고른다.
+\textbf{저장 폴더}는 기본값인 다운로드 폴더의 \texttt{KIST\_Human\_Output}을 사용하거나 직접 지정한다.
+\item \textbf{추출 범위 선택.} 그림~\ref{fig:ubuntu-export}의 \textbf{확정된 발화만 추출}을 체크하면 Mac과 Ubuntu 모두 확정 응답 7,905개를 사용한다.
+체크를 해제하면 같은 내장 목록에서 대표 종료점이 있는 응답 9,288개 전체를 사용한다.
+\item \textbf{절단 끝 선택.} \textbf{발화 종료점까지}를 고르면 사람이 말을 마친 시각에서 자른다.
+뒤 공백을 포함하려면 \textbf{발화 종료점 + $n$초}를 고르고 초를 입력한다.
+예를 들어 6을 입력하고 응답 뒤에 4초만 남아 있으면 그 4초까지 저장한다.
+\item \textbf{추출 및 확인.} \textbf{시작}을 누른다. 결과는 저장 폴더 아래
+\texttt{101-2/speaker\_split/human\_audio/}와 같이 녹음별로 저장된다.
+두 절단 설정을 비교할 때는 각각 다른 저장 폴더를 지정한다.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figure/Screenshot from 2026-11-24 15-37-42.png}
+\caption{Confirmed utterances selected (7,905).}
+\end{subfigure}
+\par\medskip
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[width=.88\linewidth,trim=12bp 244bp 700bp 152bp,clip]{figure/Screenshot from 2026-11-24 15-37-51.png}
+\caption{Checkbox cleared: all utterances with an endpoint (9,288).}
+\end{subfigure}
+\caption{Selecting the utterances to export in the Ubuntu app.}
+\label{fig:ubuntu-export}
+\end{figure}

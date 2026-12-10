@@ -1,0 +1,112 @@
+\section{Temporal Reasoning}
+\label{sec:reasoning}
+
+A temporal network describes which event times can coexist. Qualitative
+relations express order or overlap. Quantitative relations add durations and
+deadlines. In both cases, consistency means that one assignment satisfies all
+constraints at once.
+
+\subsection{Qualitative Relations}
+
+Point algebra constrains the relative order of two events. For events \(i\)
+and \(j\), the relation \(R_{ij}\) is a subset of \(\{<,=,>\}\).
+For example, \(\{<,=\}\) means that \(i\) occurs no later than \(j\).
+Intersection combines two constraints on the same pair. Composition
+combines relations across a path. If \(i<j\) and \(j=k\), composition gives
+\(i<k\).
+
+Path consistency tightens the relation between \(i\) and \(k\) by considering
+the path through an intermediate event \(j\). The update is
+\begin{equation}
+ R_{ik}\gets R_{ik}\cap(R_{ij}\circ R_{jk}),
+ \label{eq:path}
+\end{equation}
+where \(\circ\) denotes relation composition. For point algebra, repeated
+updates detect inconsistency when a relation becomes empty. Full interval
+algebra with arbitrary disjunctions can require additional
+search~\cite{vilain,nebel}.
+
+Allen defined thirteen basic relations between intervals~\cite{allen}.
+\figref{fig:allen} shows seven relations. The six unequal relations each have
+a distinct inverse. Let \(I=[s_I,e_I)\) and \(J=[s_J,e_J)\), where \(s\) and
+\(e\) denote the start and end of each interval. Interval \(I\) meets \(J\)
+if \(e_I=s_J\). Interval \(I\) overlaps \(J\) in the directional sense defined
+by Allen if \(s_I<s_J<e_I<e_J\).
+
+\begin{figure}[H]
+\centering
+\AllenDiagram
+\caption{Basic interval relations. The solid and dashed lines mark intervals \(I\) and \(J\), respectively. The six unequal relations have distinct inverses.}
+\label{fig:allen}
+\end{figure}
+
+\input{section/detail/qualitative_algebra}
+
+\Needspace{10\baselineskip}
+\subsection{Simple Temporal Networks}
+\label{sec:stn}
+
+A \emph{simple temporal network} (STN) turns bounds on time differences into a
+shortest-path problem. Each event \(i\) has a time \(t_i\). The lower and
+upper bounds \(\ell_{ij}\) and \(u_{ij}\) express a permitted delay from \(i\)
+to \(j\) as
+\begin{equation}
+  \ell_{ij}\leq t_j-t_i\leq u_{ij}.
+  \label{eq:stn-bound}
+\end{equation}
+
+The upper bound gives an edge \(i\to j\) of weight \(u_{ij}\). The lower bound
+gives an edge \(j\to i\) of weight \(-\ell_{ij}\).
+\figref{fig:distance} shows this conversion. Bounds add along a path.
+The shortest path gives the tightest upper bound. If the network is consistent
+and the paths are finite, the tight bounds are
+\begin{equation}
+ -d(j,i)\ \leq\ t_j-t_i\ \leq\ d(i,j),
+ \label{eq:distance}
+\end{equation}
+where \(d(i,j)\) denotes the shortest-path distance from \(i\) to \(j\).
+A missing path leaves the corresponding bound open~\cite{dechter}.
+
+\begin{figure}[H]
+\centering
+\DistanceDiagram
+\caption{Temporal bounds and their distance graph. The intervals on the left show permitted delays. Each directed edge on the right represents an upper bound. The event \(O\) is the origin.}
+\label{fig:distance}
+\end{figure}
+
+\noindent\textbf{Worked example.}
+Set the origin \(O\) in \figref{fig:distance} to zero. The bounds
+\(a-O\in[1,2]\) and \(b-a\in[5,10]\) give \(b\in[6,12]\). The same
+calculation gives \(c\in[3,5]\). To bound \(b-c\), use the shared point \(a\).
+The difference ranges from \(5-3=2\) to \(10-2=8\). For example, the path
+\(b\to a\to c\) has weight \(-5+3=-2\), so \(c-b\leq-2\).
+This shared constraint rules out some combinations of individually feasible
+times for \(b\) and \(c\).
+
+\subsection{Consistency and Propagation}
+
+An STN is consistent exactly if its distance graph contains no negative
+cycle. Summing the inequalities along a negative cycle would give zero on
+the left and a negative number on the right. Conversely, add a source with
+zero-weight edges to all nodes. If no negative cycle exists, shortest-path
+distances from the source satisfy every edge by the triangle inequality.
+Subtract the distance of the chosen origin from all distances to set its
+time to zero. \figref{fig:cycles} shows two infeasible networks.
+
+\begin{figure}[H]
+\centering
+\CyclesDiagram
+\caption{Negative cycles caused by conflicting orders and a deadline. Edge labels are upper bounds on event-time differences. The right-hand chain needs at least \(15\) time units, but its deadline allows \(10\). The cycle has weight \(-5\).}
+\label{fig:cycles}
+\end{figure}
+
+Let \(V\) be the set of nodes and \(E\) the set of directed edges.
+Bellman--Ford detects negative cycles and computes single-source shortest paths
+in \(O(|V||E|)\) time. Run it from the origin in the forward and reverse
+graphs to obtain latest and earliest times. Floyd--Warshall computes
+all-pairs bounds in \(O(|V|^3)\) time. To represent either of two possible
+orderings, a planner can branch over the alternatives or use a disjunctive
+network. Uncontrollable durations also require the planner to account for
+information that becomes available during execution~\cite{dispatch,icaps-networks}.
+
+\input{section/detail/quantitative_execution}

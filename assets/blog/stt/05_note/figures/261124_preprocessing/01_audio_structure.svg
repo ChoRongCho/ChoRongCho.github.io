@@ -1,0 +1,1415 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1016.39952pt" height="1088.39952pt" viewBox="0 0 1016.39952 1088.39952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-24T02:12:12.754350</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 1088.39952 
+L 1016.39952 1088.39952 
+L 1016.39952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 114.16 269.495005 
+L 1009.19952 269.495005 
+L 1009.19952 32.76 
+L 114.16 32.76 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 114.16 269.495005 
+L 114.16 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m1fed2b8e13" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="114.16" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="114.16" y="285.295005" transform="rotate(-0 114.16 285.295005)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 219.909553 269.495005 
+L 219.909553 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="219.909553" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="219.909553" y="285.295005" transform="rotate(-0 219.909553 285.295005)">250</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 325.659105 269.495005 
+L 325.659105 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="325.659105" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="325.659105" y="285.295005" transform="rotate(-0 325.659105 285.295005)">500</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 431.408658 269.495005 
+L 431.408658 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="431.408658" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="431.408658" y="285.295005" transform="rotate(-0 431.408658 285.295005)">750</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 537.15821 269.495005 
+L 537.15821 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="537.15821" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="537.15821" y="285.295005" transform="rotate(-0 537.15821 285.295005)">1000</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 642.907763 269.495005 
+L 642.907763 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="642.907763" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="642.907763" y="285.295005" transform="rotate(-0 642.907763 285.295005)">1250</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 748.657315 269.495005 
+L 748.657315 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="748.657315" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="748.657315" y="285.295005" transform="rotate(-0 748.657315 285.295005)">1500</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 854.406868 269.495005 
+L 854.406868 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="854.406868" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="854.406868" y="285.295005" transform="rotate(-0 854.406868 285.295005)">1750</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_17">
+      <path d="M 960.15642 269.495005 
+L 960.15642 32.76 
+" clip-path="url(#p8de775aa5f)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="960.15642" y="269.495005" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="960.15642" y="285.295005" transform="rotate(-0 960.15642 285.295005)">2000</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="561.67976" y="300.295005" transform="rotate(-0 561.67976 300.295005)">원본 녹음 기준 시각 (초)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_19"/>
+     <g id="text_11">
+      <!-- 원본 $A$ -->
+      <g transform="translate(67.81 87.376516)">
+       <text>
+        <tspan x="0" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">원</tspan>
+        <tspan x="10.33992" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">본</tspan>
+        <tspan x="20.67984" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="23.759811" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">A</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_20"/>
+     <g id="text_12">
+      <!-- 앞부분 제거 $B$ -->
+      <g transform="translate(33.71 159.114397)">
+       <text>
+        <tspan x="0" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">앞</tspan>
+        <tspan x="10.33992" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">부</tspan>
+        <tspan x="20.67984" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">분</tspan>
+        <tspan x="31.01976" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="34.099731" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">제</tspan>
+        <tspan x="44.439651" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">거</tspan>
+        <tspan x="54.779572" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="57.859543" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">B</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_21"/>
+     <g id="text_13">
+      <!-- interaction들 $I_i$ -->
+      <g transform="translate(25.35 230.852277)">
+       <text>
+        <tspan x="0" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">i</tspan>
+        <tspan x="2.661987" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">n</tspan>
+        <tspan x="9.327942" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">t</tspan>
+        <tspan x="13.320908" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">e</tspan>
+        <tspan x="19.315857" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">r</tspan>
+        <tspan x="23.308823" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">a</tspan>
+        <tspan x="29.303772" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">c</tspan>
+        <tspan x="34.627731" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">t</tspan>
+        <tspan x="38.620697" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">i</tspan>
+        <tspan x="41.282684" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">o</tspan>
+        <tspan x="47.948639" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">n</tspan>
+        <tspan x="54.614594" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'">들</tspan>
+        <tspan x="64.954514" y="-0.40625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="68.034485" y="-0.40625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">I</tspan>
+        <tspan x="71.278625" y="1.243745" style="font-style: oblique; font-size: 7.7px; font-family: 'DejaVu Sans'">i</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 114.16 96.606714 
+L 1009.19952 96.606714 
+L 1009.19952 69.346319 
+L 114.16 69.346319 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 156.688663 168.344594 
+L 1009.19952 168.344594 
+L 1009.19952 141.084199 
+L 156.688663 141.084199 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #168779"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 156.688663 240.082474 
+L 169.928507 240.082474 
+L 169.928507 212.82208 
+L 156.688663 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 169.801608 240.082474 
+L 184.733444 240.082474 
+L 184.733444 212.82208 
+L 169.801608 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 184.606545 240.082474 
+L 197.000392 240.082474 
+L 197.000392 212.82208 
+L 184.606545 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 196.873493 240.082474 
+L 212.228328 240.082474 
+L 212.228328 212.82208 
+L 196.873493 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 212.101429 240.082474 
+L 224.495276 240.082474 
+L 224.495276 212.82208 
+L 212.101429 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 224.368377 240.082474 
+L 229.148256 240.082474 
+L 229.148256 212.82208 
+L 224.368377 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 229.021357 240.082474 
+L 242.684199 240.082474 
+L 242.684199 212.82208 
+L 229.021357 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 242.5573 240.082474 
+L 268.064092 240.082474 
+L 268.064092 212.82208 
+L 242.5573 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 267.937192 240.082474 
+L 277.370052 240.082474 
+L 277.370052 212.82208 
+L 267.937192 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 277.243153 240.082474 
+L 319.669873 240.082474 
+L 319.669873 212.82208 
+L 277.243153 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 319.542974 240.082474 
+L 346.741759 240.082474 
+L 346.741759 212.82208 
+L 319.542974 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 346.614859 240.082474 
+L 369.583662 240.082474 
+L 369.583662 212.82208 
+L 346.614859 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 369.456763 240.082474 
+L 376.774632 240.082474 
+L 376.774632 212.82208 
+L 369.456763 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 376.647732 240.082474 
+L 432.187397 240.082474 
+L 432.187397 212.82208 
+L 376.647732 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 432.060498 240.082474 
+L 435.994381 240.082474 
+L 435.994381 212.82208 
+L 432.060498 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 435.867482 240.082474 
+L 446.146338 240.082474 
+L 446.146338 212.82208 
+L 435.867482 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 446.019439 240.082474 
+L 454.183304 240.082474 
+L 454.183304 212.82208 
+L 446.019439 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 454.056405 240.082474 
+L 462.22027 240.082474 
+L 462.22027 212.82208 
+L 454.056405 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 462.093371 240.082474 
+L 471.103233 240.082474 
+L 471.103233 212.82208 
+L 462.093371 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 470.976333 240.082474 
+L 478.294202 240.082474 
+L 478.294202 212.82208 
+L 470.976333 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 478.167303 240.082474 
+L 485.90817 240.082474 
+L 485.90817 212.82208 
+L 478.167303 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 485.78127 240.082474 
+L 494.791132 240.082474 
+L 494.791132 212.82208 
+L 485.78127 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 494.664233 240.082474 
+L 501.136106 240.082474 
+L 501.136106 212.82208 
+L 494.664233 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 501.009206 240.082474 
+L 514.24905 240.082474 
+L 514.24905 212.82208 
+L 501.009206 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 514.122151 240.082474 
+L 518.056034 240.082474 
+L 518.056034 212.82208 
+L 514.122151 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 517.929134 240.082474 
+L 534.975962 240.082474 
+L 534.975962 212.82208 
+L 517.929134 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 534.849063 240.082474 
+L 545.973916 240.082474 
+L 545.973916 212.82208 
+L 534.849063 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 545.847016 240.082474 
+L 548.934903 240.082474 
+L 548.934903 212.82208 
+L 545.847016 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 548.808004 240.082474 
+L 558.240864 240.082474 
+L 558.240864 212.82208 
+L 548.808004 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 558.113964 240.082474 
+L 562.470846 240.082474 
+L 562.470846 212.82208 
+L 558.113964 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 562.343947 240.082474 
+L 574.737794 240.082474 
+L 574.737794 212.82208 
+L 562.343947 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 574.610895 240.082474 
+L 587.850739 240.082474 
+L 587.850739 212.82208 
+L 574.610895 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 587.723839 240.082474 
+L 592.926717 240.082474 
+L 592.926717 212.82208 
+L 587.723839 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 592.799818 240.082474 
+L 608.154653 240.082474 
+L 608.154653 212.82208 
+L 592.799818 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 608.027753 240.082474 
+L 619.998603 240.082474 
+L 619.998603 212.82208 
+L 608.027753 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 619.871703 240.082474 
+L 629.727561 240.082474 
+L 629.727561 212.82208 
+L 619.871703 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 629.600662 240.082474 
+L 639.879518 240.082474 
+L 639.879518 212.82208 
+L 629.600662 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 639.752619 240.082474 
+L 649.608477 240.082474 
+L 649.608477 212.82208 
+L 639.752619 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 649.481578 240.082474 
+L 660.183432 240.082474 
+L 660.183432 212.82208 
+L 649.481578 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 660.056533 240.082474 
+L 670.758388 240.082474 
+L 670.758388 212.82208 
+L 660.056533 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 670.631488 240.082474 
+L 679.64135 240.082474 
+L 679.64135 212.82208 
+L 670.631488 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 679.514451 240.082474 
+L 721.518173 240.082474 
+L 721.518173 212.82208 
+L 679.514451 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 721.391273 240.082474 
+L 727.440148 240.082474 
+L 727.440148 212.82208 
+L 721.391273 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 727.313248 240.082474 
+L 740.976091 240.082474 
+L 740.976091 212.82208 
+L 727.313248 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 740.849191 240.082474 
+L 756.204026 240.082474 
+L 756.204026 212.82208 
+L 740.849191 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 756.077127 240.082474 
+L 770.162967 240.082474 
+L 770.162967 212.82208 
+L 756.077127 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_51">
+    <path d="M 770.036068 240.082474 
+L 776.50794 240.082474 
+L 776.50794 212.82208 
+L 770.036068 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_52">
+    <path d="M 776.381041 240.082474 
+L 790.043883 240.082474 
+L 790.043883 212.82208 
+L 776.381041 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_53">
+    <path d="M 789.916984 240.082474 
+L 812.462788 240.082474 
+L 812.462788 212.82208 
+L 789.916984 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_54">
+    <path d="M 812.335889 240.082474 
+L 835.304691 240.082474 
+L 835.304691 212.82208 
+L 812.335889 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_55">
+    <path d="M 835.177792 240.082474 
+L 859.838588 240.082474 
+L 859.838588 212.82208 
+L 835.177792 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_56">
+    <path d="M 859.711688 240.082474 
+L 865.760563 240.082474 
+L 865.760563 212.82208 
+L 859.711688 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_57">
+    <path d="M 865.633663 240.082474 
+L 884.372484 240.082474 
+L 884.372484 212.82208 
+L 865.633663 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_58">
+    <path d="M 884.245584 240.082474 
+L 900.446416 240.082474 
+L 900.446416 212.82208 
+L 884.245584 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_59">
+    <path d="M 900.319516 240.082474 
+L 913.982359 240.082474 
+L 913.982359 212.82208 
+L 900.319516 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_60">
+    <path d="M 913.855459 240.082474 
+L 922.019325 240.082474 
+L 922.019325 212.82208 
+L 913.855459 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_61">
+    <path d="M 921.892425 240.082474 
+L 939.785249 240.082474 
+L 939.785249 212.82208 
+L 921.892425 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_62">
+    <path d="M 939.65835 240.082474 
+L 942.746237 240.082474 
+L 942.746237 212.82208 
+L 939.65835 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_63">
+    <path d="M 942.619337 240.082474 
+L 963.473149 240.082474 
+L 963.473149 212.82208 
+L 942.619337 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_64">
+    <path d="M 963.34625 240.082474 
+L 969.395124 240.082474 
+L 969.395124 212.82208 
+L 963.34625 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #b5cdea"/>
+   </g>
+   <g id="patch_65">
+    <path d="M 969.268225 240.082474 
+L 1009.19952 240.082474 
+L 1009.19952 212.82208 
+L 969.268225 212.82208 
+z
+" clip-path="url(#p8de775aa5f)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_66">
+    <path d="M 114.16 269.495005 
+L 1009.19952 269.495005 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: middle; fill: #ffffff" x="561.67976" y="85.976516" transform="rotate(-0 561.67976 85.976516)">초기 설명 + 로봇·사람 대화 전체</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: middle; fill: #ffffff" x="582.944092" y="157.714397" transform="rotate(-0 582.944092 157.714397)">첫 로봇 시작 0.3초 전부터 원본 끝까지</text>
+   </g>
+   <g id="patch_67">
+    <path d="M 300.545477 199.470794 
+Q 229.598271 212.777504 159.749938 225.878111 
+" style="fill: none; stroke: #3875c8; stroke-linecap: round"/>
+    <path d="M 164.480086 227.229295 
+L 159.749938 225.878111 
+L 163.668975 222.904703 
+" style="fill: none; stroke: #3875c8; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #3875c8" transform="translate(304.509195 186.757125)">첫 interaction 확대</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #3875c8" transform="translate(304.509195 197.757125)">100.541~131.841초</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 13.2px; font-family: 'NanumGothic'; text-anchor: start" x="114.16" y="17.76" transform="rotate(-0 114.16 17.76)">전체 음성 구조: 원본 → 앞부분 제거 → interaction → 로봇·사람</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_68">
+    <path d="M 114.16 636.173762 
+L 1009.19952 636.173762 
+L 1009.19952 340.255005 
+L 114.16 340.255005 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_10">
+     <g id="line2d_22">
+      <path d="M 241.667387 636.173762 
+L 241.667387 340.255005 
+" clip-path="url(#p8381c55ed2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="241.667387" y="636.173762" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="241.667387" y="651.973762" transform="rotate(-0 241.667387 651.973762)">105</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_24">
+      <path d="M 384.644946 636.173762 
+L 384.644946 340.255005 
+" clip-path="url(#p8381c55ed2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="384.644946" y="636.173762" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="384.644946" y="651.973762" transform="rotate(-0 384.644946 651.973762)">110</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_26">
+      <path d="M 527.622505 636.173762 
+L 527.622505 340.255005 
+" clip-path="url(#p8381c55ed2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="527.622505" y="636.173762" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="527.622505" y="651.973762" transform="rotate(-0 527.622505 651.973762)">115</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_28">
+      <path d="M 670.600065 636.173762 
+L 670.600065 340.255005 
+" clip-path="url(#p8381c55ed2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="670.600065" y="636.173762" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="670.600065" y="651.973762" transform="rotate(-0 670.600065 651.973762)">120</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_30">
+      <path d="M 813.577624 636.173762 
+L 813.577624 340.255005 
+" clip-path="url(#p8381c55ed2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="813.577624" y="636.173762" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="813.577624" y="651.973762" transform="rotate(-0 813.577624 651.973762)">125</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_32">
+      <path d="M 956.555183 636.173762 
+L 956.555183 340.255005 
+" clip-path="url(#p8381c55ed2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="956.555183" y="636.173762" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="956.555183" y="651.973762" transform="rotate(-0 956.555183 651.973762)">130</text>
+     </g>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="561.67976" y="666.973762" transform="rotate(-0 561.67976 666.973762)">원본 녹음 기준 시각 (초)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_34"/>
+     <g id="text_25">
+      <!-- interaction $I_0$ -->
+      <g transform="translate(32.94 407.425651)">
+       <text>
+        <tspan x="0" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">i</tspan>
+        <tspan x="2.661987" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">n</tspan>
+        <tspan x="9.327942" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">t</tspan>
+        <tspan x="13.320908" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">e</tspan>
+        <tspan x="19.315857" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">r</tspan>
+        <tspan x="23.308823" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">a</tspan>
+        <tspan x="29.303772" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">c</tspan>
+        <tspan x="34.627731" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">t</tspan>
+        <tspan x="38.620697" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">i</tspan>
+        <tspan x="41.282684" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">o</tspan>
+        <tspan x="47.948639" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">n</tspan>
+        <tspan x="54.614594" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="57.694565" y="-0.90625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">I</tspan>
+        <tspan x="60.938705" y="0.743745" style="font-size: 7.7px; font-family: 'DejaVu Sans'">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_35"/>
+     <g id="text_26">
+      <!-- 로봇 구간 $R_0$ -->
+      <g transform="translate(38.77 497.098001)">
+       <text>
+        <tspan x="0" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">로</tspan>
+        <tspan x="10.33992" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">봇</tspan>
+        <tspan x="20.67984" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="23.759811" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">구</tspan>
+        <tspan x="34.099731" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">간</tspan>
+        <tspan x="44.439651" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="47.519623" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">R</tspan>
+        <tspan x="55.162689" y="1.25937" style="font-size: 7.7px; font-family: 'DejaVu Sans'">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_36"/>
+     <g id="text_27">
+      <!-- 사람 구간 $H_0$ -->
+      <g transform="translate(38.11 586.770352)">
+       <text>
+        <tspan x="0" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">사</tspan>
+        <tspan x="10.33992" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">람</tspan>
+        <tspan x="20.67984" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="23.759811" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">구</tspan>
+        <tspan x="34.099731" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">간</tspan>
+        <tspan x="44.439651" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="47.519623" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">H</tspan>
+        <tspan x="55.791107" y="1.25937" style="font-size: 7.7px; font-family: 'DejaVu Sans'">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="patch_69">
+    <path d="M 114.16 420.063397 
+L 624.046571 420.063397 
+L 624.046571 385.987904 
+L 114.16 385.987904 
+z
+" clip-path="url(#p8381c55ed2)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_70">
+    <path d="M 624.046571 420.063397 
+L 1009.19952 420.063397 
+L 1009.19952 385.987904 
+L 624.046571 385.987904 
+z
+" clip-path="url(#p8381c55ed2)" style="fill: #168779"/>
+   </g>
+   <g id="patch_71">
+    <path d="M 114.16 420.063397 
+L 122.738654 420.063397 
+L 122.738654 385.987904 
+L 114.16 385.987904 
+z
+" clip-path="url(#p8381c55ed2)" style="fill: #e4a530"/>
+   </g>
+   <g id="patch_72">
+    <path d="M 114.16 509.735748 
+L 624.046571 509.735748 
+L 624.046571 475.660255 
+L 114.16 475.660255 
+z
+" clip-path="url(#p8381c55ed2)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_73">
+    <path d="M 618.327469 599.408098 
+L 1009.19952 599.408098 
+L 1009.19952 565.332605 
+L 618.327469 565.332605 
+z
+" clip-path="url(#p8381c55ed2)" style="fill: #168779"/>
+   </g>
+   <g id="patch_74">
+    <path d="M 618.327469 599.408098 
+L 624.046571 599.408098 
+L 624.046571 565.332605 
+L 618.327469 565.332605 
+z
+" clip-path="url(#p8381c55ed2)" style="fill: #e4a530"/>
+   </g>
+   <g id="line2d_37">
+    <path d="M 624.046571 636.173762 
+L 624.046571 340.255005 
+" clip-path="url(#p8381c55ed2)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #168779"/>
+   </g>
+   <g id="patch_75">
+    <path d="M 114.16 636.173762 
+L 1009.19952 636.173762 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: middle; fill: #ffffff" x="369.103286" y="406.025651" transform="rotate(-0 369.103286 406.025651)">로봇</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: middle; fill: #ffffff" x="816.623046" y="406.025651" transform="rotate(-0 816.623046 406.025651)">사람 + 뒤의 공백·소음</text>
+   </g>
+   <g id="patch_76">
+    <path d="M 179.523218 349.793593 
+Q 151.981803 366.913483 124.440388 384.033373 
+" style="fill: none; stroke: #e4a530; stroke-linecap: round"/>
+   </g>
+   <g id="text_30">
+    <!-- $r_0$=100.841 -->
+    <g style="fill: #996a09" transform="translate(171.351024 334.738623)">
+     <text>
+      <tspan x="0" y="-0.9375" style="font-style: oblique; font-size: 10px; font-family: 'DejaVu Sans'; fill: #996a09">r</tspan>
+      <tspan x="4.111328" y="0.562495" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #996a09">0</tspan>
+      <tspan x="8.838379" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">=</tspan>
+      <tspan x="15.378372" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+      <tspan x="21.43837" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">0</tspan>
+      <tspan x="27.498367" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">0</tspan>
+      <tspan x="33.558365" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">.</tspan>
+      <tspan x="36.588364" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">8</tspan>
+      <tspan x="42.648361" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">4</tspan>
+      <tspan x="48.708359" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+     </text>
+    </g>
+    <text style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09" transform="translate(171.351024 344.738623)">앞 여유 0.3초</text>
+   </g>
+   <g id="text_31">
+    <!-- $h_0$=118.372 -->
+    <g style="fill: #168779" transform="translate(634.055 465.796296)">
+     <text>
+      <tspan x="0" y="-0.40625" style="font-style: oblique; font-size: 10px; font-family: 'DejaVu Sans'; fill: #168779">h</tspan>
+      <tspan x="6.337891" y="1.093745" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #168779">0</tspan>
+      <tspan x="11.064941" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">=</tspan>
+      <tspan x="17.604935" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">1</tspan>
+      <tspan x="23.664932" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">1</tspan>
+      <tspan x="29.72493" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">8</tspan>
+      <tspan x="35.784927" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">.</tspan>
+      <tspan x="38.814926" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">3</tspan>
+      <tspan x="44.874924" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">7</tspan>
+      <tspan x="50.934921" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_32">
+    <!-- $c_0$=118.172 (사람 시작 0.2초 전) -->
+    <g style="fill: #996a09" transform="translate(432.093752 627.206527)">
+     <text>
+      <tspan x="0" y="-0.1875" style="font-style: oblique; font-size: 10px; font-family: 'DejaVu Sans'; fill: #996a09">c</tspan>
+      <tspan x="5.498047" y="1.312495" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #996a09">0</tspan>
+      <tspan x="10.225098" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">=</tspan>
+      <tspan x="16.765091" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+      <tspan x="22.825089" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+      <tspan x="28.885086" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">8</tspan>
+      <tspan x="34.945084" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">.</tspan>
+      <tspan x="37.975082" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+      <tspan x="44.03508" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">7</tspan>
+      <tspan x="50.095078" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">2</tspan>
+      <tspan x="56.155075" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09"> </tspan>
+      <tspan x="58.955078" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">(</tspan>
+      <tspan x="62.585068" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">사</tspan>
+      <tspan x="71.985062" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">람</tspan>
+      <tspan x="81.385056" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09"> </tspan>
+      <tspan x="84.185059" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">시</tspan>
+      <tspan x="93.585052" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">작</tspan>
+      <tspan x="102.985046" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09"> </tspan>
+      <tspan x="105.785049" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">0</tspan>
+      <tspan x="111.845047" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">.</tspan>
+      <tspan x="114.875046" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">2</tspan>
+      <tspan x="120.935043" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">초</tspan>
+      <tspan x="130.335037" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09"> </tspan>
+      <tspan x="133.13504" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">전</tspan>
+      <tspan x="142.535034" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">)</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 13.2px; font-family: 'NanumGothic'; text-anchor: start" x="114.16" y="320.255005" transform="rotate(-0 114.16 320.255005)">확대: 101-2의 첫 interaction</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_77">
+    <path d="M 114.16 1048.19952 
+L 1009.19952 1048.19952 
+L 1009.19952 704.933762 
+L 114.16 704.933762 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_16">
+     <g id="line2d_38">
+      <path d="M 233.856557 1048.19952 
+L 233.856557 704.933762 
+" clip-path="url(#peff9f68e47)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="233.856557" y="1048.19952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_34">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="233.856557" y="1063.99952" transform="rotate(-0 233.856557 1063.99952)">120</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_40">
+      <path d="M 364.815592 1048.19952 
+L 364.815592 704.933762 
+" clip-path="url(#peff9f68e47)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="364.815592" y="1048.19952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_35">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="364.815592" y="1063.99952" transform="rotate(-0 364.815592 1063.99952)">122</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_42">
+      <path d="M 495.774626 1048.19952 
+L 495.774626 704.933762 
+" clip-path="url(#peff9f68e47)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="495.774626" y="1048.19952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_36">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="495.774626" y="1063.99952" transform="rotate(-0 495.774626 1063.99952)">124</text>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_44">
+      <path d="M 626.73366 1048.19952 
+L 626.73366 704.933762 
+" clip-path="url(#peff9f68e47)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="626.73366" y="1048.19952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_37">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="626.73366" y="1063.99952" transform="rotate(-0 626.73366 1063.99952)">126</text>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_46">
+      <path d="M 757.692695 1048.19952 
+L 757.692695 704.933762 
+" clip-path="url(#peff9f68e47)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="757.692695" y="1048.19952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_38">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="757.692695" y="1063.99952" transform="rotate(-0 757.692695 1063.99952)">128</text>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_48">
+      <path d="M 888.651729 1048.19952 
+L 888.651729 704.933762 
+" clip-path="url(#peff9f68e47)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m1fed2b8e13" x="888.651729" y="1048.19952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_39">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="888.651729" y="1063.99952" transform="rotate(-0 888.651729 1063.99952)">130</text>
+     </g>
+    </g>
+    <g id="text_40">
+     <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="561.67976" y="1078.99952" transform="rotate(-0 561.67976 1078.99952)">원본 녹음 기준 시각 (초)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_7">
+     <g id="line2d_50"/>
+     <g id="text_41">
+      <!-- 기존 사람 파일 $H_0$ -->
+      <g transform="translate(14.35 754.670749)">
+       <text>
+        <tspan x="0" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">기</tspan>
+        <tspan x="10.33992" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">존</tspan>
+        <tspan x="20.67984" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="23.759811" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">사</tspan>
+        <tspan x="34.099731" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">람</tspan>
+        <tspan x="44.439651" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="47.519623" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">파</tspan>
+        <tspan x="57.859543" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">일</tspan>
+        <tspan x="68.199463" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="71.279434" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">H</tspan>
+        <tspan x="79.550919" y="1.25937" style="font-size: 7.7px; font-family: 'DejaVu Sans'">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_51"/>
+     <g id="text_42">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: end" x="99.16" y="819.437873" transform="rotate(-0 99.16 819.437873)">STT 종료 후보</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_52"/>
+     <g id="text_43">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: end" x="99.16" y="884.204997" transform="rotate(-0 99.16 884.204997)">강제 정렬 종료 후보</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_53"/>
+     <g id="text_44">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: end" x="99.16" y="948.972121" transform="rotate(-0 99.16 948.972121)">VAD 종료 후보</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_54"/>
+     <g id="text_45">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: end" x="99.16" y="1013.739246" transform="rotate(-0 99.16 1013.739246)">현재 대표 종료점</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_78">
+    <path d="M 114.16 762.576503 
+L 222.888738 762.576503 
+L 222.888738 737.964995 
+L 114.16 737.964995 
+z
+" clip-path="url(#peff9f68e47)" style="fill: #168779"/>
+   </g>
+   <g id="patch_79">
+    <path d="M 222.888738 762.576503 
+L 1009.19952 762.576503 
+L 1009.19952 737.964995 
+L 222.888738 737.964995 
+z
+" clip-path="url(#peff9f68e47)" style="fill: #dde6ec"/>
+   </g>
+   <g id="patch_80">
+    <path d="M 114.16 827.343627 
+L 213.688866 827.343627 
+L 213.688866 802.73212 
+L 114.16 802.73212 
+z
+" clip-path="url(#peff9f68e47)" style="fill: #c97b12"/>
+   </g>
+   <g id="patch_81">
+    <path d="M 114.16 892.110751 
+L 232.08861 892.110751 
+L 232.08861 867.499244 
+L 114.16 867.499244 
+z
+" clip-path="url(#peff9f68e47)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_82">
+    <path d="M 114.16 956.877875 
+L 332.075833 956.877875 
+L 332.075833 932.266368 
+L 114.16 932.266368 
+z
+" clip-path="url(#peff9f68e47)" style="fill: #9354ad"/>
+   </g>
+   <g id="patch_83">
+    <path d="M 114.16 1021.644999 
+L 222.888738 1021.644999 
+L 222.888738 997.033492 
+L 114.16 997.033492 
+z
+" clip-path="url(#peff9f68e47)" style="fill: #168779"/>
+   </g>
+   <g id="line2d_55">
+    <defs>
+     <path id="m5aa58f29f3" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #c97b12"/>
+    </defs>
+    <g clip-path="url(#peff9f68e47)">
+     <use xlink:href="#m5aa58f29f3" x="213.688866" y="815.037873" style="fill: #c97b12; stroke: #c97b12"/>
+    </g>
+   </g>
+   <g id="line2d_56">
+    <defs>
+     <path id="m455adc84d5" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #3875c8"/>
+    </defs>
+    <g clip-path="url(#peff9f68e47)">
+     <use xlink:href="#m455adc84d5" x="232.08861" y="879.804997" style="fill: #3875c8; stroke: #3875c8"/>
+    </g>
+   </g>
+   <g id="line2d_57">
+    <defs>
+     <path id="m0178c59b7e" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #9354ad"/>
+    </defs>
+    <g clip-path="url(#peff9f68e47)">
+     <use xlink:href="#m0178c59b7e" x="332.075833" y="944.572121" style="fill: #9354ad; stroke: #9354ad"/>
+    </g>
+   </g>
+   <g id="line2d_58">
+    <defs>
+     <path id="m97678031c1" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #168779"/>
+    </defs>
+    <g clip-path="url(#peff9f68e47)">
+     <use xlink:href="#m97678031c1" x="222.888738" y="1009.339246" style="fill: #168779; stroke: #168779"/>
+    </g>
+   </g>
+   <g id="patch_84">
+    <path d="M 114.16 1048.19952 
+L 1009.19952 1048.19952 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: middle; fill: #ffffff" x="168.524369" y="753.270749" transform="rotate(-0 168.524369 753.270749)">발화 부분*</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle; fill: #415263" x="616.044129" y="753.570749" transform="rotate(-0 616.044129 753.570749)">뒤의 공백·소음</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: start; fill: #c97b12" x="223.510794" y="798.198421" transform="rotate(-0 223.510794 798.198421)">119.692</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: start; fill: #3875c8" x="241.910538" y="862.965545" transform="rotate(-0 241.910538 862.965545)">119.973</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: start; fill: #9354ad" x="341.897761" y="927.732669" transform="rotate(-0 341.897761 927.732669)">121.5</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: start; fill: #168779" x="232.710666" y="992.499793" transform="rotate(-0 232.710666 992.499793)">119.8325</text>
+   </g>
+   <g id="text_52">
+    <!-- 다음 로봇 $r_1$=131.841 -->
+    <g transform="translate(911.19952 724.363899)">
+     <text>
+      <tspan x="0" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">다</tspan>
+      <tspan x="9.399994" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">음</tspan>
+      <tspan x="18.799988" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'"> </tspan>
+      <tspan x="21.599991" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">로</tspan>
+      <tspan x="30.999985" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">봇</tspan>
+      <tspan x="40.399979" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'"> </tspan>
+      <tspan x="52.038361" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">=</tspan>
+      <tspan x="58.578354" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">1</tspan>
+      <tspan x="64.638351" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">3</tspan>
+      <tspan x="70.698349" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">1</tspan>
+      <tspan x="76.758347" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">.</tspan>
+      <tspan x="79.788345" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">8</tspan>
+      <tspan x="85.848343" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">4</tspan>
+      <tspan x="91.90834" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'">1</tspan>
+      <tspan x="43.199982" y="-0.1875" style="font-style: oblique; font-size: 10px; font-family: 'DejaVu Sans'">r</tspan>
+      <tspan x="47.31131" y="1.312495" style="font-size: 7px; font-family: 'DejaVu Sans'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_53">
+    <text style="font-weight: 700; font-size: 13.2px; font-family: 'NanumGothic'; text-anchor: start" x="114.16" y="686.933762" transform="rotate(-0 114.16 686.933762)">다시 확대: 사람 파일 안의 발화 종료 stamp</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8de775aa5f">
+   <rect x="114.16" y="32.76" width="895.03952" height="236.735005"/>
+  </clipPath>
+  <clipPath id="p8381c55ed2">
+   <rect x="114.16" y="340.255005" width="895.03952" height="295.918757"/>
+  </clipPath>
+  <clipPath id="peff9f68e47">
+   <rect x="114.16" y="704.933762" width="895.03952" height="343.265758"/>
+  </clipPath>
+ </defs>
+</svg>

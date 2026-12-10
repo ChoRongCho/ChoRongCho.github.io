@@ -1,0 +1,27 @@
+\definecolor{distributionink}{HTML}{166E69}
+\pgfplotsset{report histogram/.style={
+  width=.94\linewidth,height=5.7cm, ymin=0, ylabel={File count},
+  axis lines*=left, axis line style={gray!50}, tick style={draw=none},
+  tick label style={font=\small}, scaled y ticks=false,
+  ymajorgrids, grid style={gray!18},
+}}
+% Coordinates are 5-second bins up to 120 seconds, followed by a terminal edge.
+\newcommand{\durationdistribution}[3]{%
+  \begin{tikzpicture}
+    \begin{axis}[report histogram,
+      xmin=0,xmax=120,ymax=4500, xtick={0,15,...,120},ytick={0,1000,...,4000},
+      xlabel={Clip duration (s)},
+    ]
+    \addplot[ybar interval,fill=distributionink,draw=white] coordinates {#1};
+    \draw[densely dashed,black!70] (axis cs:30,0)--(axis cs:30,4350);
+    \node[anchor=north west,font=\small] at (axis cs:31,4340) {Over 30 s: #2};
+    \node[anchor=north east,font=\small,text=black!75] at (axis cs:120,3700) {Over 120 s: #3};
+    \end{axis}
+  \end{tikzpicture}%
+}
+
+\pgfplotsset{panel histogram/.style={
+  report histogram, scale only axis, width=.865\linewidth, height=2.8cm,
+  ylabel style={at={(axis description cs:0,1.025)},anchor=south west,rotate=-90},
+  clip=false,
+}}

@@ -1,0 +1,96 @@
+\Needspace{10\baselineskip}
+\section{Resource Capacity and Scheduling}
+\label{sec:resources}
+
+A plan that meets every timing bound can still exceed a shared resource
+limit. A resource model records how much capacity each action requires and
+when the action releases it. We use the rover power supply to explain how
+to detect and repair an overload.
+
+\subsection{Capacity and Demand Over Time}
+
+A borrowing action reduces available capacity for the duration of its
+request. Let \(Q_z\) be the fixed capacity of resource \(z\), and let
+\(q_i>0\) be the demand of request \(i\) over \([s_i,e_i)\), with start
+\(s_i\) and end \(e_i\). The assertion \(z\atstamp[s_i,e_i):q_i\) borrows
+\(q_i\) units at \(s_i\) and returns them at \(e_i\). The schedule is feasible
+for the resource if its total demand \(D_z(t)\) satisfies
+\begin{equation}
+ D_z(t)=\sum_{i:\,s_i\leq t<e_i} q_i
+ \quad\text{and}\quad D_z(t)\leq Q_z \quad\text{for every time }t.
+ \label{eq:demand}
+\end{equation}
+
+For a fixed schedule, sweep through the sorted endpoints and update the
+demand at each endpoint. The demand stays constant between successive
+endpoints. With half-open intervals, a release and an acquisition at the
+same time contribute to the new demand together.
+
+\noindent\textbf{Worked example.}
+Analysis runs over \([4,8)\), movement over \([5,11)\), and calibration
+over \([7,10)\). Each job needs \(2\) power units, and the rover can provide
+\(4\). Every pair fits. Together the three jobs use \(6\) units over
+\([7,8)\). Suppose that calibration lasts \(3\) time units and can begin
+between times \(7\) and \(10\). Requiring analysis to finish by the start
+of calibration permits calibration over \([8,11)\) and preserves its
+overlap with movement. \figref{fig:resource-profile} shows the changed load.
+
+\begin{figure}[H]
+\centering
+\input{figure/resource_profile}
+\caption{Power demand before and after ordering calibration. The vertical axis shows demand in units of power. The dashed line is the capacity \(Q_z=4\). Hatching identifies the overload on \([7,8)\).}
+\label{fig:resource-profile}
+\end{figure}
+
+\subsection{Detecting Potential Overloads}
+
+A partial plan can admit both safe and overloaded schedules. A set \(U\)
+of borrowing requests is \emph{critical} if its members can share a time
+\(t\) with \(s_i\leq t<e_i\) for all \(i\) in \(U\) and their total demand
+exceeds \(Q_z\). A \emph{minimal critical set} has no critical proper
+subset. In \figref{fig:overlap-graph}, the three rover jobs form such a set.
+Each pair uses only \(4\) units.
+
+\begin{figure}[H]
+\centering
+\input{figure/overlap_graph}
+\caption{Overlap graph for the rover jobs. An undirected edge means the two jobs can overlap. Parentheses show the demand of each job. The three nodes form a weighted clique of demand \(6\).}
+\label{fig:overlap-graph}
+\end{figure}
+
+For positive-duration activities in a consistent STN, pairwise possible
+overlap implies feasible common overlap. Add an event at time \(t\) and the
+bounds \(s_i\leq t<e_i\). Any new inconsistent simple cycle must enter
+\(t\) from an end and leave toward a start. The cycle would therefore also
+reject an overlap test for the corresponding pair. A cycle with zero
+weight is inconsistent if at least one bound on the cycle is strict.
+If the model includes disjunctions or coupled resource assignments,
+test common overlap against the complete model~\cite{laborie}.
+
+An overlap graph represents each request as a node. To enumerate critical
+sets, extend a clique only with nodes adjacent to every current member.
+A fixed index order avoids duplicate enumeration. Stop extending an
+overloaded clique. Report the clique as minimal only if removing any
+single member brings demand within capacity. Positive demands make the
+single-removal check sufficient.
+
+\subsection{Resolving Resource Conflicts}
+
+A planner can eliminate a critical set by separating one pair of requests
+in time. For a pair \(i,j\), one possible repair is \(e_i\leq s_j\). Check
+the new ordering in the STN before committing to it. If the model allows a
+different resource, a reassignment can also prevent common overload.
+
+\figref{fig:resource-resolution} illustrates a case with several existing
+temporal links. A new order can imply additional separations through those
+links. The planner can prefer a repair that resolves the selected conflict
+while preserving other timing choices~\cite{laborie}.
+
+\begin{figure}[H]
+\centering
+\input{figure/resource_repair}
+\caption{An ordering repair and its implied constraint. An existing order \(e_7<e_4\) combines with the proposed repair \(e_4<s_3\) to imply \(e_7<s_3\). The dashed arrow marks the implication.}
+\label{fig:resource-resolution}
+\end{figure}
+
+\input{section/detail/resource_reasoning}

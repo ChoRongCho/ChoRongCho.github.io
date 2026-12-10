@@ -1,0 +1,44 @@
+\section{종료 시각 검증 결과와 오류 파일}
+\label{app:endpoint-validation}
+
+대표 종료 시각으로 자르기 전후의 전사 유사도를 같은 응답끼리 비교하였다. 아래 수치는 두 전사가 모두 나온 응답의 수이다.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+선정 기준 & 상승 & 동일 & 하락 & 합계 \\
+\midrule
+기준 1 & 727 & 1,907 & 333 & 2,967 \\
+기준 2 & 2,379 & 2,195 & 782 & 5,356 \\
+기준 3 & 256 & 124 & 167 & 547 \\
+기준 4 & 170 & 155 & 98 & 423 \\
+\midrule
+전체 & 3,532 & 4,381 & 1,380 & 9,293 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{재전사하지 못한 19건.}
+아래 표의 녹음 번호와 WAV 파일명을 함께 보면 해당 응답을 찾을 수 있다. 절단 후 길이는 모두 20밀리초였으며, \texttt{106-4}의 \texttt{turn15\_human.wav}만 22밀리초였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+절단에 사용한 종료점 & 사람 WAV 파일명 & 녹음 번호(피험자-일차) \\
+\midrule
+대표값(5건) & \texttt{turn02\_human.wav} & 209-4 \\
+ & \texttt{turn15\_human.wav} & 107-3 \\
+ & \texttt{turn15\_human\_02.wav} & 114-6 \\
+ & \texttt{turn48\_human.wav} & 107-6 \\
+ & \texttt{turn48\_human\_02.wav} & 112-5 \\
+\midrule
+강제 정렬 후보(14건) & \texttt{turn02\_human.wav} & 101-3, 101-4, 106-5, 107-4, 107-5, 227-3, 228-4 \\
+ & \texttt{turn15\_human.wav} & 102-5, 102-6, 106-4 \\
+ & \texttt{turn17\_human.wav} & 106-3 \\
+ & \texttt{turn47\_human.wav} & 105-6, 106-4 \\
+ & \texttt{turn48\_human.wav} & 117-2 \\
+\bottomrule
+\end{tabularx}
+\end{center}

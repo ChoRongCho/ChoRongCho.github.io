@@ -1,0 +1,51 @@
+\Needspace{.27\textheight}
+\subsection{Study 2-2: (대상자별 변동성을 통제하였을때) 발화 뒤 묵음 기간을 늘리면, insertion 오류가 증가하는가?}
+
+\begin{itemize}
+  \item 실제 실험 시 대화 상황 오류율 분석 (n=71)
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{} l Y @{}}
+\toprule
+지표 & 정의 \\
+\midrule
+총 오류율 & (삽입 + 치환 + 삭제 오류 음절 수) / 사람 수정본 총 음절 수 × 100 \\
+삽입 오류율 & 삽입 오류 음절 수 / 사람 수정본 총 음절 수 × 100 \\
+치환 오류율 & 치환 오류 음절 수 / 사람 수정본 총 음절 수 × 100 \\
+삭제 오류율 & 삭제 오류 음절 수 / 사람 수정본 총 음절 수 × 100 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{} l Y Y Y @{}}
+\toprule
+metric & Conversation M (SD) & Conversation Mdn [Q1, Q3] & Conversation Range \\
+\midrule
+Total & 7.54 (3.78) & 7.16 [4.75, 8.38] & 0.93 - 22.87 \\
+Insertion & 5.06 (2.18) & 4.71 [3.61, 6.75] & 0.78 - 10.58 \\
+Substitution & 1.19 (0.94) & 0.91 [0.52, 1.50] & 0.10 - 5.48 \\
+Deletion & 1.29 (1.92) & 0.42 [0.06, 1.58] & 0.00 - 9.88 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Needspace{.56\textheight}
+\begin{itemize}
+  \item STT 오류율 분석 코드
+  \begin{itemize}
+    \item \url{https://github.com/HEA-RO/STT_ErrorRate_Analysis_MyBom_MainExperiment-26.07-08-}
+    \item outcome
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{stt_error_outcome.png}
+\caption{\texttt{stt\_error\_outcome.csv}}
+\end{figure}

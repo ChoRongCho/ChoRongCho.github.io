@@ -1,0 +1,44 @@
+\Needspace{.38\textheight}
+\section{Transcription Results}
+\label{sec:absolute-scores}
+
+실험 당시 원본 로그는 실제 대화에서 어떤 오류가 많았는지 보여준다. 같은 음성에서 말끝 뒤 길이만 바꾼 Whisper 재전사로 공백 길이에 따른 오류 변화를 추정하였다.
+
+\input{section/original_transcripts}
+
+\Needspace{.32\textheight}
+\subsection{Overall Scores by Post-Speech Audio Length}
+
+0초와 6초 사이에서 점수가 어떻게 변하는지 살펴보기 위해 일곱 조건의 CER·WER·유사도를 비교하였다. Figure~\ref{fig:tail-results}의 실선은 (1) 전체 평균, 점선은 (2) 평균의 평균이다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{error_trends_by_tail.pdf}
+\caption{CER, WER and mean similarity for all 7,905 responses and averaged across 71 participants, by post-speech audio length.}
+\label{fig:tail-results}
+\end{figure}
+
+두 집계에서 모두 0초의 CER과 WER이 가장 낮았다. 전체 평균은 CER 13.42\%, WER 23.92\%였다. 전체 평균 유사도는 1초에서 90.86\%로 가장 높았으며, 0초의 90.82\%와 0.04\%p 차이였다. 0초 대비 변화량은 표~\ref{tab:tail-change}에 정리하였다.
+
+\Needspace{.40\textheight}
+\subsection{Error Types by Post-Speech Audio Length}
+
+CER이 높아진 이유를 살펴보기 위해 말에 없던 글자를 더하는 삽입, 다른 글자로 바꾸는 대치, 글자를 빠뜨리는 삭제를 나누어 보았다. Figure~\ref{fig:cer-breakdown}의 왼쪽은 (1) 전체 평균, 오른쪽은 (2) 평균의 평균이다. 막대의 전체 높이는 각 조건의 CER을 나타낸다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{cer_breakdown_by_tail.pdf}
+\caption{Whisper large-v3. Insertions, substitutions, and deletions by post-speech audio length. Numbers above the bars show total CER.}
+\label{fig:cer-breakdown}
+\end{figure}
+
+0초에서 6초로 바꾸었을 때 \textbf{두 집계에서 모두 삽입이 가장 많이 늘었다.} (1) 전체 평균에서는 삽입률이 4.51\%에서 9.47\%로 올랐고, 삭제율은 5.95\%에서 6.14\%로 변하였다. (2) 평균의 평균에서 삽입률 증가폭은 6.95\%p였다. 6초에서 수정 전사보다 100어절 넘게 길어진 응답은 37개였으며, 이 응답에서 6초 조건의 전체 삽입 문자 중 38.8\%가 나왔다. 예를 들어 \texttt{117-6}의 \texttt{turn48}은 6초 조건에서 ‘예’를 444번 반복하였다. 조건별 수치는 부록~\ref{app:cer-breakdown}에 정리하였다.
+
+\Needspace{9\baselineskip}
+\subsection{Effect of Participant Weighting}
+
+0초에서 6초까지 CER은 전체 평균에서 5.25\%p, 평균의 평균에서 7.33\%p 증가하였다. 참가자마다 전사 분량이 다르므로, 분량에 따른 CER 차이로 두 증가폭을 해석하였다.
+
+0초 CER은 \textbf{(1) 전체 평균 13.42\%, (2) 평균의 평균 12.69\%}였다. 전체 평균은 문자 오류 58,124건을 수정 전사 433,024자로 나눈 값이다. 전사 분량이 가장 많은 18명의 평균 CER은 13.86\%로, 가장 적은 18명의 9.40\%보다 높았다. 분량이 많은 18명이 전체 수정 전사 문자의 약 절반을 차지하면서 이들의 높은 오류율이 전체 평균에 크게 반영되었다.
+
+6초에서는 \textbf{(1) 전체 평균 18.68\%, (2) 평균의 평균 20.02\%}였다. 전사 분량이 가장 적은 18명의 평균 CER은 19.99\%로, 가장 많은 18명의 18.13\%보다 높았다. 참가자에게 같은 비중을 주면 전사 분량이 적은 참가자의 높은 오류율도 그만큼 반영되었다.

@@ -1,0 +1,55 @@
+\subsection{Planning First and Scheduling Afterwards}
+\label{sec:postprocess}
+
+YAHSP2 first solves a time-abstracted planning problem and then restores durations to the selected actions. The abstraction replaces each durative action by an instantaneous action carrying its relevant conditions and effects. A deordering stage retains necessary causal and interference constraints while dropping orderings that the sequential solution introduced unnecessarily. It schedules the resulting actions and obtains a makespan~\cite{yahsp}.
+
+In a time-abstracted plan, suppose the planner orders \(A\) before \(B\). Let their durations be \(7\) and \(9\) time units, and let the start of \(A\) establish the prerequisite for the start of \(B\). A legal schedule places \(A\) over \([0,7)\) and \(B\) over \([1,10)\), using one unit of separation. The makespan is \(10\) instead of \(16\) for a back-to-back sequence. The technique is effective on temporally simple problems. An abstraction that misses required concurrency may fail to find a feasible plan, and optimizing the schedule of one selected sequence does not guarantee the best makespan among all action choices.
+
+\subsection{Decision-Epoch Trace and Incompleteness}
+\label{sec:epoch-trace}
+
+A decision-epoch search avoids branching on all possible real-valued waits. If an action starts, the agenda records its end. Otherwise, advance to the first end already on the agenda and process the event. A state contains fluents, all pending action ends, and its current time. For two actions \(A\) and \(B\) of durations \(5\) and \(2\), the agenda in \tabref{tab:epoch-trace} records absolute end times. Subtracting the current time from each end time gives the equivalent remaining-time representation.
+
+\begin{table}[H]
+\centering
+\caption{Two branches of decision-epoch search. An agenda entry pairs an end event with its absolute time.}
+\label{tab:epoch-trace}
+\begin{tabularx}{\linewidth}{@{}lXlX@{}}
+\toprule
+Branch & Operation & Time & Agenda after the operation \\
+\midrule
+Only \(A\) & Start \(A\) & \(0\) & \(e_A=5\) \\
+ & Advance and end \(A\) & \(5\) & Empty \\
+Both & Start \(B\) & \(0\) & \(e_B=2\) \\
+ & Start \(A\) & \(0\) & \(e_B=2,\ e_A=5\) \\
+ & Advance and end \(B\) & \(2\) & \(e_A=5\) \\
+ & Advance and end \(A\) & \(5\) & Empty \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A required-overlap counterexample uses actions \(A,B,C\) of durations \(10,5,3\). Both \(A\) and \(B\) need \(x\) at their ends and produce separate goals \(g_1,g_2\). Action \(C\) requires an initially true one-use flag \(o\), sets \(x\) and clears \(o\) at its start, and clears \(x\) at its end. Thus both goal-producing ends must fit inside one \(3\)-unit interval. A dense-time solution starts \(A\) at \(0\), \(B\) at \(4\), and \(C\) at \(8\). Ends of \(B\) and \(A\) occur at \(9\) and \(10\), inside the protective interval of \(C\). Starting \(A\) and \(B\) together leaves a gap of \(5\) between their ends. Waiting for the first available endpoint also prevents the required offset. This is the mechanism behind the incompleteness result. Systems discussed with decision epochs include SAPA, TLPlan, and Temporal Fast Downward (TFD)~\cite{cushing}.
+
+\begin{figure}[H]
+\centering
+\RequiredOverlapDiagram
+\caption{A feasible schedule for the required-overlap example. The hatched interval shows when \(C\) makes \(x\) true. The dashed arrows mark the ends of \(B\) and \(A\), where each action requires \(x\).}
+\label{fig:dense-counterexample}
+\end{figure}
+
+A symbolic-time search can start \(B\), choose whether to end it before starting \(A\), or start \(A\) while \(B\) is open. If it chooses \(s_B<s_A<e_A<e_B\) with durations \(2\) and \(5\), the STN rejects the branch because a \(5\)-unit interval cannot lie strictly inside a \(2\)-unit interval. A different event order remains feasible. Crikey, POPF, COLIN, and OPTIC use variants of symbolic event search. TAMER extends the approach to richer timed conditions and effects within an action~\cite{tamer-docs}.
+
+Duplicate detection in decision-epoch search can compare the fluent assignment, clock, and agenda. In symbolic search the same fluent values and same open-action names can carry different lower and upper bounds. One safe but conservative check identifies equality only when known timepoint correspondences and all relevant bounds match. It can miss equivalent states that require renaming or a more general comparison. Detecting such equivalences can merge search branches with the same feasible continuations~\cite{temporal-memoization}.
+
+\subsection{Heuristics for Temporal Search}
+\label{sec:temporal-heuristics}
+
+A heuristic ranks partial plans by estimating the remaining work. Temporal search can reuse classical relaxations, account for remaining nonlocal control conditions, or compute earliest support times.
+
+\begin{description}
+\item[Classical relaxation.] Remove timing restrictions or build a classical approximation. Under a delete relaxation, \(h^+\) is the length or cost of an optimal relaxed plan. The additive estimate \(h_{\mathrm{add}}\) sums estimated costs of supporting prerequisites, which can double-count shared actions. Such estimates can guide search even if they do not model true makespan.
+\item[Context-enhanced additive estimate.] The heuristic \(h_{\mathrm{cea}}\) accounts for enabling conditions in a changing context instead of estimating each local transition in isolation. TFD applies context-enhanced reasoning to temporal and numeric planning, converting remaining progress at decision epochs into costs for heuristic estimation.
+\item[Temporal relaxed planning graph.] Propagate earliest times at fact and action layers. An action can first start after all relaxed conditions can be supported. Its effects appear at start, at end, or at appropriate intermediate offsets. Later actions use the earliest times of those facts. Relaxed interference or resource conflicts make the result optimistic for the modeled timing task.
+\end{description}
+
+For an illustrative relaxed graph, Sample runs from \(0\) to \(3\), Analyze requires its result and lasts \(5\), and Transmit requires Analyze and visibility from \(10\). Sample supports Analyze at \(3\). Analyze supports data readiness at \(8\), so the earliest relaxed transmission starts at \(\max(8,10)=10\) and ends at \(13\). A conflicting shared resource could force a later start in the full model.

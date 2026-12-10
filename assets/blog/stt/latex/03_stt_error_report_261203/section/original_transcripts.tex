@@ -1,0 +1,36 @@
+\Needspace{.52\textheight}
+\subsection{Error Patterns in the Original STT Logs}
+
+실제 대화에서 어떤 오류가 가장 많았는지 확인하기 위해 로봇에 저장된 STT 로그를 사람이 수정한 전사와 대조하였다. 로그에서 동일 발화를 확인할 수 있었던 7,904개 응답에 대해 Whisper의 0초·6초 재전사에도 같은 기준을 적용하였다.
+
+삽입·대치·삭제는 YR 코드와 같은 문자 정렬 순서로 셌다. 원본 로그와 재전사를 같은 기준으로 비교하기 위해 공백만 빼고 문장부호는 세 조건 모두 유지하였다. Figure~\ref{fig:original-transcripts}의 왼쪽은 (1) 전체 평균, 오른쪽은 (2) 평균의 평균이다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{original_transcript_comparison.pdf}
+\caption{Character errors in the original STT logs and local re-transcriptions of the same 7,904 responses.}
+\label{fig:original-transcripts}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{같은 응답 7,904개의 전사별 CER과 오류 유형별 비율(\%)}
+\label{tab:original-transcripts}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+집계 방법 & 전사 & CER & 삽입 & 대치 & 삭제 \\
+\midrule
+(1) 전체 평균 & 원본 STT 로그 & 7.23 & 4.47 & 1.08 & 1.67 \\
+ & 0초 재전사 & 13.42 & 4.51 & 2.97 & 5.95 \\
+ & 6초 재전사 & 18.68 & 9.47 & 3.06 & 6.14 \\
+\midrule
+(2) 평균의 평균 & 원본 STT 로그 & 7.97 & 5.09 & 1.14 & 1.74 \\
+ & 0초 재전사 & 12.69 & 4.63 & 2.64 & 5.42 \\
+ & 6초 재전사 & 20.02 & 11.58 & 2.73 & 5.70 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{원본 로그와 6초 재전사에서는 삽입이 가장 많았고, 0초 재전사에서는 삭제가 가장 많았다.} 0초 재전사에서 문자 오류가 하나라도 있었던 응답은 5,537개(70.1\%)였다. 삭제가 있었던 응답은 3,011개(38.1\%)이고, 빠진 글자는 총 25,751자였다.
+
+원본 로그에서 삽입이 가장 많았다는 결과를 바탕으로, Whisper의 일곱 재전사 조건에서 뒤 녹음을 늘릴 때 삽입이 어떻게 달라지는지 살펴보았다.

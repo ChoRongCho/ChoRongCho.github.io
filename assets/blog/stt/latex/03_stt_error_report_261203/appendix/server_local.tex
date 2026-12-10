@@ -1,0 +1,72 @@
+\clearpage
+\section{Server and Local Transcription}
+\label{app:server-local}
+
+Pro6000과 로컬 RTX~5090에서 전사한 같은 응답 7,905개를 뒤 공백 0--6초의 일곱 조건으로 비교하였다. 응답과 조건을 기준으로 연결한 55,335쌍은 기록된 입력 길이가 모두 일치하였다.
+
+\subsection{Transcription Performance}
+
+각 조건에서 모든 응답을 모아 전체 평균을 계산하였다. CER과 WER은 오류 수를 각각 수정 전사 전체 문자 수와 어절 수로 나누었으며, 유사도는 응답별 점수를 평균하였다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{pro6000_vs_local_scores.pdf}
+\caption{뒤 공백 길이에 따른 Pro6000과 RTX 5090의 CER, WER, 평균 유사도}
+\label{fig:server-local-scores}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{응답 7,905개의 실행별 전체 평균(\%)}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Pro6000} & \multicolumn{3}{c}{RTX 5090} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+뒤 공백 & CER & WER & 유사도 & CER & WER & 유사도 \\
+\midrule
+0초 & 11.71 & 23.15 & 90.15 & 13.42 & 23.92 & 90.82 \\
+1초 & 11.76 & 23.63 & 90.66 & 13.78 & 24.72 & 90.86 \\
+2초 & 11.99 & 24.39 & 90.38 & 14.36 & 25.49 & 90.33 \\
+3초 & 12.10 & 23.93 & 90.32 & 15.26 & 26.08 & 90.23 \\
+4초 & 12.28 & 24.22 & 90.13 & 16.68 & 27.22 & 89.82 \\
+5초 & 12.30 & 24.29 & 90.00 & 17.38 & 27.55 & 89.62 \\
+6초 & 12.43 & 24.50 & 89.73 & 18.68 & 29.14 & 89.33 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\clearpage
+\subsection{Character Error Breakdown}
+
+같은 수정 전사를 기준으로 CER을 삽입·대치(치환)·삭제로 나누었다. 각 오류율은 해당 유형의 오류 수를 수정 전사 전체 문자 수로 나누어 계산하였다. 그림~\ref{fig:server-local-cer}의 각 막대 높이는 세 오류율의 합인 CER이다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{pro6000_vs_local_cer.pdf}
+\caption{뒤 공백 길이에 따른 Pro6000과 RTX 5090의 문자 삽입·대치·삭제 오류율}
+\label{fig:server-local-cer}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{뒤 공백 0초에서 6초까지의 문자 오류율 변화}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Pro6000} & \multicolumn{3}{c}{RTX 5090} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+구분 & 0초 (\%) & 6초 (\%) & 변화 (\%p) & 0초 (\%) & 6초 (\%) & 변화 (\%p) \\
+\midrule
+삽입 & 2.73 & 3.12 & $+0.39$ & 4.51 & 9.47 & $+4.96$ \\
+대치 & 3.14 & 3.22 & $+0.08$ & 2.97 & 3.07 & $+0.10$ \\
+삭제 & 5.84 & 6.09 & $+0.24$ & 5.95 & 6.14 & $+0.20$ \\
+\midrule
+CER & 11.71 & 12.43 & $+0.71$ & 13.42 & 18.68 & $+5.25$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+RTX 5090의 CER은 5.25\%p 증가하였고, 그중 4.96\%p는 삽입에서 발생하였다. Pro6000의 CER은 0.71\%p 증가하였다. 6초 조건에서 두 실행의 삭제율은 약 6\%, 대치율은 약 3\%였으며, 가장 큰 차이는 삽입률에서 나타났다(Pro6000 3.12\%, RTX 5090 9.47\%).
+
+수정 전사가 5어절 이상이고 Pro6000 전사가 정답 어절 수의 절반 미만인 경우를 찾았다. 적어도 한 조건에서 해당한 응답은 73개였다. 그중 42개는 로컬의 같은 조건에서 정답 어절 수의 80--120\%까지 회복하였고, 20개는 유사도도 90\% 이상이었다. 한 응답이 여러 조건에 포함되면 한 번만 셌다. \texttt{115-2}의 \texttt{turn10}은 0초에서 수정 전사 80어절에 대해 Pro6000이 16어절, 로컬이 77어절을 전사하였다.
+
+로컬은 30초 이하의 연속 구간별 전사를 저장하였으며, Pro6000의 보관 결과에는 전사에 사용한 PCM과 구간별 전사가 없다. 차이의 원인을 확인하려면 동일한 WAV를 서버에서 다시 전사하고 구간별 입력과 출력을 대조하여야 한다.

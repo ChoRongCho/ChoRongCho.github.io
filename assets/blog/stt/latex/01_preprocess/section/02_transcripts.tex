@@ -1,0 +1,31 @@
+\section{수정 전사 파일의 구조}
+\label{sec:2}
+
+노인 화자가 실제로 말한 문장을 학습과 검증에 사용하기 위해, 녹음을 듣고 고친 수정 전사를 원본 대화 기록과 연결하였다.
+
+\subsection{주요 항목}
+\label{sec:2-1}
+
+피험자별 수정 전사 파일에는 여러 일차의 로봇 질문과 사람 응답이 함께 들어 있다. 해당 녹음의 응답을 찾기 위해 일차를 먼저 고르고, 대화 번호와 화자를 대조하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{항목} & \textbf{용도} \\
+\midrule
+피험자 번호·일차 & 누구의 어느 날 녹음인지 확인 \\
+대화 번호(CID) & 원본과 수정본의 같은 대화 연결 \\
+화자 & 로봇 또는 사람 구분 \\
+발화 내용 & 실제 음성과 비교할 문장 \\
+기록 시각 & 대화 묶음의 상대적인 위치 계산 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{원본과의 차이 및 연결 방법}
+\label{sec:2-2}
+
+수정본에는 반복 발화가 추가되어 원본과 행 번호가 달라진다. 대화 번호와 화자를 대조하여 두 전사를 연결하였다.
+
+원본 전사 CSV의 로봇 행에 기록된 시각(\texttt{expDt})으로 대화 묶음의 범위를 구하였다. 묶음 안에서 사람이 말을 시작한 시각은 수정 전사의 문장을 음성과 맞추어 찾았다.

@@ -1,0 +1,121 @@
+\subsection{Capacity Changes in a Chronicle}
+\label{sec:capacity-changes}
+
+A capacity variable assigns available capacity to a resource at each time. If \(z\) counts interchangeable grippers, a value between zero and \(Q\) means that many grippers are available. A capacity update is relative, while a location update assigns an absolute value. This model avoids enumerating symmetry-equivalent choices such as which identical gripper was borrowed. This capacity model uses instantaneous updates.
+
+\begin{table}[H]
+\centering
+\caption{Temporal assertions for capacity variables. The symbol \(q>0\) is the amount changed or borrowed.}
+\label{tab:capacity-assertions}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Assertion & Meaning \\
+\midrule
+\(z\atstamp t:-q\) & Consume capacity at time \(t\). Under the borrowing representation this is a loan on \([t,\infty)\). \\
+\(z\atstamp t:+q\) & Produce or restore capacity at time \(t\). One equivalent accounting representation adds \(q\) at the start and borrows it on \([0,t)\). \\
+\(z\atstamp[s,e):q\) & Borrow on \([s,e)\), equivalent to a decrease at \(s\) and an increase at \(e\). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The initial capacity and permitted limits are part of the planning problem. For a fixed schedule with both permanent changes and loans, let \(Q_0\) be the initial capacity, \(u_j\) the signed change at time \(t_j\), and \(B\) the set of borrowing requests. The remaining capacity is
+\begin{equation}
+ C_z(t)= Q_0+\sum_{j:\,t_j\leq t}u_j
+       -\sum_{i\in B:\,s_i\leq t<e_i}q_i .
+\end{equation}
+Check every change against nonnegativity and, where the problem specifies it, storage capacity. Represent a loan either by its interval or by its two changes, to avoid counting it twice. The overlap-graph conflict algorithm developed below covers fixed maximum capacity and positive loans on the same resource.
+
+\subsection{Enumerating Minimal Critical Sets}
+\label{sec:mcs-enumeration}
+
+An overlap graph contains a vertex for each request and an edge between any pair that can share time. A clique of weight above the capacity is a candidate conflict. For positive requests, adding another vertex cannot make an overloaded clique minimal. Inclusion-minimality also requires checking every single-vertex removal because a smaller overloaded subset need not have been an ancestor on the current branch.
+
+To enumerate all minimal critical sets, order the vertices by index. At a search node hold a clique \(K\), a candidate set \(P\) with smaller indices than the last selection, a nonnegative demand \(q_i\) for each request \(i\), and the capacity \(Q\). The following procedure encodes the descending-index search and the minimality check.
+
+\begin{quote}\small
+\begin{verbatim}
+Input: graph G, positive demands q, capacity Q
+Output: all inclusion-minimal overloaded cliques
+sets <- empty
+expand(clique, candidates):
+    for each i in candidates:
+        next_clique <- clique union {i}
+        demand <- sum(q[j] for j in next_clique)
+        if demand > Q:
+            if demand - q[j] <= Q for every j in next_clique:
+                add next_clique to sets
+        else:
+            next_candidates <- {j in candidates | j < i and (i,j) in G}
+            if next_candidates is nonempty:
+                expand(next_clique, next_candidates)
+expand(empty, all vertices)
+return sets
+\end{verbatim}
+\end{quote}
+
+The candidate intersection preserves adjacency to every selected vertex. Each clique has exactly one descending index order. Every proper subset of a minimal conflict is within capacity, so none of that conflict's ancestors is pruned. Once a clique exceeds capacity, all extensions contain an overloaded subset and can be skipped. This gives completeness for inclusion-minimal conflicts in the graph model.
+
+\begin{figure}[H]
+\centering
+\input{figure/resource_search_tree}
+\caption{Depth-first enumeration in the seven-request example. Each node lists the current clique. Boxes with thick borders mark the six minimal overloaded results.}
+\label{fig:mcs-search-tree}
+\end{figure}
+
+The seven-request example sets capacity to \(100\) and uses demands \(50,60,20,50,50,70,40\) for vertices \(1\) through \(7\). \tabref{tab:mcs-pending} lists all initial lower-index candidates. The candidate sets specify the overlap graph: list each edge once from its higher-index endpoint. An empty lower-index set means that the singleton cannot be extended along that branch, not that the vertex has no neighbors.
+
+\begin{table}[H]
+\centering
+\caption{Descending-index branches of the seven-request example. The rightmost column gives minimal overloaded cliques that first select the row vertex.}
+\label{tab:mcs-pending}
+\begin{tabularx}{\linewidth}{@{}lrlX@{}}
+\toprule
+Vertex & Demand & Lower-index neighbors & Minimal sets from branch \\
+\midrule
+\(1\) & \(50\) & \(\varnothing\) & None \\
+\(2\) & \(60\) & \(\varnothing\) & None \\
+\(3\) & \(20\) & \(\varnothing\) & None \\
+\(4\) & \(50\) & \(\{3\}\) & None \\
+\(5\) & \(50\) & \(\{1,2,3,4\}\) & \(\{2,5\}\), \(\{3,4,5\}\) \\
+\(6\) & \(70\) & \(\{2,3,4\}\) & \(\{2,6\}\), \(\{4,6\}\) \\
+\(7\) & \(40\) & \(\{1,2,3,4,6\}\) & \(\{6,7\}\), \(\{3,4,7\}\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For example, branch \(5\to 4\) has demand \(100\), so the search can extend it with vertex \(3\). The resulting demand is \(120\). Deleting any one request reduces demand to at most \(100\). Branch \(7\to4\to3\) has demand \(110\), and branch \(7\to6\) also has demand \(110\). Branch \(6\to3\) uses only \(90\) and has no remaining common candidate below \(3\). This accounts for all six minimal sets in \figref{fig:mcs-search-tree}.
+
+\subsection{Resource Repairs Inside Chronicle Planning}
+\label{sec:resource-search}
+
+The resource version of chronicle planning maintains the current assertions and constraints, the open goals, pending enabler choices, all current minimal resource conflicts, and the action set. The state of the procedure is \((\Phi,G,K,M,\pi)\). In this procedure \(G\) contains open assertions, \(K\) contains sets of alternative enablers, and \(M\) contains the minimal critical sets. Initialize the action set to empty, copy initial facts, and impose the goal constraints. Initialize \(G\) with goal assertions. Initial activities may already give resource conflicts, so compute \(M\) for that initial plan.
+
+\begin{quote}\small
+\begin{verbatim}
+Input: operators O, initial chronicle, goal chronicle, capacities
+Output: a feasible action set and constraints, or branch failure
+search(chronicle, open_goals, pending_enablers, conflicts, actions):
+    if all three flaw collections are empty:
+        return actions and chronicle
+    choose one open goal, enabler choice, or resource conflict
+    if an open goal is selected:
+        collect existing providers and their consistent enablers
+        if a provider is available:
+            defer the set of enablers and remove this open goal
+        else:
+            branch over applicable actions supplying the requirement
+            add the action, its assertions, and its support alternatives
+    if an enabler choice is selected:
+        branch over its feasible enablers and post the chosen constraints
+    if a resource conflict is selected:
+        branch over feasible separations or resource assignments
+        post the selected repair
+    propagate the time and binding constraints
+    update affected flaws and resource conflicts
+    fail the branch if no candidate survives, otherwise recurse
+\end{verbatim}
+\end{quote}
+
+The procedure permits choosing the order of the three flaw classes. If resolving an open assertion requires an action, the added action introduces more requirements. A provider may exist with several possible enablers, so the algorithm stores them as alternatives until committing. At a resource flaw, it considers orderings such as \(e_i<s_j\) for two requests in the critical set. With half-open borrowing, \(e_i\leq s_j\) already separates them unless the domain requires a positive gap. The chosen separation eliminates that critical set and larger sets that depended on the same overlap. Propagation can make additional overlaps impossible as well.
+
+A resource repair can be infeasible or impose extra ordering constraints. If existing constraints require \(e_7<e_4\) and \(s_7<e_7\), adding \(e_4<s_7\) creates a contradiction. Adding \(e_4<s_3\) implies \(e_7<s_3\) through the existing bound. A resolver that removes only the required overlap can preserve more scheduling choices. Resource propagation can exploit such orderings, time windows, or mandatory resource use to prune search~\cite{laborie}.

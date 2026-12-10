@@ -1,0 +1,178 @@
+\tikzset{
+  lecture diagram/.style={font=\small,>=Stealth,every node/.style={inner sep=3pt}},
+  action box/.style={draw,rounded corners=2pt,minimum height=6mm,fill=black!7},
+  event point/.style={draw,circle,inner sep=2pt,minimum size=6.5mm,fill=white},
+  interval line/.style={thick},
+  window line/.style={densely dashed}
+}
+
+\newcommand{\WarehouseDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.275\linewidth,y=1cm]
+  \node[action box,minimum width=.225\linewidth] (d1) at (0,0) {Dock \(d_1\)};
+  \node[action box,minimum width=.225\linewidth] (d2) at (1,0) {Dock \(d_2\)};
+  \node[action box,minimum width=.225\linewidth] (d3) at (2,0) {Dock \(d_3\)};
+  \node[above] at (d1.north) {Robot \(r_1\)};
+  \node[above] at (d2.north) {Robot \(r_2\)};
+  \draw[->,thick] (0,-.45) -- (2,-.45) node[midway,below] {Move};
+  \node[below] at (1,-.78) {Load at \(d_2\)};
+\end{tikzpicture}%
+}
+
+\newcommand{\ScheduleDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.034\linewidth,y=1cm]
+  \draw[->] (0,0) -- (17,0) node[right] {\(t\)};
+  \foreach \t/\pos in {0/below,6/below left,7/below right,15/below}
+    \draw (\t,.09)--(\t,-.09) node[\pos,inner sep=1pt] {\(\t\)};
+  \draw[fill=black!10] (0,1) rectangle (7,1.34);
+  \draw[pattern=north east lines] (6,.38) rectangle (15,.72);
+  \node[left] at (0,1.17) {Move};
+  \node[left] at (0,.55) {Load};
+  \foreach \t in {6,7} \draw[window line] (\t,0) -- (\t,1.48);
+\end{tikzpicture}%
+}
+
+\newcommand{\RoverDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.059\linewidth,y=1cm]
+  \node[action box] (sample) at (1,0) {Sample};
+  \node[action box] (analyze) at (4.2,.64) {Analyze};
+  \node[action box] (tx) at (8.1,.64) {Transmit};
+  \node[action box] (move) at (6.1,-.71) {Move};
+  \node[action box] (park) at (12.4,0) {Park at base};
+  \node[draw,densely dashed,rounded corners,inner xsep=8pt] (visibility) at (8.1,1.75)
+    {Satellite visibility window};
+  \draw[->] (sample) -- (analyze);
+  \draw[->] (sample) -- (move);
+  \draw[->] (analyze) -- (tx);
+  \draw[->] (tx) -- (park);
+  \draw[->] (move) -- (park);
+  \draw[->,window line] (visibility) -- (tx);
+\end{tikzpicture}%
+}
+
+\newcommand{\AllenDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.068\linewidth,y=.68cm]
+  \foreach \dx/\side in {0/{},7.4/{}} {
+    \node[anchor=west,font=\small\bfseries] at (\dx,0) {Relation};
+    \node[anchor=west,font=\small\bfseries] at (\dx+2.1,0) {Intervals \(I\) and \(J\)};
+  }
+  \foreach \dx/\row/\rel/\is/\ie/\js/\je in {
+    0/1/before/0/1.25/1.7/3.1, 0/2/meets/0/1.5/1.5/3.1,
+    0/3/overlaps/0/2/1.1/3.1, 0/4/equals/.3/2.9/.3/2.9,
+    7.4/1/starts/0/1.8/0/3.1, 7.4/2/during/.7/2.4/0/3.1,
+    7.4/3/finishes/1.3/3.1/0/3.1} {
+    \node[anchor=west] at (\dx,-\row) {\rel};
+    \draw[interval line] (\dx+2.3+\is,-\row+.16)--(\dx+2.3+\ie,-\row+.16);
+    \draw[interval line,window line] (\dx+2.3+\js,-\row-.16)--(\dx+2.3+\je,-\row-.16);
+  }
+  \foreach \start/\stop/\style in {8/9.4/solid,10.2/11.6/dashed} {
+    \draw[interval line,\style] (\start,-4)--(\stop,-4);
+  }
+  \node[right] at (9.4,-4) {\(I\)};
+  \node[right] at (11.6,-4) {\(J\)};
+\end{tikzpicture}%
+}
+
+\newcommand{\DistanceDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.057\linewidth,y=.87cm]
+  \foreach \dx/\title in {0/{Temporal bounds},8/{Distance graph}} {
+    \begin{scope}[shift={(\dx,0)}]
+      \node[font=\small\bfseries] at (2.45,1.78) {\title};
+      \node[event point] (O\dx) at (0,0) {\(O\)};
+      \node[event point] (a\dx) at (2.45,0) {\(a\)};
+      \node[event point] (b\dx) at (4.9,1.20) {\(b\)};
+      \node[event point] (c\dx) at (4.9,-1.20) {\(c\)};
+    \end{scope}
+  }
+  \draw[->] (O0)--(a0) node[midway,above] {\([1,2]\)};
+  \draw[->] (a0)--(b0) node[midway,above left] {\([5,10]\)};
+  \draw[->] (a0)--(c0) node[midway,below left] {\([2,3]\)};
+  \draw[->] (O8) to[bend left=23] node[midway,above] {\(2\)} (a8);
+  \draw[->] (a8) to[bend left=23] node[midway,below] {\(-1\)} (O8);
+  \draw[->] (a8) to[bend left=26] node[midway,above left] {\(10\)} (b8);
+  \draw[->] (b8) to[bend left=26] (a8);
+  \draw[->] (a8) to[bend right=26] node[midway,below left] {\(3\)} (c8);
+  \draw[->] (c8) to[bend right=26] (a8);
+  \node at (12.5,.36) {\(-5\)};
+  \node at (12.5,-.36) {\(-2\)};
+\end{tikzpicture}%
+}
+
+\newcommand{\CyclesDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.06\linewidth,y=.85cm]
+  \node[font=\small\bfseries] at (1.2,2.05) {Conflicting orders};
+  \node[event point] (lA) at (0,0) {\(A\)};
+  \node[event point] (lB) at (2.4,0) {\(B\)};
+  \draw[->] (lA) to[bend left=30] node[midway,above] {\(-1\)} (lB);
+  \draw[->] (lB) to[bend left=30] node[midway,below] {\(-1\)} (lA);
+  \node[font=\small\bfseries] at (9.7,2.05) {Infeasible deadline};
+  \node[event point] (A) at (6,0) {\(A\)};
+  \node[event point] (B) at (8.4,0) {\(B\)};
+  \node[event point] (C) at (10.8,0) {\(C\)};
+  \node[event point] (D) at (13.2,0) {\(D\)};
+  \draw[->] (A) to[bend left=25] node[midway,above] {\(10\)} (D);
+  \draw[->] (D)--(C) node[midway,below] {\(-5\)};
+  \draw[->] (C)--(B) node[midway,below] {\(-5\)};
+  \draw[->] (B)--(A) node[midway,below] {\(-5\)};
+\end{tikzpicture}%
+}
+
+\newcommand{\SnapDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.066\linewidth,y=.76cm]
+  \node[action box,minimum width=.27\linewidth] (a) at (2.7,0) {Durative action \(A\)};
+  \node[action box] (s) at (8.55,0) {Start of \(A\)};
+  \node[action box] (e) at (12.3,0) {End of \(A\)};
+  \draw[->,thick] (a)--(s) node[midway,above] {Split};
+  \draw[->,thick] (s)--(e);
+\end{tikzpicture}%
+}
+
+\newcommand{\TreatmentDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.054\linewidth,y=.8cm]
+  \draw[->] (0,-.85)--(10.9,-.85) node[right] {\(t\)};
+  \foreach \s/\pos in {0/below,6/below left,7/below right,9/below left,10/below right}
+     \draw (\s,-.76)--(\s,-.94) node[\pos,inner sep=1pt] {\pgfmathparse{\s*10}\pgfmathprintnumber{\pgfmathresult}};
+  \draw[fill=black!8] (0,1.05) rectangle (10,1.65);
+  \node at (2.5,1.35) {Treatment};
+  \draw[pattern=north east lines,pattern color=black!32] (7,-.08) rectangle (9,.51);
+  \node[fill=white,inner sep=1pt] at (8,.2) {Pick};
+  \draw[window line] (6,-.85)--(6,2);
+  \node[above] at (6,2) {Output ready};
+  \node[above right] at (8.8,.55) {Picked};
+  \draw[->] (9.3,.57)--(9,.35);
+\end{tikzpicture}%
+}
+
+\newcommand{\WarehouseTransferDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.176\linewidth,y=1cm]
+  \node[action box,align=center,minimum width=.18\linewidth] (origin) at (0,0)
+    {Dock \(d_1\)\\Container in \(P_1\)};
+  \node[action box,align=center,minimum width=.18\linewidth] (loaded) at (1.5,0)
+    {Dock \(d_1\)\\Container on robot};
+  \node[action box,align=center,minimum width=.18\linewidth] (arrived) at (3,0)
+    {Dock \(d_2\)\\Container on robot};
+  \node[action box,align=center,minimum width=.18\linewidth] (goal) at (4.5,0)
+    {Dock \(d_2\)\\Container in \(P_2\)};
+  \draw[->] (origin)--(loaded) node[midway,above] {Load};
+  \draw[->] (loaded)--(arrived) node[midway,above] {Move};
+  \draw[->] (arrived)--(goal) node[midway,above] {Unload};
+\end{tikzpicture}%
+}
+
+\newcommand{\RequiredOverlapDiagram}{%
+\begin{tikzpicture}[lecture diagram,x=.072\linewidth,y=.72cm]
+  \draw[->] (0,0)--(11.75,0) node[right] {\(t\)};
+  \foreach \tim in {0,4,8,9,10,11}
+    \draw (\tim,.09)--(\tim,-.09) node[below] {\(\tim\)};
+  \foreach \s/\e/\y/\act/\len in {0/10/3/A/10,4/9/2/B/5} {
+    \draw[fill=black!10] (\s,\y-.25) rectangle (\e,\y+.25);
+    \node[left] at (0,\y) {\(\act\)};
+    \node at ({(\s+\e)/2},\y) {\(\len\)};
+  }
+  \draw[pattern=north east lines,pattern color=black!40] (8,.75) rectangle (11,1.25);
+  \node[left] at (0,1) {\(C\)};
+  \node[fill=white,inner sep=1pt] at (9.5,1) {\(3\)};
+  \foreach \tim/\y in {9/2,10/3}
+    \draw[window line,->] (\tim,\y-.25)--(\tim,1.27);
+  \node[right,anchor=west] at (8,.45) {\(x\) holds during \(C\)};
+\end{tikzpicture}%
+}

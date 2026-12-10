@@ -1,0 +1,35 @@
+\subsection{연구 결과 요약}
+
+\begin{itemize}
+  \item 청년 (n=20) vs. 노년 (n=20)
+  \begin{itemize}
+    \item 연령 집단 (청년층 vs. 노년층) 및 담화 과제 유형 (그림 설명하기, 이야기 다시 말하기)에 따라 STT 모델 (Whisper, Google, Daglo, Naver) 별 오류율에 차이가 존재하는가?
+    \begin{itemize}
+      \item group main effect: 청년 (8.5\%) \textless{} 노년 (13.8\%)
+      \item task main effect: picture description (8.9\%) \textless{} story retelling (13.4\%)
+      \item model main effect: Daglo (7.85\%) = Naver (8.87) \textless{} Whisper (10.9\%) \textless{} Google (17.1\%)
+    \end{itemize}
+    \item 노년층 집단에서, 담화 과제 유형 (그림 설명하기, 이야기 다시 말하기) 및 STT 모델 별 (Whisper, Google, Daglo, Naver) 전사 오류 유형 (삽입, 치환, 삭제) 에 따른 오류율에 차이가 존재하는가?
+    \begin{itemize}
+      \item model main effect: Daglo (3.74\%) = Naver (4.01\%) = Whisper (4.52\%) \textless{} Google (6.15\%)
+      \item error type main effect: 삽입 (0.96\%) \textless{} 대체 (4.06\%) \textless{} 삭제 (8.8\%)
+      \item 모델 및 오류 유형 interaction: 삭제 오류 유형에서만, Naver = Daglo = Whisper \textless{}\textless{} Google (12.5\%)
+    \end{itemize}
+  \end{itemize}
+  \Needspace{4\baselineskip}
+  \item 통제 (n=27) vs. 실어증 (n=27)
+  \begin{itemize}
+    \item 집단 (Healthy Adults vs. PWA) 및 담화 과제 유형 (그림 설명하기, 이야기 다시 말하기)에 따라 STT 모델 (Whisper, Google, Daglo, Naver) 별 오류율에 차이가 존재하는가?
+    \begin{itemize}
+      \item group main effect: HA (12.1\%) \textless{} PWA (30.4\%)
+      \item Model main effect: Daglo (16.5\%) = Naver (17.2\%) \textless{} Whisper (21.8\%) \textless{} Google (29.4\%)
+      \item Group * Model interaction effect: HA 내에서는 Google 의 오류만 유의한 수준이었는데, PWA에서는 Google \textgreater{} Whisper \textgreater{} Naver = Daglo 순서가 명확하게 드러남
+    \end{itemize}
+    \item PWA 집단에서, 담화 과제 유형 (그림 설명하기, 이야기 다시 말하기) 및 STT 모델 별 (Whisper, Google, Daglo, Naver) 전사 오류 유형 (삽입, 치환, 삭제) 에 따른 오류율에 차이가 존재하는가?
+    \begin{itemize}
+      \item Model main effect: Naver (8.09\%) = Daglo (8.01\%) \textless{} Whisper (10.06\%) \textless{} Google (13.7\%)
+      \item error type main effect: 삽입 (1.61\%) \textless{} 대체 (9.82\%) \textless{} 삭제 (18.9\%)
+      \item Model * Error type interaction: 삭제 오류 유형에서만 Naver = Daglo \textless{} Whisper (14.9\%) \textless{} Google (32.9\%) 순서가 명확하게 드러남
+    \end{itemize}
+  \end{itemize}
+\end{itemize}

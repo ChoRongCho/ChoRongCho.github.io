@@ -1,0 +1,97 @@
+\section{Background}
+
+파인튜닝은 사전학습한 음성인식 모델을 대상 화자의 음성·전사 쌍으로 추가 학습하는 방식이다.
+성능은 시험 음성에서 모델이 출력한 문장과 사람이 검수한 \textbf{기준 전사}를 비교하여 평가한다.
+
+\subsection{음성인식 평가 지표}
+
+\textbf{CER(Character Error Rate)}은 문자 오류율이고, \textbf{WER(Word Error Rate)}은 단어 오류율이다.
+기준 전사를 모델의 전사로 바꾸는 데 필요한 최소 치환(\(S\)), 삭제(\(D\)), 삽입(\(I\))을 센다.
+CER의 \(N\)은 기준 전사의 문자 수이고, WER의 \(N\)은 단어 수이다~\citep{park2025finetuning,mujtaba2025stuttered}.
+
+\[
+  \text{오류율} = \frac{S+D+I}{N}\times 100\%
+\]
+
+예를 들어 기준 전사가 \textbf{“오늘 날씨가 좋아요”}, 모델 출력이 \textbf{“오늘 날씨가 좋네요”}라고 하자.
+CER은 공백을 빼고 한글 음절 글자로 센다면 8글자 중 \textbf{아}가 \textbf{네}로 바뀌어 \(1/8=12.5\%\)이다.
+WER은 띄어쓰기 단위로 센다면 3어절 중 \textbf{좋아요}가 \textbf{좋네요}로 바뀌어 \(1/3\approx33.3\%\)이다.
+띄어쓰기·문장부호 처리 기준은 모든 비교 조건에 동일하게 적용한다.
+
+오류율이 10\%에서 8\%로 낮아지면 \textbf{2\%p 하락}, 처음 값에 대한 \textbf{상대 감소율은 20\%}이다.
+삽입이 많아 오류 수가 기준 단어 수보다 커지면 WER은 100\%를 넘을 수 있다. \ref{sec:huber}절의 학습 전 WER이 여기에 해당한다.
+실제 음성에 없는 말이나 문장을 지어내는 현상을 \textbf{환각}이라 한다.
+CER과 WER은 여러 오인식을 함께 세므로, 환각을 평가하려면 해당 출력이 있는지 따로 확인한다~\citep{koenecke2024careless}.
+
+\subsection{모델 유형과 평가 설계}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+모델 & 이 보고서에서의 의미 \\
+\midrule
+기본 모델 & 공개된 사전학습 Whisper를 그대로 사용한다. \\
+공통 모델 & 여러 대상 화자의 자료를 모아 적응시킨 모델이다. 한 모델을 대상 집단의 여러 사람에게 사용한다. \\
+개인 모델 & 특정 사용자 본인의 자료로 추가 적응시킨 모델이다. \ref{sec:mujtaba}절에서는 공통 모델에서 출발해 사용자마다 별도의 모델을 만들었다. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{비교 기준(baseline)}은 연구 질문에 따라 달라진다. 추가 학습의 효과를 보려면 기본 모델과 비교하고, 개인화가 더해 주는 효과를 보려면 공통 모델과 비교한다.
+
+\textbf{학습 세트}로 가중치를 갱신하고, \textbf{검증 세트}로 설정이나 저장된 모델을 고르고, \textbf{시험 세트}로 최종 성능을 계산한다.
+같은 화자의 발화를 나누면 \textbf{이미 접한 사람의 새 발화}에서 성능을 본다. 화자 자체를 분리하면 \textbf{학습에 없던 사람}으로 성능이 이어지는지 본다.
+3분할 교차검증은 자료를 세 묶음으로 나누고, 매번 다른 묶음을 평가용으로 남기는 방식이다.
+\textbf{외부 코퍼스 평가}는 별도로 수집된 음성·전사 자료에서 개선이 이어지는지 확인한다~\citep{sanguedolce2024aphasia}.
+
+\textbf{읽기 음성}은 주어진 문장을 읽은 녹음이고, \textbf{자발화}는 면접 응답이나 일상 대화처럼 화자가 내용을 직접 구성한 녹음이다.
+읽기 자료로 학습한 모델이 자발화에서도 잘 작동하는지 보려면 두 유형을 따로 시험한다~\citep{tobin2024conversation,mujtaba2025stuttered}.
+
+\subsection{파인튜닝 방법}
+
+Whisper에서 인코더는 음성을 내부 표현으로 바꾸고, 디코더는 그 표현에서 전사를 생성한다
+\mbox{(그림~\ref{fig:whisper-encoder-decoder})}~\citep{radford2023whisper}.
+
+\begin{figure}[H]
+\centering
+\input{figure/whisper_encoder_decoder}
+\caption{Whisper에서 음성 입력을 전사로 바꾸는 과정}
+\label{fig:whisper-encoder-decoder}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+방법 & 갱신하는 가중치 & Whisper 적용 예 \\
+\midrule
+전체 파인튜닝\newline(full fine-tuning) & 사전학습 가중치 전체 & 인코더와 디코더 전체를 학습 \\
+선택적 파인튜닝\newline(selective fine-tuning) & 선택한 부분의 기존 가중치 & 인코더만 갱신하고 디코더는 고정 \\
+저랭크 적응(LoRA)\newline(Low-Rank Adaptation) & 선택한 층에 추가한 저랭크 행렬 & 어텐션의 Q·V를 만드는 변환에 LoRA를 적용 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+어텐션은 \textbf{Q(Query, 찾을 기준)}와 \textbf{K(Key, 입력의 단서)}를 비교해 각 입력을 얼마나 참고할지 정한다.
+그 비중으로 \textbf{V(Value, 가져올 정보)}를 합치고 \textbf{O(Output, 출력 변환)}를 적용한다.
+Q·V LoRA는 기존 가중치를 고정하고 Q와 V를 만드는 변환에 추가한 행렬만 학습한다.
+\textbf{Rank}는 덧붙인 행렬의 내부 차원이다. 같은 층에서 값을 높이면 학습하는 파라미터 수와 표현할 수 있는 변화의 범위가 커진다~\citep[4.1절]{hu2022lora}.
+\textbf{Alpha}는 그 변화가 기존 가중치에 더해지는 정도를 조절하고, \textbf{dropout}은 학습 중 일부 신호를 무작위로 가려 과적합을 줄인다.
+별도 층을 덧붙여 학습하는 방법을 \textbf{어댑터}라고 한다. \textbf{DoRA}는 가중치의 크기와 방향을 나누고 방향 변화에 LoRA를 적용하는 변형이다~\citep{houlsby2019adapters,liu2024dora}.
+
+\textbf{학습률}은 한 번 갱신할 때 가중치가 얼마나 달라질지 조절한다.
+\textbf{배치(batch)}는 함께 처리하는 학습 예시 묶음, \textbf{스텝(step)}은 보통 가중치 갱신 1회, \textbf{에포크(epoch)}는 학습 자료 전체를 한 번 도는 단위이다.
+\textbf{Warm-up}은 학습 초반에 학습률을 서서히 높이는 구간이다.
+
+\subsection{데이터 증강}
+
+\ref{sec:lee}절은 고령자의 목소리 특성을 반영한 합성 음성과 대응 전사를 원본 학습 자료에 추가한 연구이다.
+합성기에 목소리 특성을 제공한 사람이 \textbf{참조 화자}이다. 이 실험의 \textbf{증강 100\%} 조건은 원본 한 쌍당 합성 음성·전사 한 쌍을 추가하였다~\citep{lee2026augmentation}.
+\textbf{SpecAugment}를 적용한 조건에서는 기존 음성의 일부 시간 구간이나 주파수 대역을 가린 채 같은 전사를 학습하였다~\citep{park2019specaugment}.
+
+\subsection{후속 연구 질문}
+
+한국어 고령자–로봇 대화의 수정 전사를 기준으로 기본 모델이 어떤 발화에서 반복해서 틀리는지 확인한다면, 연구에서 다룰 인식 문제를 구체화할 수 있다.
+예를 들어 짧은 응답이나 긴 자발화에서 오류가 집중되는 경우, 적응 후 학습에 없던 화자의 해당 발화에서도 오류가 줄었는지 비교할 수 있다.
+자료 구성이나 학습 범위의 효과를 묻는 경우에는 해당 조건을 바꾸고 같은 시험 음성으로 평가한다.

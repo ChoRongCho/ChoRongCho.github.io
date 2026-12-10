@@ -1,0 +1,42 @@
+\begin{tikzpicture}
+\pgfplotstableread[col sep=comma]{data/cohere_comparison.csv}\cohereComparisonData
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=13mm},
+  width=.42\linewidth, height=4.4cm, scale only axis,
+  xmin=-.15, xmax=6.15, xtick={0,1,2,3,4,5,6},
+  axis lines=left, tick align=outside,
+  ymajorgrids, grid style={gray!18},
+  tick label style={font=\small},
+  title style={font=\small\bfseries},
+  label style={font=\small},
+  xlabel={Maximum post-speech audio (s)},
+  cycle list={
+    {blue!66!black, very thick, mark=*},
+    {teal!75!black, very thick, densely dashed, mark=square*},
+    {orange!75!black, very thick, dashdotted, mark=triangle*}
+  }
+]
+\nextgroupplot[
+  title={Character error rate (\%)},
+  ymin=10, ymax=20, ytick={10,12,14,16,18,20},
+  legend to name=cohere-comparison-legend,
+  legend columns=3,
+  legend style={draw=none, font=\small, column sep=1em}
+]
+\addplot+ table[x=tail,y=whisper_cer] {\cohereComparisonData};
+\addlegendentry{Whisper large-v3}
+\addplot+ table[x=tail,y=cohere_cer] {\cohereComparisonData};
+\addlegendentry{Cohere 2B}
+\addplot+ table[x=tail,y=nano_cer] {\cohereComparisonData};
+\addlegendentry{Cohere Nano}
+\nextgroupplot[
+  title={Insertion error rate (\%)},
+  ymin=4, ymax=10, ytick={4,5,6,7,8,9,10}
+]
+\addplot+ table[x=tail,y=whisper_insertion] {\cohereComparisonData};
+\addplot+ table[x=tail,y=cohere_insertion] {\cohereComparisonData};
+\addplot+ table[x=tail,y=nano_insertion] {\cohereComparisonData};
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip
+\pgfplotslegendfromname{cohere-comparison-legend}

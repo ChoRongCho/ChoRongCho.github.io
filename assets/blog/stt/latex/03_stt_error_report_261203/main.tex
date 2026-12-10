@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+% !TeX options = main.tex
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{kotex}
+\setmainhangulfont{NanumMyeongjo}
+\setsanshangulfont{NanumGothic}
+\usepackage{graphicx,amsmath,tikz,pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+\usepackage{float,needspace}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{csvsimple}
+\usepackage[section]{placeins}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={발화 뒤 공백 길이에 따른 STT 전사 오류 분석},
+  linktoc=all,
+  bookmarksnumbered=true
+}
+\graphicspath{{figure/}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{표}
+
+\title{발화 뒤 공백 길이에 따른 STT 전사 오류 분석}
+\author{}
+\date{2026년 12월 3일 작성 · 12월 9일 갱신}
+
+\begin{document}
+\maketitle
+
+로봇이 고령 참가자의 답을 듣는 동안, 사람의 말이 끝난 뒤에도 녹음에 묵음과 주변 소리가 이어질 수 있다. 이 보고서는 \textbf{말끝 뒤에 얼마나 더 녹음을 남기는지에 따라 전사에 덧붙는 글자가 늘어나는가}를 살펴보았다.
+
+실험 당시 STT 로그에서 어떤 오류가 많았는지 먼저 확인하였다. 이어 같은 답변의 말끝 뒤 녹음을 최대 0--6초 남겨 Whisper large-v3로 다시 전사하였다. 같은 입력을 Cohere Transcribe~2의 2B와 Nano에도 주어 모델마다 오류가 얼마나 달라지는지 비교하였다.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{section/01_experiment}
+\input{section/dataset_statistics}
+\input{section/02_scores}
+\input{section/cohere_comparison}
+\input{section/04_interpretation}
+
+\clearpage
+\appendix
+\input{appendix/aggregation}
+\input{appendix/audio_structure}
+\input{appendix/cer_breakdown}
+\input{appendix/speaker_statistics}
+\input{appendix/server_local}
+
+\end{document}

@@ -1,0 +1,194 @@
+\section{로봇·사람 음성 분리}
+\label{sec:4}
+
+노인 화자의 응답만 해당 전사와 짝지어 학습에 사용할 수 있도록, 한 파일에 녹음된 로봇 질문과 사람 응답을 분리하였다.
+
+\subsection{처리 범위}
+\label{sec:4-1}
+
+녹음에서 찾은 첫 로봇 발화와 원본 전사 CSV의 첫 로봇 행(\texttt{idSpeaker = Assistant})을 기준으로 삼았다.
+첫 로봇 행과 이후 각 로봇 행의 기록 시각(\texttt{expDt}) 차이를 이용해 대화 묶음을 나누었다.
+각 묶음에서는 수정 전사(엑셀·CSV)의 발화 내용(\texttt{strContents})을 음성과 맞추어 사람이 말하기 시작한 시각을 찾았다.
+사람 음성은 그 시각의 0.2초 전부터 묶음 끝까지 잘랐으므로, 응답 뒤에 공백이나 소음이 있으면 같은 파일에 포함되었다.
+
+\begin{figure}[H]
+\centering
+\input{figure/first_interaction}
+\caption{\texttt{101-2.m4a}의 첫 대화 묶음 $I_1$과 화자별 절단 시각(원본 기준)}
+\label{fig:2}
+\end{figure}
+
+\subsection{첫 로봇 발화 찾기}
+\label{sec:4-2}
+
+녹음에는 실험 시계의 시각이 없어, 녹음과 전사 양쪽에서 찾을 수 있는 첫 로봇 안내 문장 “안녕하세요. 대화 상황 적응을 위한…”을 기준으로 삼았다.
+
+\begin{enumerate}
+\item Whisper로 녹음 초반을 음성인식하여 안내 문장의 대략적인 위치를 찾았다.
+\item Wav2Vec2와 WhisperX로 안내 문장과 음성을 맞추어 “안녕하세요”의 ‘안’ 시작 시각을 구하였다.
+\item 처음 5개를 직접 들어 확인한 뒤 전체 녹음에 적용하였다.
+\item 285개는 자동으로 찾았고, 나머지 64개는 직접 듣고 시작 시각을 지정하였다.
+\end{enumerate}
+
+349개 중 앞부분이 잘린 2개를 제외하고 \texttt{113-4} 복사본을 추가하여 348개를 처리하였다.
+
+\subsection{대화 묶음별 절단}
+\label{sec:4-3}
+
+첫 로봇 발화의 위치를 찾은 뒤에는 원본 전사에 기록된 질문 사이의 시간 간격을 이용해 이후 질문의 위치를 구하였다.
+
+각 로봇 행의 \texttt{expDt}에서 첫 로봇 행의 \texttt{expDt}를 뺀 뒤, 그 차이를 녹음에서 찾은 첫 로봇 발화 시각에 더하였다. 이렇게 구한 시각의 0.3초 전부터 다음 로봇 시작 경계까지 잘랐다. 마지막 묶음은 녹음 끝까지 잘랐다. 이를 통해, 348개 모두 겹치는 앞 여유를 제외한 대화 묶음이 녹음 끝까지 빈틈없이 이어지게 하였다.
+
+\subsection{묶음 안에서 로봇·사람 분리}
+\label{sec:4-4}
+
+대화 묶음 하나에 질문과 응답이 함께 들어 있으므로, 두 파일을 나눌 경계는 사람이 첫 말을 꺼낸 시각으로 잡았다.
+
+로봇 행의 대화 번호(\texttt{CID})로 수정 전사에서 해당 묶음의 행들을 찾았다. 로봇과 사람의 문장(\texttt{strContents})을 순서대로 음성과 맞춘 뒤, 사람 행(\texttt{idSpeaker = User})에서 음성과 처음 맞은 글자의 시작 시각을 화자 경계로 사용하였다.
+
+대화 묶음 14,714개 중 로봇→사람은 10,300개, 로봇만 있는 것은 4,414개로 집계하였다. 사람 전사가 여러 행인 묶음 6개에서 파일이 추가로 나뉘어, 사람 파일은 총 10,306개를 생성하였다.
+
+\subsubsection{낮은 유사도로 찾은 오류와 수정 전후 결과}
+\label{sec:4-4-1}
+
+사람 파일을 자동 전사한 문장이 해당 대화의 수정 전사와 크게 달랐던 녹음을 다시 확인하였다.
+\texttt{107-6}, \texttt{114-4}, \texttt{125-4}에서는 첫 로봇 발화 시각을 잘못 잡아 뒤의 대화 묶음까지 함께 밀렸다.
+첫 기준점을 바로잡고 음성을 다시 잘라 같은 수정 전사로 유사도를 계산하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXrrrr@{}}
+\toprule
+& & \textbf{사람 파일 수} & \multicolumn{3}{c}{\textbf{평균 전사 유사도}} \\
+\cmidrule(l){4-6}
+\textbf{녹음} & \textbf{수정 내용} & \textbf{전$\to$후} & \textbf{수정 전} & \textbf{수정 후} & \textbf{차이(\%p)} \\
+\midrule
+107-6 & 첫 로봇 시작 시각 & 45$\to$45 & 9.77\% & 95.14\% & +85.37 \\
+114-4 & 첫 로봇 시작 시각 & 45$\to$45 & 22.63\% & 74.16\% & +51.53 \\
+125-4 & 첫 로봇 시작 시각 & 46$\to$46 & 10.77\% & 75.95\% & +65.18 \\
+\addlinespace
+122-4 & 6일차 전사 행 분리 & 44$\to$44 & 67.82\% & 67.82\% & 0.00 \\
+122-6 & 누락된 응답 복구 & 41$\to$44 & 58.92\% & 60.02\% & +1.10 \\
+113-4 & 녹음과 전사 재연결 & 14$\to$45 & 9.35\% & 66.81\% & +57.46 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\texttt{122-4}에 섞인 전사 7행을 \texttt{122-6}으로 옮겨 연결하자 4일차의 절단 오류 5건이 해소되고 6일차의 사람 파일 3개가 복구되었다.
+\texttt{113-4}의 수정 전 점수는 같은 녹음인 \texttt{203-3 (1)}을 203번 전사와 비교한 값이다. 수정 후에는 113번 4일차 전사로 다시 잘랐다.
+표의 평균은 각 시점에 생성한 사람 파일을 기준으로 계산하였다.
+
+\subsubsection{화자 분리 실행 오류 수정}
+\label{sec:4-4-2}
+
+\texttt{106-6}은 짧은 응답 “넵”의 정렬, \texttt{115-6}은 대화 번호가 같은 로봇·사람 행의 구분, \texttt{132-5}는 엑셀에서 시간 형식으로 저장된 전사 값을 읽는 방식을 수정하였다. 이 세 녹음에서 화자 분리에 실패한 대화 묶음 4개를 다시 처리하였다.
+
+같은 로봇 문장이 수정본에 여러 행으로 들어 있는 경우에는 로봇 파일도 여러 개로 나뉘었다. 이 행들이 실제 반복 발화인지 중복 입력인지는 추가 확인 대상으로 남겨두었다.
+
+\subsection{사람 전사와 유사도 비교}
+\label{sec:4-5}
+
+자른 사람 음성에 해당 응답이 들어 있는지 확인하기 위해 Whisper로 다시 인식하고 수정 전사와 비교하였다. 수정 전사는 인식 모델에 미리 알려주지 않았다. 공백과 문장부호를 제외한 문자 일치도를 유사도로 계산하였다.
+
+사람 음성 10,306개의 평균 유사도는 \textbf{80.53\%}였다. 유사도가 50\% 미만인 \textbf{1,338개}는 검토 대상으로 남겼다. 같은 음성을 다시 인식한 결과는 1차와 같았다.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{재처리 후 녹음} & \textbf{사람 파일 수} & \textbf{편집거리 합} & \textbf{문자 오류율(CER)} & \textbf{완전 일치 파일 수} \\
+\midrule
+107-6 & 45 & 75 & 5.11\% & 29 \\
+114-4 & 45 & 1,449 & 30.27\% & 8 \\
+125-4 & 46 & 876 & 43.71\% & 11 \\
+122-4 & 44 & 1,964 & 56.47\% & 2 \\
+122-6 & 44 & 980 & 75.33\% & 7 \\
+113-4 & 45 & 2,227 & 137.55\% & 8 \\
+\midrule
+전체 검증 자료 & 10,306 & 314,148 & 53.95\% & 3,393 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+편집거리는 두 전사를 일치시키는 데 필요한 최소 글자 삽입·삭제·교체 횟수이다.
+문자 오류율은 편집거리 합을 수정 전사의 전체 글자 수로 나누어 계산하였다. 인식 결과에 불필요한 글자가 많이 추가되면 100\%를 넘을 수 있다.
+
+\subsection{분리 결과와 음성 길이·전사 유사도 분포}
+\label{sec:4-6}
+
+사람 음성을 학습에 사용하려면 긴 파일을 얼마나 더 나누어야 하는지, 각 파일에 연결한 전사가 음성과 얼마나 일치하는지 알아야 한다. 이를 위해 화자 분리 후의 파일 길이와 전사 유사도를 집계하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X@{}}
+\toprule
+\textbf{결과} & \textbf{파일 수} & \textbf{총 길이} \\
+\midrule
+앞부분을 제거한 전체 녹음 & 348 & 174.92시간 \\
+대화 묶음 & 14,714 & 176.12시간 \\
+로봇 음성 & 15,016 & 79.17시간 \\
+사람 음성 & \textbf{10,306} & \textbf{97.52시간} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+총 길이에는 파일 사이에 겹치는 구간도 포함하였다. 사람 파일 길이의 중앙값은 \textbf{23.10초}였다.
+
+\begin{figure}[H]
+\renewcommand{\figurename}{Figure}
+\centering
+\begin{subfigure}[t]{.495\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[panel histogram,
+  xmin=0,xmax=120,ymax=2550,xtick={0,30,...,120},ytick={0,1000,2000},yticklabels={0,1k,2k},
+  xlabel={Clip duration (s)},
+]
+\addplot[ybar interval,fill=distributionink,draw=white] coordinates {(0,35) (5,215) (10,2291) (15,1937) (20,1024) (25,967) (30,937) (35,470) (40,412) (45,346) (50,280) (55,218) (60,166) (65,143) (70,109) (75,103) (80,78) (85,69) (90,59) (95,58) (100,40) (105,39) (110,23) (115,37) (120,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Human clips with trailing silence}
+\label{fig:full-duration}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.495\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[panel histogram,
+  xmin=0,xmax=100,ymax=6300,xtick={0,20,...,100},ytick={0,2000,4000,6000},yticklabels={0,2k,4k,6k},
+  xlabel={Transcript similarity (\%)},
+]
+\addplot[ybar interval,fill=distributionink,draw=white] coordinates {(0,519) (10,245) (20,173) (30,216) (40,185) (50,419) (60,479) (70,754) (80,1542) (90,5774) (100,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Whisper vs. corrected transcripts}
+\label{fig:human-transcript-similarity}
+\end{subfigure}
+\caption{Clip duration and transcript similarity for 10,306 human clips after corrections.}
+\label{fig:3}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{그림~\ref{fig:3}의 구간별 파일 수. 각 구간은 시작값을 포함하며, 마지막 유사도 구간은 100\%까지 포함한다.}
+\begin{tabular}{@{}lr@{\hspace{1.5em}}lr@{\hspace{2.5em}}lr@{}}
+\toprule
+\multicolumn{4}{c}{\textbf{(a) 사람 파일 길이}} & \multicolumn{2}{c}{\textbf{(b) 전사 유사도}} \\
+\cmidrule(r){1-4}\cmidrule(l){5-6}
+구간 (초) & 파일 수 & 구간 (초) & 파일 수 & 구간 (\%) & 파일 수 \\
+\midrule
+0--5 & 35 & 60--65 & 166 & 0--10 & 519 \\
+5--10 & 215 & 65--70 & 143 & 10--20 & 245 \\
+10--15 & 2,291 & 70--75 & 109 & 20--30 & 173 \\
+15--20 & 1,937 & 75--80 & 103 & 30--40 & 216 \\
+20--25 & 1,024 & 80--85 & 78 & 40--50 & 185 \\
+25--30 & 967 & 85--90 & 69 & 50--60 & 419 \\
+30--35 & 937 & 90--95 & 59 & 60--70 & 479 \\
+35--40 & 470 & 95--100 & 58 & 70--80 & 754 \\
+40--45 & 412 & 100--105 & 40 & 80--90 & 1,542 \\
+45--50 & 346 & 105--110 & 39 & 90--100 & 5,774 \\
+50--55 & 280 & 110--115 & 23 &  &  \\
+55--60 & 218 & 115--120 & 37 &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}

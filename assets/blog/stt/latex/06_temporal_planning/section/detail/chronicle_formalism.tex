@@ -1,0 +1,86 @@
+\subsection{Events as Changes Between Persistence Intervals}
+\label{sec:chronicle-rules}
+
+A state variable can take a value at each instant while a planning description constrains only some instants. For robot \(r\), the notation \(\mathrm{rloc}(r,t)\) makes explicit that location depends on time. A partial timeline can say which locations the robot occupies and leave some moves unresolved. The model here assumes piecewise-constant values and instantaneous changes.
+
+For a state variable \(x\) and value \(v\), the persistence assertion \(x\atstamp[s,e):v\) means \(x(t)=v\) for all \(s\leq t<e\). An event \(x\atstamp t:(u,v)\) with \(u\ne v\) asserts value \(u\) immediately before \(t\) and value \(v\) at \(t\). In a piecewise-constant trace with nonzero intervals around the event, the event can be represented by an earlier interval \([a,t)\) with value \(u\) and a following interval \([t,b)\) with value \(v\), where \(a<t<b\). Conversely, adjacent persistence intervals with different values define a transition at the boundary.
+
+\begin{table}[H]
+\centering
+\caption{A partial location timeline for robot \(r_1\). The route values \(p_1,\ldots,p_5\) and final location \(l\) can remain constrained variables.}
+\label{tab:rloc-chronicle}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Time or interval & Assertion about \(\mathrm{rloc}(r_1)\) \\
+\midrule
+\(t_1\) & Enter \(l_1\) from route \(p_1\). \\
+\([t_1,t_2)\) & Stay at \(l_1\). \\
+\(t_2\) & Leave \(l_1\) on route \(p_2\). \\
+\(t_3\) & Enter \(l_2\) from route \(p_3\). \\
+\([t_3,t_4)\) & Stay at \(l_2\). \\
+\(t_4\) & Leave \(l_2\) on route \(p_4\). \\
+\(t_5\) & Enter location \(l\) from route \(p_5\). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The chronicle of \tabref{tab:rloc-chronicle} orders the five events and constrains each route and location with a rigid adjacency relation. For example, \(\mathrm{adjacent}(p_1,l_1)\) and \(\mathrm{adjacent}(l_1,p_2)\) are object constraints. The locations \(l_1,l_2,l\) denote two known stops and a destination to be assigned. The intervals between stops are partial information that later assertions can refine.
+
+\subsection{Separation Rules for All Assertion Pairs}
+
+Separation specifies when assertions may coexist on the same state variable. Let intervals \([s_1,e_1)\) and \([s_2,e_2)\) hold values \(v_1\) and \(v_2\). Let the event \(x\atstamp t:(u,v)\) change the value of \(x\) from \(u\) to \(v\). Then the combinations in \tabref{tab:separations} determine whether the pair is compatible.
+
+\begin{table}[H]
+\centering
+\caption{Separation alternatives for assertions on one variable. The alternatives in a row are joined by logical “or.”}
+\label{tab:separations}
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}Y@{}}
+\toprule
+Assertion pair & Compatible cases \\
+\midrule
+Two persistence intervals &
+\(e_1\leq s_2\), \(e_2\leq s_1\), or \(v_1=v_2\). \\
+An event at \(t\) and a persistence interval \([s,e)\) of value \(w\) &
+\(t<s\), \(e<t\), \(t=s\) with \(w=v\), or \(t=e\) with \(w=u\). \\
+Events at \(t,t'\) with changes \((u,v)\) and \((u',v')\) &
+\(t\ne t'\), or both \(u=u'\) and \(v=v'\). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For example, a move into the dock at \(t=s\) can start a persistence interval if its outgoing value is the dock. A move out at \(t=e\) can end the same interval if its incoming value is the dock. An event strictly inside an interval that changes the variable contradicts persistence of one value across that event. For lifted assertions such as \(\mathrm{rloc}(r)\) and \(\mathrm{rloc}(r')\), assigning different robots is an additional repair.
+
+A timeline is consistent if its constraints are satisfiable and entail a suitable separation for each assertion pair. An ordering that could be added is a repair candidate, not yet a separation entailed by the current constraints. A chronicle must meet this condition across all state variables and their shared constraints.
+
+\subsection{Formal Support, Application, and Entailment}
+\label{sec:enablers}
+
+An enabler records both the new assertion and the constraints that connect it to its provider. Write the current consistent chronicle as \(\Phi=(F,C)\). Let the required assertion \(\alpha\) need value \(v\) at its left boundary \(t\). If \(\alpha\) is an event, the needed value is its incoming value. A provider \(\beta\) supplies a value \(w\) at or up to an earlier boundary \(\tau\), either by establishing \(w\) at \(\tau\) or by a persistence interval ending at \(\tau\). One way to write the enabler is
+\begin{equation}
+ \delta_\alpha =
+ \bigl(\{\alpha,x\atstamp[\tau,t):v\},\
+       \{w=v,\ \tau<t\}\cup C_{\mathrm{sep}}\bigr),
+ \label{eq:enabler}
+\end{equation}
+where \(C_{\mathrm{sep}}\) protects the newly added assertions. The provider and enabler support \(\alpha\) if \(\Phi\cup\delta_\alpha\) is consistent.
+
+A chronicle union combines its assertion sets and constraint sets componentwise. Given a target chronicle \(\Phi'=(F',C')\), select an enabler for each assertion in \(F'\). If support can be obtained from another assertion in \(F'\), use that assertion as part of the candidate set while checking this requirement. The union of the selected enablers, together with \(C'\), must be consistent with \(\Phi\). This joint test permits synchronization between actions. Selecting each enabler independently without checking the union could propose incompatible orderings.
+
+Let \(\Theta(\Phi'\mid\Phi)\) be the collection of such consistent combined enablers, each of which includes the target constraints. The current chronicle \emph{supports} the target if \(\Theta(\Phi'\mid\Phi)\) has an element. It \emph{entails} the target if one element of that collection is already contained in \(\Phi\), in the sense of the chronicle representation. Support asks which additional assertions and constraints would work. Entailment asks whether the present chronicle already contains a sufficient explanation.
+
+A planning operator names a parameterized chronicle. In the move example, the actor is \(r\), the origin is \(l\), and the destination is \(l'\). The action \(\mathrm{move}(s,e,u,v,r,l,l')\) starts at \(s\) and ends at \(e\). Internal events at \(u\) and \(v\) change occupancy. The following assertions describe their effect.
+\begin{align*}
+ \mathrm{rloc}(r)\atstamp s &: (l,\mathrm{route}),&
+ \mathrm{rloc}(r)\atstamp[s,e) &: \mathrm{route},\\
+ \mathrm{rloc}(r)\atstamp e &: (\mathrm{route},l'),&
+ \mathrm{contains}(l)\atstamp u &: (r,\mathrm{empty}),\\
+ \mathrm{contains}(l')\atstamp v &: (\mathrm{empty},r).
+\end{align*}
+The operator also requires \(\mathrm{adjacent}(l,l')\) and \(s<u<v<e\). The event syntax combines an incoming value that needs support with an outgoing value. Thus the chronicle models conditions and effects within temporal assertions rather than requiring separate precondition and effect lists.
+
+A partially instantiated operator is an action \(a\) with chronicle \(\Phi_a\). Its applicable results are the set
+\begin{equation}
+ \gamma(\Phi,a)=
+ \{\Phi\cup\delta \mid \delta\in\Theta(\Phi_a\mid\Phi)\}.
+\end{equation}
+For a set \(\pi\) of actions, substitute their chronicle union \(\Phi_\pi\) for \(\Phi_a\) after giving each instance separate local variables. The plan solves \((\mathcal O,\Phi_0,\Phi_g)\) if some member of \(\gamma(\Phi_0,\pi)\) entails \(\Phi_g\). Independent future developments, rigid facts, and the initial state belong in \(\Phi_0\). Open goal assertions belong in \(\Phi_g\). Several enablers for the same action explain why its application can give several refinements.

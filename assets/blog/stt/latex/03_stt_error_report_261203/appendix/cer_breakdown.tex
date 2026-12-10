@@ -1,0 +1,37 @@
+\clearpage
+\section{Character Error Statistics}
+\label{app:cer-breakdown}
+
+Figure~\ref{fig:cer-breakdown}에 사용한 수치를 정리하였다. 수정 전사와 Whisper 전사에서 공백을 빼고 문장부호를 유지한 뒤, YR 코드와 같은 편집거리 정렬 순서로 삽입·대치·삭제를 세었다.
+
+\begin{table}[H]
+\centering
+\caption{뒤 공백 조건별 두 CER과 (1) 전체 평균의 오류 유형별 비율(\%)}
+\label{tab:cer-breakdown}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+뒤 공백 & (1) 전체 평균 CER & (2) 평균의 평균 CER & 삽입 & 대치 & 삭제 \\
+\midrule
+0초 & 13.42 & 12.69 & 4.51 & 2.97 & 5.95 \\
+1초 & 13.78 & 13.27 & 4.52 & 3.00 & 6.27 \\
+2초 & 14.36 & 14.16 & 4.99 & 3.03 & 6.34 \\
+3초 & 15.26 & 15.32 & 6.06 & 3.03 & 6.18 \\
+4초 & 16.68 & 17.13 & 7.48 & 3.06 & 6.14 \\
+5초 & 17.38 & 18.03 & 8.17 & 3.07 & 6.14 \\
+6초 & 18.68 & 20.02 & 9.47 & 3.07 & 6.14 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Needspace{.39\textheight}
+\subsection{Pilot Evaluation}
+
+TeamUNIVA는 참가자 12명의 응답을 한 개씩 뽑아 0--6초 조건으로 전사하였다. 예비 평가에서도 같은 방식으로 문자 오류를 나누고 전체 평균과 참가자별 평균을 계산하였다.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{cer_breakdown_teamuniva.pdf}
+\caption{TeamUNIVA Qwen3-ASR-1.7B KO pilot on 12 responses. Numbers above the bars show total CER.}
+\label{fig:cer-breakdown-teamuniva}
+\end{figure}
+

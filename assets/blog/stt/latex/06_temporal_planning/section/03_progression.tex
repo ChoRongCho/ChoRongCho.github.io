@@ -1,0 +1,116 @@
+\section{Event-Based Forward Search}
+\label{sec:progression}
+
+A progression planner constructs a plan by adding events in forward order.
+The search tracks current conditions, actions still running, and the timing
+obligations those actions create. We compare search that uses a numeric
+clock with search that leaves event times open.
+
+\subsection{Durative Actions and Snap Actions}
+
+A durative action can test conditions at its start, during its execution, or
+at its end. A \emph{fluent} is a property that can change as actions occur.
+Transmission, for example, tests data readiness at its start, requires
+visibility throughout, and changes the status of the data at its end.
+
+\begin{table}[H]
+\caption{Conditions and effects of a transmission from start time \(s\) to end time \(e\).}
+\label{tab:transmission}
+\centering
+\begin{tabularx}{.96\linewidth}{@{}lX@{}}
+\toprule
+Part & Requirement or change \\
+\midrule
+Duration & \(e-s=3\) \\
+Start condition & Data are ready. \\
+Interval condition & The satellite is visible throughout \([s,e)\). \\
+End effect & The data status changes to sent. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Planning Domain Definition Language (PDDL), version \(2.1\), represents
+endpoint conditions and effects as well as conditions that must hold over an
+interval~\cite{pddl}. A planner can represent one durative action by two
+instantaneous \emph{snap actions}, as shown in \figref{fig:snap}. The planner
+pairs each start with its corresponding end, enforces the duration, and checks
+interval conditions while the action is open.
+
+\begin{figure}[H]
+\centering
+\SnapDiagram
+\caption{Snap actions. The start and end events of durative action \(A\) delimit the interval during which the planner must protect its interval conditions.}
+\label{fig:snap}
+\end{figure}
+
+The no-moving-targets rule in PDDL requires time separation if one endpoint
+writes a fluent that another endpoint reads. If Analyze marks the data ready
+at its end and Transmit reads readiness at its start, the two events need
+strict precedence. The half-open convention in \tabref{tab:transmission}
+specifies occupancy and does not override this rule.
+
+Some models also need effects during an action. In \figref{fig:intermediate},
+the treatment makes its output available at time \(60\), before the treatment
+ends at time \(100\). A pickup can start at time \(70\) while treatment
+continues. The Action Notation Modeling Language supports timed statements
+at internal points of an action~\cite{tamer-docs}.
+
+\begin{figure}[H]
+\centering
+\TreatmentDiagram
+\caption{An intermediate effect. The solid bar denotes treatment and the hatched bar denotes pickup. Treatment makes the output available at \(t=60\). Pickup starts at \(t=70\) and finishes at \(t=90\).}
+\label{fig:intermediate}
+\end{figure}
+
+\input{section/detail/durative_models}
+
+\subsection{Decision Epochs and Symbolic Time}
+
+Decision-epoch search limits the times at which the planner can act. The
+search starts an action at the current time or advances to the earliest event
+on its agenda. The agenda records open actions and scheduled events. A
+successful terminal state satisfies the goals and has no open actions.
+
+A decision-epoch planner can miss a required event inside an action. Let
+action \(A\) run from time \(0\) to time \(10\), and let \(B\) last \(4\)
+time units. Suppose that \(B\) must start at least \(2\) time units after
+\(A\) starts and finish at least \(2\) time units before \(A\) ends. The
+valid start window for \(B\) is \([2,4]\). A search that can start \(B\) only
+at the scheduled endpoints of \(A\) misses the window~\cite{cushing}.
+
+Symbolic-time search allows the planner to order events without assigning
+exact times. For example, the search can impose \(s_A<s_B<e_B<e_A\), where
+\(s\) and \(e\) are action start and end times. An STN propagates the duration
+and lag constraints and rejects an inconsistent order. A temporal relaxed
+planning graph estimates when actions and facts first become available to help
+prioritize branches. Duplicate detection must account for the timing
+constraints on pending actions.
+
+\input{section/detail/search_methods}
+
+\subsection{Bounded Constraint Encodings}
+
+A bounded encoding searches for a plan with at most a specified number of
+event steps. A satisfiability modulo theories (SMT) solver can choose Boolean
+action occurrences and enforce arithmetic timing constraints in the same
+formula. Let \(k\) be the number of transitions between event-step indices
+\(0,\ldots,k\), and let \(t_i\) denote the time at index \(i\).
+
+For a potential instance of action \(a\), the Boolean variables
+\(\mathrm{start}_{a,i}\) and \(\mathrm{end}_{a,j}\) indicate a start at index
+\(i\) and an end at index \(j\). A start requires an end with the correct
+duration as expressed in the following formula.
+\begin{equation}
+ \mathrm{start}_{a,i}\ \Rightarrow\
+ \bigvee_{j=i+1}^{k}
+  \left(\mathrm{end}_{a,j}\ \land\ t_j-t_i=\duration(a)\right).
+ \label{eq:smt-duration}
+\end{equation}
+The complete encoding matches each start to a unique end of its own instance.
+It checks action conditions, prevents forbidden concurrent events, and allows
+a fluent to change only if a selected event establishes the change.
+A satisfying assignment gives a plan within the bound. If the formula is
+unsatisfiable, the search must increase the bound or use a completeness
+argument to rule out longer plans.
+
+\input{section/detail/encodings}

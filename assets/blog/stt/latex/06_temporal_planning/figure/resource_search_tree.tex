@@ -1,0 +1,28 @@
+\begin{tikzpicture}[lecture diagram,x=.058\linewidth,y=.63cm]
+\tikzset{none/.style={},mcs/.style={draw,very thick,fill=black!8,rounded corners=1pt,inner sep=2pt}}
+\node[font=\small\bfseries] (root) at (7.4,0) {Initial clique \(\varnothing\)};
+\foreach \x/\id in {0/5,5/6,10/7} {
+  \node[action box,minimum width=18mm] (r\id) at (\x+1.85,-1) {\(\{\id\}\)};
+}
+\draw[->] (root)--(r5);
+\draw[->] (root)--(r6);
+\draw[->] (root)--(r7);
+
+\foreach \num/\x/\y/\members/\sty in {
+  51/0/-2/{1,5}/none,52/0/-3/{2,5}/mcs,53/0/-4/{3,5}/none,
+  54/0/-5/{4,5}/none,61/5/-2/{2,6}/mcs,62/5/-3/{3,6}/none,
+  63/5/-4/{4,6}/mcs,71/10/-2/{1,7}/none,72/10/-3/{2,7}/none,
+  73/10/-4/{3,7}/none,74/10/-5/{4,7}/none,76/10/-7/{6,7}/mcs} {
+  \node[anchor=west,\sty] (n\num) at (\x+1.15,\y) {\(\{\members\}\)};
+}
+\foreach \rootid/\x/\nodes in {5/0/{51,52,53,54},6/5/{61,62,63},7/10/{71,72,73,74,76}} {
+  \foreach \child in \nodes
+    \draw[->] (r\rootid.south west) -- ++(-.25,0) |- (n\child.west);
+}
+\node[anchor=west,mcs] (f5) at (2.3,-6) {\(\{3,4,5\}\)};
+\node[anchor=west,mcs] (f7) at (12.3,-6) {\(\{3,4,7\}\)};
+\draw[->] (n54.south) |- (f5.west);
+\draw[->] (n74.south) |- (f7.west);
+\node[anchor=west,align=left] at (.1,-7.7)
+  {Starts \(1,2,3\) have no lower-index candidates.\\Start \(4\) leads only to \(\{3,4\}\), within capacity.};
+\end{tikzpicture}

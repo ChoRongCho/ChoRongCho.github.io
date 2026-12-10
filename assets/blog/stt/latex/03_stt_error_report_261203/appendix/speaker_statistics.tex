@@ -1,0 +1,34 @@
+\clearpage
+\section{Participant Statistics}
+\label{app:speaker-statistics}
+
+참가자별로 확정 응답 수, 0초 조건의 실제 입력 음성 길이, 수정 전사 어절 수와 CER을 집계하였다. CER은 각 참가자의 응답에서 문자 오류 수를 합한 뒤 수정 전사의 전체 문자 수로 나누었다.
+
+\newcommand{\speakerStatsHeader}{%
+  참가자 ID & 응답 데이터 수 & 음성 길이(분) & 어절 수 & CER(\%) \\
+  \midrule
+}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{13pt}
+\csvreader[
+  longtable={@{}lrrrr@{}},
+  table head={%
+    \caption{참가자 71명의 0초 조건 음성과 전사}\label{tab:speaker-statistics}\\
+    \toprule
+    \speakerStatsHeader
+    \endfirsthead
+    \toprule
+    \speakerStatsHeader
+    \endhead
+    \bottomrule
+    \endfoot
+  }
+]{data/speaker_stats_0s.csv}{}{%
+  \csvcoli & \csvcolii &
+  \pgfmathparse{\csvcoliii/60}\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\pgfmathresult} &
+  \pgfmathprintnumber{\csvcoliv} &
+  \pgfmathprintnumber[fixed,precision=2,fixed zerofill]{\csvcolvii}%
+}
+\endgroup

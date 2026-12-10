@@ -1,0 +1,66 @@
+\subsection{Huber 외(2026) · 마비말장애 음성의 개인화}
+\label{sec:huber}
+
+독일어 마비말장애 화자 한 명을 대상으로 개인 녹음량에 따른 개선과 전체 파인튜닝·LoRA의 차이를 조사하였다.
+읽기 자료로 적응한 모델을 일상에서 녹음한 앱 음성에도 시험하였다~\citep[3--5장 및 그림 1]{huber2026dysarthric}.
+
+\subsubsection{데이터}
+
+읽기 자료는 녹음 순서대로 나누고, 일상 발화는 앱에서 따로 모았다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+항목 & 내용 \\
+\midrule
+화자 & 독일어 마비말장애 화자 한 명 \\
+읽기 자료 & 참가자가 집에서 읽은 음성 92시간 \\
+자료 분할 & 읽기 자료의 처음 1.1시간(217발화)은 시험, 다음 1.1시간(209발화)은 검증, 나머지 89.8시간은 학습 \\
+앱 자료 & 일상에서 녹음하고 참가자가 받아쓰기 결과를 직접 교정한 4,446쌍, 8.8시간 \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsubsection{학습 조건}
+
+읽기 자료량을 늘리는 실험과 같은 학습량에서 전체 학습·LoRA를 비교하는 실험을 수행하였다.
+
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+항목 & 설정 \\
+\midrule
+기본 모델 & Whisper-large-v3 \\
+비교 방법 & 전체 파인튜닝과 rank 8 LoRA \\
+학습 자료 구성 & 개인 읽기 음성의 학습량을 달리함. 전체 자료 조건에서는 읽기 89.8시간에 앱 교정 8.8시간을 추가 \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsubsection{실험 결과}
+
+표는 전체 학습의 WER을 읽기와 앱 음성으로 나누어 보여준다. LoRA와의 차이는 아래에 정리하였다.
+
+\begin{table}[H]
+\centering
+\caption{Whisper-large-v3의 개인 읽기 학습량에 따른 시험 오류율}
+\label{tab:huber}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+비교 조건 & 읽기 WER & 앱 음성 WER \\
+\midrule
+학습 전 & 128.4\% & 109.7\% \\
+읽기 1.4시간, 전체 학습 & 15.8\% & 38.0\% \\
+읽기 22.5시간, 전체 학습 & 10.7\% & 16.1\% \\
+읽기 89.8시간, 전체 학습 & 수치 미기재 & \textbf{7.8\%} \\
+읽기 89.8시간 + 앱 교정 8.8시간, 전체 학습 & \textbf{9.7\%} & 시험 제외 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+앱 교정 자료를 학습한 조건은 같은 앱 음성이 학습에 쓰였으므로 앱 시험 비교에서 제외되었다.
+\href{https://arxiv.org/pdf/2606.31722v2}{원문 4장 및 그림 1}
+
+\begin{itemize}
+  \item \textbf{읽기 학습량의 효과.} 1.4시간에서 22.5시간으로 늘렸을 때 읽기 WER은 5.1\%p, 앱 WER은 21.9\%p 더 낮아졌다. 읽기 자료를 더 확보했을 때 같은 화자의 앱 음성에서 개선 폭이 더 컸다.
+  \item \textbf{전체 학습과 LoRA.} 같은 학습량에서 rank 8 LoRA의 WER은 전체 학습보다 상대적으로 15--39\% 높았다. 비교 범위는 이 화자와 해당 LoRA 설정이다.
+\end{itemize}

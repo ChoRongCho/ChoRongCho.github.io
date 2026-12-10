@@ -1,0 +1,58 @@
+\section{Prior Studies}
+
+\subsection{Study1 에 도움될만한 선행연구}
+
+\begin{itemize}
+  \item Koenecke, A., Choi, A. S. G., Mei, K. X., Schellmann, H., \& Sloane, M. (2024, June). Careless whisper: Speech-to-text hallucination harms. In \emph{Proceedings of the 2024 ACM conference on fairness, accountability, and transparency} (pp. 1672-1681)~\citep{koenecke2024careless}.
+  \begin{itemize}
+    \item 모델을 만들거나 고치지 않음. 그냥 whisper 기본 설정 api 를 사용해서 어떤 오류가 생기는지, 누구에게 더 많이 생기는지, 어떤 해를 끼칠 수 있는지 정도로 정리. 해결책 제시 x
+    \item Whisper는 비발화 구간에서 hallucination을 일으키고, 실어증 화자에게서 더 많다
+    \begin{itemize}
+      \item VAD(PyAnnote, Silero)로 비발화 비율을 쟀더니 실어증 화자가 41\%, 통제군이 15\%. hallucination이 생긴 구간은 비발화 비율이 더 높았음.
+    \end{itemize}
+    \item AphasiaBank 데이터도 whisper의 hallucination 분석함 (\textbf{영어} 음성 약 40시간을 썼어요. 실어증 화자 분량이 23시간이고, 나머지는 통제군)
+    \item 긴 휴지 같은 비음성 구간이 hallucination을 특히 잘 예측한다는 것을 로지스틱 회귀로 확인했고, 휴지가 길면 배경 소음 구간도 길어지고, 그 소음이 Whisper 출력의 씨앗이 된다는 가설을 제시
+    \item 저자들도 말에 휴지가 긴 사람들, 즉 언어장애가 있는 사람이나 노년층에게 하류 단계의 편향이 생길 수 있다고 우려
+    \item Google 등 경쟁 STT에서는 비슷한 hallucination이 발견되지 않았음 → whisper 고유의 특성
+  \end{itemize}
+  \item Barański et al. (2025), ICASSP [Investigation of Whisper ASR Hallucinations Induced by Non-Speech Audio]~\citep{baranski2025nonspeech}
+
+  Investigation of Whisper ASR Hallucinations Induced by Non-Speech Audio.pdf
+
+  \begin{itemize}
+    \item 자주 나오는 출력을 모아서 Bag of Hallucinations (BoH) 를 만들어 탐지 및 제거에 활용 \textgreater{} 한국어 BoH 를 만드는 것도 재미있을 듯
+  \end{itemize}
+  \item Calm-Whisper (Wang et al., 2025, Interspeech)~\citep{wang2025calmwhisper}
+
+  Calm-Whisper.pdf
+
+  \begin{itemize}
+    \item Whisper의 다른 파라미터는 모두 고정하고 hallucination을 가장 많이 일으키는 디코더 헤드 3개만 학습 → 학습 데이터는 순수 소음과 빈 라벨 쌍.
+    \item 결과 LibriSpeech WER 저하는 0.1\% 미만이면서 비발화 hallucination이 80\% 넘게 줄어듦. 디코더 전체를 fine-tuning하면 ASR 성능이 크게 떨어졌다는 결과도 있음.
+    \item 우리 연구의 차별점: 인위적인 소음이 아니라 \textbf{실제 대화 속 휴지와 턴 대기 구간}을 사용
+    \item method
+    \begin{itemize}
+      \item whisper = 한 단어씩 받아쓰기 하는 전사팀이면,
+      \item 팀 안에는 20명의 팀원이 있고, 다음 단어를 정할 때마다 다른 곳에 주의를 기울임 (누구는 방금 쓴 단어, 누구는 문장의 주어, 누구는 맥락 상 다음 말)
+      \item 20명의 의견을 합쳐서 다음 단어 하나를 정하게 되는데.. 팀원 한명 한명이 attention head 가 됨.
+      \item 논문에서는 이렇게 hallucination에 영향을 주는 팀원을 crazy head 라고 부름
+      \item 그리고 한 명씩 Masking을 거쳐서, 누구를 뺐을 때 지어내는 경향이 줄어드는 지 확인 → 1, 6, 11번이 주범이었음.
+      \item 그렇게 3명만 fine tuning 시켜서 소음 + 빈 라벨 학습 시킴. 나머지 17 heads는 수정하지 않음
+      \item 비교조건으로 20 head 전체를 학습시키니 진짜 말을 들어도 아무것도 안 쓰게 됨. WER 100\%이 나옴.
+
+      % The two exports only retain this filename here.
+      \texttt{!image.png}
+
+    \end{itemize}
+    \item results
+
+    % The two exports only retain this filename here.
+    \texttt{!image.png}
+
+  \end{itemize}
+  \item WhisperX: Time-Accurate Speech Transcription of Long-Form Audio\newline
+  Bain, Huh, Han, \& Zisserman (2023), Interspeech 2023~\citep{bain2023whisperx}
+
+  WhisperX.pdf
+
+\end{itemize}

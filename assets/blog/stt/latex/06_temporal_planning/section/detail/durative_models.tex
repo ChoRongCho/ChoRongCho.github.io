@@ -1,0 +1,75 @@
+\subsection{Modeling the Same Move in Two Languages}
+\label{sec:language-models}
+
+PDDL and the Action Notation Modeling Language (ANML) both attach conditions and effects to times. PDDL uses a domain with types, predicates, and an action schema, plus a problem with objects, initial facts, and a goal. ANML supports typed state variables with values, object declarations, and temporal assertions. In the warehouse example, two robots start at docks \(d_1,d_2\), dock \(d_3\) is free, and robot \(r_1\) must reach \(d_2\). Both move schemas allow durations from \(5\) to \(10\) time units.
+
+Appendix~\ref{app:pddl21} explains the PDDL syntax and walks through a timed warehouse plan with route and energy constraints.
+
+\begin{quote}\small
+\begin{verbatim}
+(define (domain moves)
+  (:requirements :typing :durative-actions
+                 :negative-preconditions :duration-inequalities)
+  (:types robot dock)
+  (:predicates (at-dock ?r - robot ?d - dock)
+               (occupied ?d - dock))
+  (:durative-action move
+    :parameters (?r - robot ?src ?dst - dock)
+    :duration (and (>= ?duration 5) (<= ?duration 10))
+    :condition (and (at start (at-dock ?r ?src))
+                    (at start (not (occupied ?dst))))
+    :effect (and (at start (not (at-dock ?r ?src)))
+                 (at start (occupied ?dst))
+                 (at end (not (occupied ?src)))
+                 (at end (at-dock ?r ?dst)))))
+\end{verbatim}
+\end{quote}
+
+\begin{quote}\small
+\begin{verbatim}
+(define (problem exchange-docks)
+  (:domain moves)
+  (:objects r1 r2 - robot d1 d2 d3 - dock)
+  (:init (at-dock r1 d1) (at-dock r2 d2)
+         (occupied d1) (occupied d2))
+  (:goal (at-dock r1 d2)))
+\end{verbatim}
+\end{quote}
+
+The PDDL effects reserve the destination at the start and release the origin at the end. The location predicate is false for the origin while the robot is in transit. The closed-world convention for initial Boolean facts leaves \(d_3\) initially unoccupied. One solution moves \(r_2\) to \(d_3\) and then moves \(r_1\) to \(d_2\) after \(r_2\) releases it. The release and subsequent test of occupancy require the separation prescribed by PDDL~\cite{pddl}.
+
+\begin{quote}\small
+\begin{verbatim}
+type Dock;
+fluent boolean occupied(Dock d);
+type Robot with {
+    fluent Dock loc;
+    action move(Dock src, Dock dst) {
+        duration >= 5 and duration <= 10;
+        [start] loc == src;
+        [start] occupied(dst) == false;
+        [end] loc := dst;
+        [end] occupied(src) := false;
+        [end] occupied(dst) := true;
+    };
+};
+instance Robot r1, r2;
+instance Dock d1, d2, d3;
+[start] r1.loc := d1;
+[start] r2.loc := d2;
+[start] occupied(d1) := true;
+[start] occupied(d2) := true;
+[start] occupied(d3) := false;
+[end] r1.loc == d2;
+\end{verbatim}
+\end{quote}
+
+The ANML example writes a dock-valued fluent directly. The ANML model checks destination occupancy at the start and sets it at the end. With multiple robots, end-only occupancy can permit two robots to choose the same destination before either arrives. To match the earlier reservation semantics, model a separate reservation or reserve the destination at the start and test that reservation consistently. The examples make the effect timing explicit and separate advance reservation from arrival. Point-based languages such as NDL and TPP describe temporal transitions in terms of events and their relations. The TAMER documentation shows how a planner accepts ANML and PDDL inputs and validates a candidate plan~\cite{tamer-docs}.
+
+\subsection{Interference and the Separation Parameter}
+
+Two actions \emph{interfere} if the allowed order of their events affects conditions or results. Picking up a phone and placing a call provide a simple example. The pick-up event must establish the prerequisite before the call event uses it. With a fixed separation \(\varepsilon>0\), a planner enforces a minimum gap; with strict precedence alone, it needs a positive gap whose size can depend on the plan~\cite{gigante}.
+
+Suppose the phone is ready at time \(4\) and placing the call must start before \(4.1\). Strict precedence admits a time such as \(4.05\), while a fixed gap of \(0.2\) makes the window infeasible. A fixed \(\varepsilon\) can allow finite discretization constructions under the corresponding domain assumptions. It does not mean that every event in every model must literally lie on the same grid. PDDL 2.1 and PDDL+ motivate the distinction because interfering events need separation and translations can choose different interpretations of that separation.
+
+A plan has action self-overlap if two simultaneous instances of the \emph{same ground action} are active. Two instances with different bound objects can overlap without self-overlap in this sense. For example, two copies of exactly the same fully specified move over \([0,7)\) and \([6,15)\) overlap on \([6,7)\). Overlap between different actions can be essential even in domains that exclude self-overlap. For the action-based model discussed here, excluding action self-overlap yields PSPACE-completeness~\cite{gigante}.

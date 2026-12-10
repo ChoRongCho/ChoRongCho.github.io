@@ -1,0 +1,46 @@
+\subsection{Building a Complete Bounded Encoding}
+\label{sec:encoding-details}
+
+SATPlan encodes planning at a finite bound as Boolean satisfiability (SAT)~\cite{satplan}. The solver either finds a satisfying model for the bound or proves that the encoded bound has no solution. A dense-time encoding can instead use SMT to express arithmetic on continuous or rational timestamps without choosing a finite time grid. A discrete bounded model can alternatively use integer arithmetic or encode its finite values in SAT.
+
+The arithmetic theory changes which assignments are available. Consider the formula
+\begin{equation}
+ (x>2)\land(x<8)\land((x<1)\lor(x>7)).
+ \label{eq:smt-example}
+\end{equation}
+The first two conditions eliminate the \(x<1\) branch. The remaining constraint is \(7<x<8\), so rational linear arithmetic admits \(x=7.5\). Integer linear arithmetic admits no solution. SMT-LIB gives solvers and models a common language. Solver competitions provide a shared way to compare implementations and supported theories.
+
+A step-based encoding can use the following variables and constraints. Use a state immediately before a happening to read conditions and a state immediately after the happening for its effects. A \emph{happening} is an event step containing one or several events that may occur together.
+
+\begin{table}[H]
+\centering
+\caption{Components of a bounded temporal encoding. The selected theory determines whether a timestamp can be integral or rational.}
+\label{tab:smt-components}
+\begin{tabularx}{\linewidth}{@{}L{.22\linewidth}Y@{}}
+\toprule
+Component & Constraints to encode \\
+\midrule
+Events and time & Each of \(k+1\) happenings has a timestamp \(t_i\). Timestamps are ordered. Events at the same instant must be compatible, or be represented in a single happening. \\
+Action instances & Boolean variables select starts and ends. Match each selected start to its own selected end and enforce lower and upper duration bounds. \\
+State and conditions & Each fluent has a value before and after each happening. Impose initial values, goal values, endpoint conditions, and invariants at the relevant happenings. \\
+Effects and interference & A selected event implies its effect on the next value. For incompatible events \(a,b\) at step \(i\), require that \(\mathrm{use}_{a,i}\) and \(\mathrm{use}_{b,i}\) are not both true. \\
+Frame constraints & If a fluent changes from one step to the next, at least one appropriate effect explains the change. Without an effect it persists. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For example, write \(\mathrm{ready}_i\) for data readiness at step \(i\). If completing Analyze is the only producer and no action clears the flag, a valid transition equation is
+\begin{equation}
+ \mathrm{ready}_{i+1}
+ \ \leftrightarrow\
+ \bigl(\mathrm{ready}_i\lor \mathrm{end}_{\mathrm{analyze},i}\bigr).
+\end{equation}
+Setting \(\mathrm{ready}_0\) false rules out inventing readiness before analysis completes. The start of Transmit uses the pre-event readiness value. An invariant on a discrete-valued fluent must be protected at every intervening update. For continuously changing variables, checking only event snapshots may need additional analytic conditions.
+
+Equation~\eqref{eq:smt-duration} connects a start to a possible later end. A matching constraint supplies the reverse link and uniqueness. Boolean and arithmetic variables also let the solver encode no-moving-targets separation and fixed or bounded duration. An unsatisfiable model at a shallow bound does not settle plan existence, since more action occurrences may be needed.
+
+TM-LPSAT uses arithmetic constraints for processes and continuous change. Clock-variable encodings represent elapsed time explicitly. The Lifted Constraint Planner (LCP) encodes optional chronicles for ANML and uses an SMT backend. Mixed-integer programming (MIP) encodings can use binary variables for action or precedence choices and linear inequalities for timing. For example, with known finite time bounds one can enforce \(s_j\geq e_i\) only if a binary order choice is active by relaxing that inequality with a sufficiently large, justified constant in the inactive case~\cite{lcp}.
+
+\subsection{Intermediate Effects in a Complete Action Trace}
+
+An intermediate condition or effect is placed at a time offset inside the enclosing action. The treatment example in \figref{fig:intermediate} begins at \(0\) with treatment incomplete, makes the output ready at \(60\), and checks that the item has been picked by \(100\). The pick action runs between \(70\) and \(90\). Its readiness test follows the change at \(60\), and its end effect establishes that the item is picked before the enclosing action tests it. Start-and-end-only models must introduce explicit internal events or split the domain action to express this trace. In contrast, the ANML temporal assertions can record the offsets directly. LCP and TAMER illustrate planning in that representation~\cite{lcp,tamer-docs}.

@@ -1,0 +1,22 @@
+% Horizontal coordinates are seconds from the start of the saved interaction.
+\begin{tikzpicture}[x=.33cm,y=1cm,font=\normalsize]
+\definecolor{robot}{HTML}{3875C8}
+\definecolor{human}{HTML}{168779}
+\definecolor{margin}{HTML}{E4A530}
+\node[anchor=east] at (-.4,0) {대화 묶음 $I_1$};
+\node[anchor=east] at (-.4,-1) {로봇 파일 $R_1$};
+\node[anchor=east] at (-.4,-2) {사람 파일 $H_1$};
+\fill[robot] (0,-.22) rectangle (17.831,.22);
+\fill[margin] (0,-.22) rectangle (.3,.22);
+\fill[human] (17.831,-.22) rectangle (31.3,.22);
+\node[text=white] at (8.9,0) {로봇 질문};
+\node[text=white] at (24.5,0) {사람 응답·뒤 공백};
+\fill[robot] (0,-1.22) rectangle (17.831,-.78);
+\fill[human] (17.631,-2.22) rectangle (31.3,-1.78);
+\fill[margin] (17.631,-2.22) rectangle (17.831,-1.78);
+\draw[densely dashed,gray] (17.831,-.22)--(17.831,-.78);
+\node[above right,inner sep=2pt] at (.3,.22) {$r_1=100.841$초};
+\node[above left,inner sep=2pt] at (31.3,.22) {$r_2=131.841$초};
+\node[right] at (17.831,-1) {$h_1=118.372$초};
+\node[left] at (17.631,-2) {$c_1=118.172$초};
+\end{tikzpicture}

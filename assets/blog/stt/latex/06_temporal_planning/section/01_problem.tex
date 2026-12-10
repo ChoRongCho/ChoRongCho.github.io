@@ -1,0 +1,78 @@
+\section{The Temporal Planning Problem}
+\label{sec:problem}
+
+Temporal planning chooses actions and schedules their execution. The schedule
+must give each action the conditions it needs, meet all deadlines, and respect
+resource limits. We use a warehouse to illustrate overlap and a rover mission
+to connect action choice, timing, and resource feasibility.
+
+\subsection{From Actions to a Schedule}
+
+Each action \(a\) occupies an interval with start time \(s_a\) and end time \(e_a\).
+Its duration is \(\duration(a)=e_a-s_a\). A \emph{temporal plan} selects action
+instances and places their events in time. The \emph{makespan} measures the
+time from the plan origin to the last action end.
+
+The warehouse in \figref{fig:warehouse} has separate robots for moving and
+loading. The two operations can overlap if their conditions and resources
+allow it. In the illustrated schedule, the load starts before the move ends.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{.46\linewidth}
+  \centering\WarehouseDiagram
+  \caption{Warehouse docks and robot roles.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.49\linewidth}
+  \centering\ScheduleDiagram
+  \caption{A schedule for the two operations.}
+\end{subfigure}
+\caption{Concurrent warehouse operations. The solid fill denotes the move on \([0,7)\), and the hatched fill denotes the load on \([6,15)\). The vertical guides delimit their overlap.}
+\label{fig:warehouse}
+\end{figure}
+
+Some problems require overlap for feasibility. For example, repairing a fuse
+in a dark room requires light throughout the repair. A feasible schedule must
+keep a match lit during that interval. Cushing \emph{et al.} studied such
+problems to characterize \emph{required concurrency}~\cite{cushing}.
+
+\subsection{Rover Mission and Visibility Window}
+
+The rover must transmit a result while a satellite is visible. Sampling
+precedes analysis, and analysis establishes data readiness. Movement can run
+in parallel with either analysis or transmission if the domain permits it.
+Parking follows movement and transmission, as shown in \figref{fig:rover}.
+
+\begin{figure}[H]
+\centering
+\RoverDiagram
+\caption{Rover mission dependencies. Solid arrows impose precedence. The dashed arrow indicates that transmission must fit inside the satellite visibility window.}
+\label{fig:rover}
+\end{figure}
+
+Suppose that the visibility window is \([10,18]\), analysis finishes at time
+\(8\), and transmission lasts \(3\) time units. The transmission start time
+\(s_T\) must satisfy \(s_T\geq 8\), \(s_T\geq 10\), and \(s_T+3\leq18\).
+The resulting start window is \([10,15]\). A resource conflict can narrow the
+window or eliminate every feasible start.
+
+\subsection{Time Domains and Modeling Assumptions}
+
+The choice of a time domain determines which schedules a planner can
+represent. In discrete time, events lie on a specified grid. In dense time,
+events can occur arbitrarily close together. We use half-open intervals
+\([s,e)\) for occupancy and resource use. A job that releases a resource at
+\(e\) can meet a job that acquires it at \(e\). A language may require a
+positive gap between interfering events.
+
+The complexity of finding a plan depends on the model. Rintanen showed
+completeness for exponential space for an expressive discrete-time
+action model~\cite{rintanen}. Gigante \emph{et al.} found undecidable
+and polynomial-space-complete fragments of dense-time action planning,
+depending on the action-overlap and separation rules~\cite{gigante}.
+Bozzelli \emph{et al.} found that general dense-time timeline planning is
+undecidable and identified decidable fragments~\cite{bozzelli}. These results
+motivate distinguishing action choice from the simpler task of checking a
+fixed network of time constraints.
+
+\input{section/detail/planning_model}

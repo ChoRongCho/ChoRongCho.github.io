@@ -1,0 +1,22 @@
+\Needspace{.44\textheight}
+\section{Audio Segments and Notation}
+\label{app:audio-structure}
+
+원본 녹음 \(A\)의 전체 길이를 \(T\)로 두었다. \(A[a:b]\)는 원본의 \(a\)초부터 \(b\)초 직전까지 자른 음성이다. 아래 그림과 수식은 전처리 보고서 3절의 구조를 따른다.
+
+\input{figure/audio_structure}
+
+\(r_n\)은 대화 묶음 \(n\)의 로봇 시작점, \(h_n\)은 사람 시작점이다. \(r_{n+1}\)은 다음 로봇 시작 경계이며 마지막 묶음에서는 \(r_{N+1}=T\)로 둔다. 로봇과 사람 발화 앞 여유는 각각 \(\delta_R=0.3\)초, \(\delta_H=0.2\)초이다. 앞부분을 제거한 녹음, 대화 묶음, 사람 파일의 절단 시작점은 다음과 같이 계산한다.
+\begin{align*}
+ b &= \max(0,r_1-\delta_R), & s_n &= \max(b,r_n-\delta_R), & c_n &= \max(s_n,h_n-\delta_H).
+\end{align*}
+
+사람이 응답한 기본 대화 묶음에서 각 음성 구간은 다음과 같다.
+\begin{align*}
+ B &= A[b:T] && \text{앞부분을 제거한 녹음}, \\
+ I_n &= A[s_n:r_{n+1}] && \text{로봇 질문과 사람 응답을 포함한 대화 묶음}, \\
+ R_n &= A[s_n:h_n] && \text{로봇 파일}, \\
+ H_n &= A[c_n:r_{n+1}] && \text{뒤 공백을 포함한 사람 파일}.
+\end{align*}
+
+대표 종료점까지 남긴 음성은 \(X_n(0)=A[c_n:\widehat e_n]\)이다. 이번 비교에서 원본 좌표와 실제 절단 범위는 식~\eqref{eq:wav-length}과 식~\eqref{eq:stt-length}을 따랐다.

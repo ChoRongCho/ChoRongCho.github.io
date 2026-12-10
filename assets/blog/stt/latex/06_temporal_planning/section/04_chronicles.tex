@@ -1,0 +1,141 @@
+\section{Planning With Timelines and Chronicles}
+\label{sec:chronicles}
+
+A partial-plan planner can start with a goal and insert the actions that
+establish it. The planner leaves object bindings and event times open until it
+needs to support a condition or resolve a conflict. A chronicle records the
+facts and constraints that the planner has established so far.
+
+\subsection{State Variables, Events, and Tokens}
+
+A timeline describes how one state variable changes over time. For example,
+\(\mathrm{loc}(r)\) records the location of robot \(r\).
+A \emph{chronicle} \(\Phi=(F,C)\) collects temporal assertions \(F\) and
+constraints \(C\) on times and objects. Object constraints can match
+parameters or keep robots distinct, as in \(r_1\ne r_2\).
+
+Chronicle notation represents a state change using an event \(x\atstamp t:(v_1,v_2)\)
+and a sustained value using a persistence assertion \(x\atstamp[s,e):v\).
+Here \(x\) is the state variable and \(t\) is the event time. The event
+changes \(x\) from \(v_1\) immediately before \(t\) to \(v_2\) at \(t\).
+The persistence assertion holds value \(v\) from time \(s\) up to time
+\(e\).
+
+A \emph{token} represents a value over an interval. An effect token
+establishes a value, and a condition token requires an effect that
+establishes it. In \figref{fig:timelines}, changes between locations
+appear either as adjacent tokens or as steps in a trace.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{.51\linewidth}
+ \centering\TimelineDiagram
+ \caption{Tokens on two timelines.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.43\linewidth}
+ \centering\ChronicleDiagram
+ \caption{Events and persistent locations.}
+\end{subfigure}
+\caption{Representations of robot locations. Hatched tokens indicate movement. The steps at \(s\) and \(e\) mark entry to and departure from a dock.}
+\label{fig:timelines}
+\end{figure}
+
+\subsection{Support and Separation}
+
+Support links a required value to a provider that establishes it. Suppose
+that provider \(\beta\) establishes \(x=v\) at time \(\tau\), and consumer
+\(\alpha\) requires the same value at time \(t_c\). The planner matches the
+variable and value, orders the events, and protects the value between
+\(\tau\) and \(t_c\). An \emph{enabler} is the set of assertions and constraints that enable
+a requirement. All selected enablers must remain jointly
+consistent.
+
+\begin{figure}[H]
+\centering
+\SupportDiagram
+\caption{Support for a condition. The solid provider \(\beta\) establishes \(x=v\) at \(\tau\). The interval line shows how long the plan must protect the value for the dashed consumer \(\alpha\) at \(t_c\).}
+\label{fig:support}
+\end{figure}
+
+An effect token can support a condition token by covering the full
+condition interval. The variables and values must also match. For example,
+the visibility fact on \([10,18)\) supports the transmission condition if
+the full transmission interval lies within that window. If the action
+also reads visibility at the end event, the planner checks the end
+condition separately.
+
+Different values for the same variable conflict if their intervals
+overlap. For assertions with start times \(s_i,s_j\) and end times
+\(e_i,e_j\), the planner can impose \(e_i\leq s_j\) or \(e_j\leq s_i\).
+If unbound object arguments can be separated, a binding constraint may
+resolve the conflict. The constraints of a consistent chronicle entail
+the separation. A single safe assignment does not protect the plan
+against other assignments that still permit a conflict.
+
+\input{section/detail/chronicle_formalism}
+
+\subsection{Operators and Partial-Plan Search}
+\label{sec:operators}
+
+A chronicle operator links the action parameters to its effects and their
+times. For example, a move operator can place the robot on the route over
+\([s,e)\) and record separate occupancy changes at times \(u\) and \(v\),
+where \(s<u<v<e\). In \figref{fig:pick}, the pick
+operator changes the location of the object before the action ends.
+
+\begin{figure}[H]
+\centering
+\PickDiagram
+\caption{Timed assertions for a pick action. The parameters \(r\), \(o\), and \(l\) identify the robot, object, and location. Dashed boxes show required values and solid boxes show effects. The object enters the grip at time \(e-1\), and \(u\) is the end of that effect.}
+\label{fig:pick}
+\end{figure}
+
+A chronicle planning problem consists of a set of operators \(\mathcal O\),
+an initial chronicle \(\Phi_0\), and a goal chronicle \(\Phi_g\). A solution
+adds action instances from \(\mathcal O\) and constraints to \(\Phi_0\).
+The combined chronicle must be consistent and entail \(\Phi_g\).
+Different choices of providers can lead to different feasible plans.
+
+Partial-plan search starts from the initial facts and open goals. The
+planner selects a flaw, branches over legal repairs, and propagates the
+timing and binding constraints after each repair. \tabref{tab:flaws}
+summarizes the main repairs. \figref{fig:refine} shows how an open grip
+condition prompts an action choice before the planner fixes a sequence.
+
+\begin{table}[H]
+\caption{Flaws and repairs in a partial plan.}
+\label{tab:flaws}
+\centering
+\begin{tabularx}{\linewidth}{@{}p{.31\linewidth}X@{}}
+\toprule
+Flaw & Repair \\
+\midrule
+Unsupported condition & Link an existing effect or insert a producing action. \\
+Conflicting assignment & Impose precedence or separate the object bindings. \\
+Resource overload & Order or reassign activities to prevent excess demand. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{.49\linewidth}
+ \centering\PartialPlanDiagram
+ \caption{Candidate providers for an open condition.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.49\linewidth}
+ \centering\CompletedPlanDiagram
+ \caption{One supported and ordered plan.}
+\end{subfigure}
+\caption{Refining a pick, move, and place plan. The dashed arrows on the left indicate candidate support links. Solid arrows on the right show the chosen order and support links.}
+\label{fig:refine}
+\end{figure}
+
+A lifted search can insert a generic pick action before fixing which
+robot, object, or location it uses. A binding network records the remaining
+choices. A ground search uses fully specified action instances. Both
+approaches can reduce branching by selecting a flaw with few legal repairs.
+Search can follow depth-first backtracking or rank partial plans using a
+heuristic.
+
+\input{section/detail/refinement_trace}

@@ -1,0 +1,38 @@
+\section{Metric Aggregation}
+\label{app:aggregation}
+
+전체 응답에서 각 조건의 기준 문자 수는 433,024자, 기준 어절 수는 149,943어절이었다. 뒤 공백 길이별 전체 점수와 참가자별 평균은 보고서의 \texttt{data/}에 CSV로 보관하였다.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{7}{r}@{}}
+\toprule
+\textbf{최대 추가 시간} & 0초 & 1초 & 2초 & 3초 & 4초 & 5초 & 6초 \\
+\midrule
+문자 편집 오류 & 58,124 & 59,683 & 62,193 & 66,078 & 72,246 & 75,247 & 80,879 \\
+어절 편집 오류 & 35,862 & 37,066 & 38,221 & 39,101 & 40,808 & 41,307 & 43,700 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+각 조건의 전체 점수에서 0초 조건 점수를 뺀 값을 퍼센트포인트(\%p)로 표시하였다.
+
+\begin{table}[H]
+\centering
+\caption{전체 7,905개 응답의 0초 대비 점수 변화(\%p)}
+\label{tab:tail-change}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+뒤 공백 길이 & CER & WER & 평균 유사도 \\
+\midrule
+1초 & +0.36 & +0.80 & +0.04 \\
+2초 & +0.94 & +1.57 & −0.48 \\
+3초 & +1.84 & +2.16 & −0.59 \\
+4초 & +3.26 & +3.30 & −1.00 \\
+5초 & +3.95 & +3.63 & −1.20 \\
+6초 & +5.25 & +5.23 & −1.49 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+기존 YR 분석에서 2--6일차 전체 로그 10,430행에 주요 문장부호를 제외하는 기준을 적용하였을 때 전체 평균 CER은 6.80\%, 평균의 평균 CER은 7.43\%였다.

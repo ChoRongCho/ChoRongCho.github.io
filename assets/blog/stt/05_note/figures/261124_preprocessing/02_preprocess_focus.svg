@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1016.39952pt" height="353.99952pt" viewBox="0 0 1016.39952 353.99952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-24T02:12:13.481410</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 353.99952 
+L 1016.39952 353.99952 
+L 1016.39952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 88.42 313.79952 
+L 1009.19952 313.79952 
+L 1009.19952 39.772375 
+L 88.42 39.772375 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 219.594309 313.79952 
+L 219.594309 39.772375 
+" clip-path="url(#p325820cda2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="meab50056af" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#meab50056af" x="219.594309" y="313.79952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="219.594309" y="329.59952" transform="rotate(-0 219.594309 329.59952)">105</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 366.683689 313.79952 
+L 366.683689 39.772375 
+" clip-path="url(#p325820cda2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#meab50056af" x="366.683689" y="313.79952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="366.683689" y="329.59952" transform="rotate(-0 366.683689 329.59952)">110</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 513.77307 313.79952 
+L 513.77307 39.772375 
+" clip-path="url(#p325820cda2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#meab50056af" x="513.77307" y="313.79952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="513.77307" y="329.59952" transform="rotate(-0 513.77307 329.59952)">115</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 660.86245 313.79952 
+L 660.86245 39.772375 
+" clip-path="url(#p325820cda2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#meab50056af" x="660.86245" y="313.79952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="660.86245" y="329.59952" transform="rotate(-0 660.86245 329.59952)">120</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 807.95183 313.79952 
+L 807.95183 39.772375 
+" clip-path="url(#p325820cda2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#meab50056af" x="807.95183" y="313.79952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="807.95183" y="329.59952" transform="rotate(-0 807.95183 329.59952)">125</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 955.04121 313.79952 
+L 955.04121 39.772375 
+" clip-path="url(#p325820cda2)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.16; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#meab50056af" x="955.04121" y="313.79952" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="955.04121" y="329.59952" transform="rotate(-0 955.04121 329.59952)">130</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: middle" x="548.80976" y="344.59952" transform="rotate(-0 548.80976 344.59952)">원본 녹음 기준 시각 (초)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <!-- interaction $I_0$ -->
+      <g transform="translate(7.2 102.299345)">
+       <text>
+        <tspan x="0" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">i</tspan>
+        <tspan x="2.661987" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">n</tspan>
+        <tspan x="9.327942" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">t</tspan>
+        <tspan x="13.320908" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">e</tspan>
+        <tspan x="19.315857" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">r</tspan>
+        <tspan x="23.308823" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">a</tspan>
+        <tspan x="29.303772" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">c</tspan>
+        <tspan x="34.627731" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">t</tspan>
+        <tspan x="38.620697" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">i</tspan>
+        <tspan x="41.282684" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">o</tspan>
+        <tspan x="47.948639" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'">n</tspan>
+        <tspan x="54.614594" y="-0.90625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="57.694565" y="-0.90625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">I</tspan>
+        <tspan x="60.938705" y="0.743745" style="font-size: 7.7px; font-family: 'DejaVu Sans'">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <!-- 로봇 구간 $R_0$ -->
+      <g transform="translate(13.03 185.337874)">
+       <text>
+        <tspan x="0" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">로</tspan>
+        <tspan x="10.33992" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">봇</tspan>
+        <tspan x="20.67984" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="23.759811" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">구</tspan>
+        <tspan x="34.099731" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">간</tspan>
+        <tspan x="44.439651" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="47.519623" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">R</tspan>
+        <tspan x="55.162689" y="1.25937" style="font-size: 7.7px; font-family: 'DejaVu Sans'">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <!-- 사람 구간 $H_0$ -->
+      <g transform="translate(12.37 268.376403)">
+       <text>
+        <tspan x="0" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">사</tspan>
+        <tspan x="10.33992" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">람</tspan>
+        <tspan x="20.67984" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="23.759811" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">구</tspan>
+        <tspan x="34.099731" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'">간</tspan>
+        <tspan x="44.439651" y="-0.390625" style="font-size: 11px; font-family: 'NanumGothic'"> </tspan>
+        <tspan x="47.519623" y="-0.390625" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'">H</tspan>
+        <tspan x="55.791107" y="1.25937" style="font-size: 7.7px; font-family: 'DejaVu Sans'">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 88.42 113.676666 
+L 612.970148 113.676666 
+L 612.970148 82.122025 
+L 88.42 82.122025 
+z
+" clip-path="url(#p325820cda2)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 612.970148 113.676666 
+L 1009.19952 113.676666 
+L 1009.19952 82.122025 
+L 612.970148 82.122025 
+z
+" clip-path="url(#p325820cda2)" style="fill: #168779"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 88.42 113.676666 
+L 97.245363 113.676666 
+L 97.245363 82.122025 
+L 88.42 82.122025 
+z
+" clip-path="url(#p325820cda2)" style="fill: #e4a530"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 88.42 196.715194 
+L 612.970148 196.715194 
+L 612.970148 165.160553 
+L 88.42 165.160553 
+z
+" clip-path="url(#p325820cda2)" style="fill: #3875c8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 607.086572 279.753723 
+L 1009.19952 279.753723 
+L 1009.19952 248.199082 
+L 607.086572 248.199082 
+z
+" clip-path="url(#p325820cda2)" style="fill: #168779"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 607.086572 279.753723 
+L 612.970148 279.753723 
+L 612.970148 248.199082 
+L 607.086572 248.199082 
+z
+" clip-path="url(#p325820cda2)" style="fill: #e4a530"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 612.970148 313.79952 
+L 612.970148 39.772375 
+" clip-path="url(#p325820cda2)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #168779"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 88.42 313.79952 
+L 1009.19952 313.79952 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: middle; fill: #ffffff" x="350.695074" y="100.899345" transform="rotate(-0 350.695074 100.899345)">로봇</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: middle; fill: #ffffff" x="811.084834" y="100.899345" transform="rotate(-0 811.084834 100.899345)">사람 + 뒤의 공백·소음</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 153.74771 48.919678 
+Q 126.363867 64.608738 98.980024 80.297798 
+" style="fill: none; stroke: #e4a530; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <!-- $r_0$=100.841 -->
+    <g style="fill: #996a09" transform="translate(147.255752 33.924301)">
+     <text>
+      <tspan x="0" y="-0.9375" style="font-style: oblique; font-size: 10px; font-family: 'DejaVu Sans'; fill: #996a09">r</tspan>
+      <tspan x="4.111328" y="0.562495" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #996a09">0</tspan>
+      <tspan x="8.838379" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">=</tspan>
+      <tspan x="15.378372" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+      <tspan x="21.43837" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">0</tspan>
+      <tspan x="27.498367" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">0</tspan>
+      <tspan x="33.558365" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">.</tspan>
+      <tspan x="36.588364" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">8</tspan>
+      <tspan x="42.648361" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">4</tspan>
+      <tspan x="48.708359" y="-0.9375" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+     </text>
+    </g>
+    <text style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09" transform="translate(147.255752 43.924301)">앞 여유 0.3초</text>
+   </g>
+   <g id="text_14">
+    <!-- $h_0$=118.372 -->
+    <g style="fill: #168779" transform="translate(623.266404 156.026315)">
+     <text>
+      <tspan x="0" y="-0.40625" style="font-style: oblique; font-size: 10px; font-family: 'DejaVu Sans'; fill: #168779">h</tspan>
+      <tspan x="6.337891" y="1.093745" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #168779">0</tspan>
+      <tspan x="11.064941" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">=</tspan>
+      <tspan x="17.604935" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">1</tspan>
+      <tspan x="23.664932" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">1</tspan>
+      <tspan x="29.72493" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">8</tspan>
+      <tspan x="35.784927" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">.</tspan>
+      <tspan x="38.814926" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">3</tspan>
+      <tspan x="44.874924" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">7</tspan>
+      <tspan x="50.934921" y="-0.40625" style="font-size: 10px; font-family: 'NanumGothic'; fill: #168779">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- $c_0$=118.172 (사람 시작 0.2초 전) -->
+    <g style="fill: #996a09" transform="translate(419.701546 305.495667)">
+     <text>
+      <tspan x="0" y="-0.1875" style="font-style: oblique; font-size: 10px; font-family: 'DejaVu Sans'; fill: #996a09">c</tspan>
+      <tspan x="5.498047" y="1.312495" style="font-size: 7px; font-family: 'DejaVu Sans'; fill: #996a09">0</tspan>
+      <tspan x="10.225098" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">=</tspan>
+      <tspan x="16.765091" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+      <tspan x="22.825089" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+      <tspan x="28.885086" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">8</tspan>
+      <tspan x="34.945084" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">.</tspan>
+      <tspan x="37.975082" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">1</tspan>
+      <tspan x="44.03508" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">7</tspan>
+      <tspan x="50.095078" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">2</tspan>
+      <tspan x="56.155075" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09"> </tspan>
+      <tspan x="58.955078" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">(</tspan>
+      <tspan x="62.585068" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">사</tspan>
+      <tspan x="71.985062" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">람</tspan>
+      <tspan x="81.385056" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09"> </tspan>
+      <tspan x="84.185059" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">시</tspan>
+      <tspan x="93.585052" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">작</tspan>
+      <tspan x="102.985046" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09"> </tspan>
+      <tspan x="105.785049" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">0</tspan>
+      <tspan x="111.845047" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">.</tspan>
+      <tspan x="114.875046" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">2</tspan>
+      <tspan x="120.935043" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">초</tspan>
+      <tspan x="130.335037" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09"> </tspan>
+      <tspan x="133.13504" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">전</tspan>
+      <tspan x="142.535034" y="-0.1875" style="font-size: 10px; font-family: 'NanumGothic'; fill: #996a09">)</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 13.2px; font-family: 'NanumGothic'; text-anchor: start" x="88.42" y="17.772375" transform="rotate(-0 88.42 17.772375)">4장 처리 범위: interaction을 로봇·사람 음성으로 나누기</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p325820cda2">
+   <rect x="88.42" y="39.772375" width="920.77952" height="274.027145"/>
+  </clipPath>
+ </defs>
+</svg>
